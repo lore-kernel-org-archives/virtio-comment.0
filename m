@@ -1,99 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795772734;
-	b=NVj6q9dVW9jAN5wn8Lvay7d+E+afxqnm2BmotcfNi2qv+PWmJXYBKcbSRpYAxjiLfyei
-	 Q5rtt7TUVgOm+CXAkGMJHcN/B3pRE4IQ61dXtU20TKDtwciRU8U+O2hZcvL5REo7j4pFR
-	 Rw8qeJ08YzYZcjoq3TYcswAdCCD7AZ4aZSubLh+l2mcvOgzbrhohxsWZHCM8/SHJmOtsE
-	 03B0WjMv77ZyjvkNlCTCQ7C34heCPEJK/pNJ2JAK7IeQxNmrmKYh6ev4gQ8P7gNnqUGq1
-	 sh/zz9iaXNoYSCMz0drEeINUM6MWBCIsCUVqWnmqyYO+EAio7E+0P7a/ymtdyX0jh9g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795772734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LNeZhvd+C87WwGbs1Hzix7J0JxjApNY+TcV9ZYU3JSA=;
-	b=TsyxaSYmrVQf5oad6mFqTrMystEW+WqtMrJN/Rsap6xB6fCQKHWoZ/+g+RTwrQbTcxlu
-	 HTyOJGG6tMAusWyJLslTKdq1zNBzkIlOWJXA4rm7qRs1QnynfnMBiOXlXxwHy6pzW996z
-	 5oA8ifw6I+/sstf3E1SO45vXtv2uy9b9QF2f2BdbvwFvCm3Ppd6IWo16iYVw+BljM/mAY
-	 tl7a+8ouj7XI8mRIKSy8nRNI/yFzGc/OLwEjfmViZcSnmjkt6ZFXLCrODqDxdYVKyxWic
-	 ik0FpyqbOXUJcElPW1Ue34hkEra/vd2Ru5ayg32BnPYn2SF5aXqY32FcHqRGj+EsCNw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wlTRPk24;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796101581;
+	b=NZr2CxpvYwR+ckHxD6mJBpolkAb2CJ00vL0Ip+8xQ3ZWJxX8/zmn+6X4xlePkIN9ZkJu
+	 U8cA8LZ84wjjC9AD4l+2Ew8CLnidXAKuBO2ybyaLmiX72XN0oAIUFQrXUr/KS7URVL39P
+	 RmdD0lhjQMWsBfODK4kwQXckjMS5e12E5MHH5zvwdOruLbM3cbNunEXa8FzuFi7kG8PKu
+	 +mIAVzJEHFF++xGrSMXEV2JY8otBW4YAr6O7544ZoamZxG+KNxAczXcsc/RMSuEavTlrV
+	 WjBhPco8U5YHxhU0WFlkLdMIjmIgNzw1G1k+xPXA7eTR0aFH3kQwVH2vNBTTgYZdedw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796101581;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=vbAy+comi3c71IfLyEeRWF/TnJ5FulY2N4YY7krRk1A=;
+	b=pr1dPW1FodvliMxhfB4NzNe8J+WgORHihMzSVmJxyw2861I+dHHuSdWyiIglcWOvHQCw
+	 +bYQtxK+BfsbcI01ygAFU1AhwTAIzWurweYf+JmSStZ3gO2CXjTcvR+AY2TBVuSPDUebe
+	 H1oOuIdKaRpoXYy8kbpVDY3VCPK75yuLnoBQ229jGvT+Cp14S/ubPLqKEj+RLDnexgFE7
+	 x1ouUg8F2lpjvLXFgMyqxTswAB2v2ndMIwqaRwNCBNiK/elwqyLUw8qM26y4ww5n4lh7k
+	 N73wOE38u9Wtq1ie3ulon1FZL1EqvtPawpJAIAbWpPKHPXSHi85y6dBULU4ZdqF996w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=dTrAmEDH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.30
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013030.outbound.protection.outlook.com [40.107.201.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6A8606A31C
-	for <virtio-comment@lists.linux.dev>; Fri, 27 Nov 2026 09:45:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6A8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D692D606A31A
+	for <virtio-comment@lists.linux.dev>; Tue,  1 Dec 2026 05:06:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D692D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wlTRPk24
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48e3b22e971so4149875f8f.0
-        for <virtio-comment@lists.linux.dev>; Fri, 27 Nov 2026 01:45:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1795772733; x=1796377533; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LNeZhvd+C87WwGbs1Hzix7J0JxjApNY+TcV9ZYU3JSA=;
-        b=wlTRPk24NJe0985tXwHh9pEMtB7MrlDFO7z7ExkAdFw49UIyR3SSmsxuQVazkWoAXP
-         /cGY9F+eu1mE+HwvmcDtRnFpPoL9tBtRB3+S/tWqp91fLwdNfsVPxO0lVWiWoim4Yc1P
-         LynVzuijbyZgYY+ionTo7qnFQFB0dYXNSy6FDoqBzceeP/h4H86NgrnMD9uxvkJOMhnC
-         qJbvdykNra3mq1q9ke35OZWvF5LTrmUOlE5WEeXn54bH2ZEHNuX9nmJKcFkZWOj318J5
-         x1kXrnxtH2z/iFblDUr2tZ6vRLJHQlGkJcMRIcoDn5qzYV8CdpT9Dim4/n6x9M0e5Y8k
-         +uiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795772733; x=1796377533;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LNeZhvd+C87WwGbs1Hzix7J0JxjApNY+TcV9ZYU3JSA=;
-        b=arEweta+xI2HUs8N3P+yIFFUZr13hVOtB3hURLY6Gobr8FBNpsUawOadZtOTkF6Oyb
-         eq/cnCzWIjosOljMmmfE3sgaAYMassI101eQ1ixosqnrcSua2HqMl/WmVmhv3tucbnfc
-         QyOimJReRjWcrh4QGowMYf3XxBZUjCXGLyrOqq8eh/2x5HOdixpTwv64JF1tl0pa7Lgq
-         qxtycBqANt7m1eLStHBM+//fjuJt0oOAw96EqhsiIaS86PRRutfgY5D/OWq9YPwDcejH
-         Z9KyuIElO+MAXl8o4HD8B0tNe9pX/BurnjxAIE+FeAZFDvV2CrWLvOwALlDe+SkeZfyS
-         cJoQ==
-X-Gm-Message-State: APuU4Z/k3mNjoe/NkQXL/5cN3gExnZk1U/3foT+QS7G3D07uwv+lSb72
-	E0BwCZeQRYFe9MAwHz0QOIxnYUbn0w+fMfFE64U0sQdDe1hxS34Ge1v0oPKy0+iOJCDvv1enlYy
-	WQU7o
-X-Gm-Gg: AZFdTZfTjwy6Dzzh2aEwH9Kh4R9A7WOXXrBMidwNi8tC+Tq9K/f30Ae1iJZpBf7yAE2
-	+wz8S7e3Xv/0HWXNo6u4gcN4FQgrG5m+zuUmyWC7RRaEIKD9QFZnvJOT9M4UEAOrBm8wuHztZRF
-	H0lv++ooXOj9cZRNJga06Kk1mz5q/dvnPM402x63CY1sj+vHfYb18ni3QEbJkRFLJXATL1CEEzu
-	BB+FjNr0CPUyAfWf5P8UWObg7pVlTc1qqg27g1W7nEGYOanAGWAnmFPm2uCmx1CeFh1AKZIXK0M
-	x+2nXzKKphV3X6KSeLuj1Ys1sWKO8XHrOUCosEa7y4Ii6X5ikmiaRWnuAHaOCovD2wvcif/MvFq
-	w3znPBG67duGs/cdBWmxmjxiPH7D7v+LIrr6em2Y6ytDndovpN0/36xK7jggUL5OmvwUCl49R5g
-	mmNBaEM1u5dDynaaR213PHwLpp8u42Z+6tFUP50jsEiqlrjqvYhhQ0Fn1WF/q/C8+0/iX9WcqoW
-	F1P9yrOwh/yDMxJkNthNVz+BHqXiF3r0BD73qZ7axoh/qYo2iZfho/BvvV1iHiEpyN6fckb+JrU
-	mUr7EWgNmDRkiEOkhMLLgeabPJNR
-X-Received: by 2002:a05:6000:470c:b0:491:ed89:a38f with SMTP id ffacd0b85a97d-4abb04b0a94mr44031075f8f.23.1795772732369;
-        Fri, 27 Nov 2026 01:45:32 -0800 (PST)
-Received: from draig.lan ([185.124.0.158])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f204sm55575776f8f.21.2026.11.27.01.45.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 27 Nov 2026 01:45:31 -0800 (PST)
-Received: from draig (localhost [IPv6:::1])
-	by draig.lan (Postfix) with ESMTP id 7BB505F7FE;
-	Fri, 27 Nov 2026 09:45:30 +0000 (GMT)
-From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Cc: virtio-comment@lists.linux.dev
-Subject: Re: [PATCH v4 06/12] virtio.tex: sort package list
-In-Reply-To: <tp5e8i.jz6212a121pa@linaro.org> (Manos Pitsidianakis's message
-	of "Fri, 27 Nov 2026 08:32:12 +0200")
-References: <20261126194632.2429425-1-alex.bennee@linaro.org>
-	<20261126194632.2429425-7-alex.bennee@linaro.org>
-	<tp5e8i.jz6212a121pa@linaro.org>
-User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Fri, 27 Nov 2026 09:45:30 +0000
-Message-ID: <87ld6etxol.fsf@draig.linaro.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=dTrAmEDH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h0U0UPrvCmfzvmeB6pcqaw0KATWLDPoZvLiKFN8x/fky/W58b/cr0iLhZiPeKrp1n/UjSYXYXTSAhnGQDSNMm92rZcWIMPY/EJ+nxkms1uVgltea9zehnM6g7uw5qKJoRjFe9M1r1OJbzZIbkK9Sthi9BaktijAcIfRidxk0/edq4OATKOeNYzp/JZ2mF2UUC7xs6+GnoXOy2jkWyiQXMgM7ECsY764R96ArLmMoKE9BmYKgIIsGHmFHQHiRB7c+ZZQeZ92jEkUS5w2tRTVGWNvshJTmerVB0mSNFjw63L9Mzwj2OK62yDsIMNe3o67QMt2tXF8CrcAKXmcjQOVxCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vbAy+comi3c71IfLyEeRWF/TnJ5FulY2N4YY7krRk1A=;
+ b=LBbVgnfa3gR2yA5kJF/ZbZSQ+kw+ha8+kCglGKbDzvNWeoO4vj5+6Yul4UCip4P9XiZRX6uH6Tim1K1Cq3if4YAHK/+bL13J1hvVf1PhsHTQtFywrU9XrZs+0QSXQkjK2S2MV7RbLG6JJ9Ry6I5OmwypSWVyaQMlawb9Ul4jci5wO/HYwr3QstMJFHWLSG6UFB3a771nQF2p8kxhu5PC8wFUpBvf8GrIr3Mqq4OYVKVbjysdxUwWiqDDvojp0WexjmaJtLPyZgR806TutHM62LoAxjtQ1VmavHeTxai08K9FXCXSYFBpPpi3c4BTeWhaDiW4ifUfMhqdMPaHZwz/dA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=redhat.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vbAy+comi3c71IfLyEeRWF/TnJ5FulY2N4YY7krRk1A=;
+ b=dTrAmEDHg860dGf/0da9oA4Jcv84uvdokpZE/frcE3LBkn4NdPrcNYw7BZ1NgRebcKOd6/zjTOjPgNMGiC/1PHHgPpr+DQjAMpTb4ODO0+n0G2q/B0QaWWHeO+F7vrokqB63T1CO7cnHfyIYKpR6WZkJljUOpm8O8lRuXmikSBg=
+Received: from MW4PR03CA0258.namprd03.prod.outlook.com (2603:10b6:303:b4::23)
+ by LV2PR12MB5773.namprd12.prod.outlook.com (2603:10b6:408:17b::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Tue, 1 Dec 2026
+ 05:06:16 +0000
+Received: from SJ5PEPF000001D2.namprd05.prod.outlook.com
+ (2603:10b6:303:b4:cafe::98) by MW4PR03CA0258.outlook.office365.com
+ (2603:10b6:303:b4::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
+ Dec 2026 05:06:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ SJ5PEPF000001D2.mail.protection.outlook.com (10.167.242.54) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 05:06:15 +0000
+Received: from AUSALIEM01.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 23:06:14 -0600
+From: Amanda Liem <Amanda.Liem@amd.com>
+To: <mst@redhat.com>
+CC: <virtio-comment@lists.linux.dev>, <mvaralar@redhat.com>,
+	<parav@nvidia.com>, <Nathaniel.McCallum@amd.com>, <Amanda.Liem@amd.com>
+Subject: Re: [PATCH v4] virtio-net: Add VIRTIO_NET_F_LABEL for a per-instance label
+Date: Mon, 30 Nov 2026 23:06:07 -0600
+Message-ID: <20261201050608.6011-1-Amanda.Liem@amd.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261105133905-mutt-send-email-mst@kernel.org>
+References: <20261105174308.11982-1-Amanda.Liem@amd.com> <20261105133905-mutt-send-email-mst@kernel.org>
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -103,113 +106,96 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D2:EE_|LV2PR12MB5773:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8c890be1-a928-489b-ae81-08df4f68d38a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|376014|82310400026|23010399003|1800799024|10067099003|56012099006|261021135927099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|22082099003|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	koZ1Wf39BIUEAsn2DGYUrq4RXpsTK6mbG2+GIykoopS09V99Tws6pMEgTVymicEbwCxMCR+z6dExlQBVOoAP5NbUW2ulSZeLfYTzRntO6ORQTQ6wTNDXOHVPDQWpkXKMg2UQys/5ex4ha8i1ghf9/zUovK/7a5/HhUaeCzmkQqVPYfTuCIv7jsrf5iyq1P5V2ht47lvZFGecPsfWWUsvWox+9xb5EC+/0IQeVpZ8XD9cQzN24zuXBhGMH41g88B+MNJ7Qj4gcQOVEejOBI2dHsfvNBM4zkhfSgiJyhj4WIKbaboNB1H4c8DRNOvWaaxY5QzFXBMHZwPr2RDptfwIy94wr/YGEMceVFVnhDYqnX+mARosJu7B+ZPtZqIQn2LszqwN4iIyTekZ3HTM12Ue33ERQfK33Fm+cVhEy3OUgzl8n1JIF2+m1CilngfAPYzDr6r1RjtU5GaXdSdaCoHT8YGmU3saDqiAz0iFpyhHY/KPb0WLBSZ3IZpLFN8RV5xlNLO5OuP1YX0ci8G+WNRrT9k7qkbOkT8vp4dmvqgLf+PKDmkVVHQ7VY5Lt4DE0pEwu2NCW2HFhxZAc/StqQoevBE2d193wyVrFNFZqkCyQj0XmNWYhxvOwiQCstnIXH6ljxD08tReCQy/B9gakOqZxlBDYAbl68R9OcTMNZz9lhuzAGFo/S8a/PfYc9FM7AKroLoEq/GMp2RW/llt3xKKBg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(82310400026)(23010399003)(1800799024)(10067099003)(56012099006)(261021135927099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	uk+g106YrK7gB7jJh/zv8AuNMHV2s7A46PjLdhZY9b0zdxu5gk2nGdQyw1pGcCFAV22qKUwAUIBvG24XW+vPHPqCDTKzC0ZQVQn7h3mwHaLr9FKgBJD3KitVUZvfi/u0hcb+5+0a5LCtlEsFqQg1accUMROWghy75jAPiQQ4ihe2zPIuPEpAg3FGg8JqtJHf7R8YSJNwtAbHhl3JLFuEltIeJdn4S38wk6iT6AFCItNcyqgCn22ZBUIPlzU+u3FeZwtT5GaMPoUnMvKFrgP07DTqZP1o6T2sp9qN3jEZAS61RVhw93VNHl/68cDrA9w+YJaGRzarFU8L2jhQb2nGw+vXMLhZIWtLNkTtisgFV0LkHIzaOb8mKjjELd9ERrofBLAYV8H7nCUf1vn15AgRJcV8dMJpm4DPlEuYOuygfgVjsZzNyb5bTma/BebOX7We
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 05:06:15.3174
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8c890be1-a928-489b-ae81-08df4f68d38a
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ5PEPF000001D2.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5773
 
-Manos Pitsidianakis <manos.pitsidianakis@linaro.org> writes:
-
-> On Thu, 26 Nov 2026 21:46, Alex Benn=C3=A9e <alex.bennee@linaro.org> wrot=
-e:
->>This will make auditing and adding new packages easier. Unlike its
->>cousin for virtio-html.tex it is slight complicated by the additional
->>optional arguments for each packages.
->>
->>There is one package that breaks things so we keep it out of order and
->>add commentary.
->>
->>Signed-off-by: Alex Benn=C3=A9e <alex.bennee@linaro.org>
->>
->>---
->
-> I think this patch is unnecessary, since \usepackage order matters in
-> LaTeX, as you discovered.
-
-I can drop it. I think generally having some sort of order around
-inclusion is useful when trying to figure out what is already in when
-you need to add something new. I don't even know if we actually use all
-the packages that are included here.
-
->
-> But in any case:
->
-> Reviewed-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
->
->>v4
->>  - handle the fontspec special case
->>---
->> virtio.tex | 41 ++++++++++++++++++++++-------------------
->> 1 file changed, 22 insertions(+), 19 deletions(-)
->>
->>diff --git a/virtio.tex b/virtio.tex
->>index e02b341..9071cb2 100644
->>--- a/virtio.tex
->>+++ b/virtio.tex
->>@@ -6,40 +6,43 @@
->> \documentclass[10pt,titlepage]{report}
->> -\usepackage[top=3D1in,left=3D1in,bottom=3D0.5in,right=3D1in,paperwidth=
-=3D8.5in,
->> paperheight=3D11in]{geometry}
->>-\usepackage{parskip}
->>-\usepackage{setspace}
->>-\usepackage[english]{babel}
->> \usepackage{ae,aecompl} +\usepackage{array}
->>+\usepackage[english]{babel}
->>+\usepackage{courier}
->>+\usepackage{enumitem}
->>+\usepackage{etoolbox}
->>+\usepackage{fancyhdr}
->>+\usepackage{fancyvrb}
->>+\usepackage{float}
->> \usepackage[T1]{fontenc}
->>-\usepackage[xetex]{graphicx}
->>-\usepackage{placeins}
->> \usepackage{framed}
->>+\usepackage[top=3D1in,left=3D1in,bottom=3D0.5in,right=3D1in,paperwidth=
-=3D8.5in, paperheight=3D11in]{geometry}
->>+\usepackage[xetex]{graphicx}
->> \usepackage[xetex]{hyperref}
->>+\usepackage{lastpage}
->> \usepackage{lineno} \usepackage{listings}
->>-\usepackage{courier}
->>-\usepackage{fancyvrb}
->>-\usepackage{array}
->> \usepackage{longtable}
->>+\usepackage{ltablex}
->>+\usepackage{mdwlist}
->> \usepackage{multirow}
->>+\usepackage{parskip}
->>+\usepackage{placeins}
->> \usepackage{rotating}
->>-\usepackage{fancyhdr}
->>-\usepackage{lastpage}
->>-\usepackage{xcolor}
->>+\usepackage{setspace}
->>+\usepackage{tabularx}
->> \usepackage[explicit]{titlesec}
->>-\usepackage{mdwlist}
->>+\usepackage{underscore}
->> \usepackage{url}
->>+\usepackage{xcolor}
->> \usepackage{xifthen}
->>+% fontspec must be loaded after titlesec (which freezes ex-based heading
->>+% spacing at load time) and before xltxtra (which loads fontspec without
->>+% [no-math]).
->> \usepackage[no-math]{fontspec}
->> \usepackage{xltxtra}
->>-\usepackage{etoolbox}
->>-\usepackage{tabularx}
->>-\usepackage{ltablex}
->>-\usepackage{underscore}
->> \usepackage{xstring}
->>-\usepackage{enumitem}
->>-\usepackage{float}
->> \IfFileExists{ellipsis.sty}{\usepackage{ellipsis}}{
->> \message{!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!}
->> \message{LaTeX Warning: Missing ellipsis.sty: dots (...) will look ugly}
->> -- 2.47.3
->>
->>
-
---=20
-Alex Benn=C3=A9e
-Virtualisation Tech Lead @ Linaro
+On Thu, Nov 05, 2026, Michael S. Tsirkin <mst@redhat.com> wrote:=0D
+> > +does not guarantee that it is unique or that it persists across reboot=
+=0D
+> > +or migration.=0D
+>=0D
+> migration?=0D
+=0D
+Dropping in both places. You're right, the section below here already=0D
+says the device can't change these fields or signal config change, which=0D
+holds true across migration.=0D
+=0D
+> > +A driver that matches the label against a value it expects compares=0D
+> > +the two octet-by-octet: they are equal if and only if they have the=0D
+> > +same length and the same octets.=0D
+>=0D
+> seems to imply the driver will not parse it in any way?=0D
+>=0D
+> > The device does not normalize or=0D
+> > +case-fold the value, so a driver that needs Unicode normalization or=0D
+> > +case-insensitive matching performs that itself.=0D
+>=0D
+> then this one suddenly implies it might?=0D
+=0D
+That's true, will update to just the second definition, as this spec=0D
+should not prescribe how the driver should perform matching.=0D
+=0D
+> > +read \field{label} beyond VIRTIO_NET_LABEL_MAX octets, MUST NOT use th=
+e=0D
+> > +label value,=0D
+>=0D
+> then why read at all?=0D
+=0D
+True, I will update to say it must not use/read the field.=0D
+=0D
+> > +If the driver reads \field{label}, it MUST read exactly=0D
+> > +\field{label_len} octets.=0D
+>=0D
+> why not less? in fact > VIRTIO_NET_LABEL_MAX above is an exception.=0D
+=0D
+Agreed, dropping the sentence. The driver may read less.=0D
+=0D
+> > +The driver MUST NOT make any routing, identity, or trust decision=0D
+> > +based on \field{label},=0D
+>=0D
+> why not, if the device is trusted?=0D
+=0D
+I'll drop this MUST NOT - trust is a deployment question rather than a=0D
+conformance one. The descriptive text already says the spec defines no=0D
+meaning for the label, which is enough to leave that decision to the=0D
+driver.=0D
+=0D
+> > MUST NOT derive the network interface name=0D
+> > +from it,=0D
+>=0D
+> so what *is* it good for? for example, u give example for port 443.=0D
+> so why should it not call this device internet0?=0D
+=0D
+It should be able to, will remove this. =0D
+=0D
+Thanks - this tightened it up a lot.=0D
+=0D
+Amanda=0D
