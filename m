@@ -1,106 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796781963;
-	b=tagh8Cl9H6d8aS6pxnBdKFdJySuva6EgPsJl81bewxeb+1j0m6A2UGgSr6qCXx/UydGr
-	 xk/zZoTMOsYTno3hAvdbHn0rbmF0Thu81qmJNtKhmpxxBG6uH9/J/gG6k45rzlkbr5HwA
-	 Jjpd8udANGvuriG0JlX1Ah5jGmfA8VtrpWQl+gtt/VMiSgnvckM7mDHgqzCJrhO/KXxho
-	 c+ZE+4kRziaA4ATA5B5MoMAahpwml/0VhT9cdNT0/xZXJQcWnSBORx5oyek9/oe06uDmp
-	 iHqlS93SOaUoe0LutqB9clh7vU4SsHaAp/YJIO7sf6H73G+fuddBjvZ4qDHQxcXwtRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781963;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8Jrh+FygyGei9y9A3SbpcHC1GHhX8EEFES4ZpAr2bPs=;
-	b=QwVnfFfXEfGtPdtpaFfwuA1xMiDcVIF41Rrlaw3GWp2kDOEEJoJk+kwhYauMW6C3LcOz
-	 wwJZ6J45/2sBhHSjx+XJ1thsmAjE5AA8mgDvjkEJJGUKYVQ+RNg850ldQuvFdxBgdeDZr
-	 1k6c3sLxG3RS/G7KSXzz4Y2t1e06BwotqHZqyqN0Cd5jW2ApSSmnV6Q1MD4DIEKBv5SCN
-	 zuvrOV2w4XALb+byMLBjMQHggIgxm6mcMIo37GYTp1tZ9MCCjFAN6PesbMuAlDnJVaW0C
-	 3c994xv7g+Vr6uRLPdTsEBxGtOW0St1wUKWtgWQf8oxd+pSFBOituiMiWA5xhg98NGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zapWck2n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.70
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010070.outbound.protection.outlook.com [52.101.201.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796813267;
+	b=nKtbCvlbm9EYJa3i/rpkM7t4biC+1djYAufF1seYvihGw0z1sede5bpFnfA8STCzPx70
+	 6ZdMFFXkBuYPNEZURsu0lY5smjKfAucdQgUYNJPuicnGDYNDNNNYU9gVI+2DdBpp8lbrx
+	 D3GAOobPmfwn3cOjckdhuNw9SM2YnCS+sNWwHMRnmlKOK+HJvsfu9SAuAsbtjwk76Xn7z
+	 URaTpZKKPbH6OSOEVK06GEbQC/LeOiNZHJQzjc7RMXNy6I3kNHwn+eNqgZJzqtT2BDrrL
+	 8hSPYlFJK3O1fbnrdmfodW+a02fA+yTMWZ/Rk3WEtFpkWsjY6fDDAvhcHFVm8L8nVPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813267;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1YQNwCk0A0CncFmjRtnk77BWUULpYeT/+/2NX6Hl2aU=;
+	b=JKVfJFyGSNlrTNrNFW2mPchKPNeWaCFuJyvu8hgjFarzD4b97jitYgV3yuwtkK1ZOULs
+	 kVCu79duUmwb+YkDGQTqIxKO++lZ0dtej/G7IsZup/6Y87+wR9a/zoYqLgkWcxQUuuS+j
+	 DP/HWBKVK4OBxGCuPs9jnQwW8nri+FKq2GUeYTPPh2FtYLqC4AUSv7C/pjCaLmwMCZtCU
+	 kdajk96SyI7bO6/QLgoRP9gStCgmfAel1LjrX1Xnpm2WG9OVh/U66riTcLZdZnK79r+sM
+	 sRyiynBn/MKET8+OhJc1mzwL5LYywJRLLxN3yHFBjvv+FkkcMfTRJgQ+G6KyG1ylM6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ua6cCjDp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DEMIMcnB;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037AD606A32D
-	for <virtio-comment@lists.linux.dev>; Wed,  9 Dec 2026 02:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 037AD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D163A606A31D
+	for <virtio-comment@lists.linux.dev>; Wed,  9 Dec 2026 10:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D163A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zapWck2n
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jqaBEWqiN9iBfhdN5S+WO+pzKFCKg+wuwgEROqVyq2lrUfnJoGAgD+3VybARHwY87akfeScrwmIo9LtGUM0DcocgoFhOwMvmDUABQtU77yDN0ZJecqtr9VNPu+MKMbFZwFDisPm0yA8lmeeIFgYQaUx6BQj9gwdLGU3sE4CwnecdafRLIMUxfDpOnYRZrPpmaUlC8jOcklVytCSekphk9nVMDYzaPuYCM+BSRQ4U6BExwFcYmNIipYkXGrDpimDcZPUu6CYKo2C0L8+lbSvLaa+wITXud2b9HA9f+RweqsfNusmhLWmoIShEiX1tiTK1bg1t3f3rCjsqcxQeIeCwUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8Jrh+FygyGei9y9A3SbpcHC1GHhX8EEFES4ZpAr2bPs=;
- b=cORIqwOMnB4rTtvoWfSLyK1Kk0f3adLurBvgvglRIxUU+B30NrS+NyGbFEb3n00YDKLukM5VO9fmjUX1r6oQ/FpbDkkltBtj+w2D1GICFBQw6v7FURKXusw93cuaaTz4li4JLiXx4kwd7iFtTZNvCMTiq4NaHu0LsBvm1+ADr8xwFvamJ+oUXUv2wVxpe56K1ihlzvm5Dh+25FMk6Fi2aFEOgB8x6nXBZWFsC5mGUhWG7U4QIrI918JWoAEeBYsIJj0EMWxTdNsinPPhHkS0mnbSNmZX3k1i3XovYqvM9sXmXItH5SZJAS2z0ZBR+XPQazY0F2lacb8s2PDFgtBUvg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8Jrh+FygyGei9y9A3SbpcHC1GHhX8EEFES4ZpAr2bPs=;
- b=zapWck2nsftZKaYBJHVjk3IJlacDyjpH6mgI3+wNHUwMBK3LYDAkV53hYjY+a2YheRjqtFWnWztaYdDYqvvKMu+FcU9+W5TNVayW1AiEVHbnQGNRD+NGT/y1outiuwI0hV1W/Nt+BxxSYslJSIfGzgNf3nah/AnJnb0/MWDLjdQ=
-Received: from DS2PEPF00004563.namprd21.prod.outlook.com
- (2603:10b6:f:fc00::519) by PH0PR12MB8799.namprd12.prod.outlook.com
- (2603:10b6:510:28e::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 02:05:56 +0000
-Received: from DS2PEPF00006E1F.namprd05.prod.outlook.com
- (2603:10b6:f:fc00::2e4) by DS2PEPF00004563.outlook.office365.com
- (2603:10b6:f:fc00::519) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.0 via Frontend Transport; Wed, 9
- Dec 2026 02:05:56 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- DS2PEPF00006E1F.mail.protection.outlook.com (10.167.23.212) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 02:05:55 +0000
-Received: from honglei-remote.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 20:05:53 -0600
-From: Honglei Huang <honghuan@amd.com>
-To: <virtio-comment@lists.linux.dev>
-CC: Dmitry Osipenko <dmitry.osipenko@collabora.com>, Akihiko Odaki
-	<odaki@rsg.ci.i.u-tokyo.ac.jp>, David Airlie <airlied@redhat.com>, "Gerd
- Hoffmann" <kraxel@redhat.com>, Gurchetan Singh <gurchetansingh@chromium.org>,
-	Chia-I Wu <olvaffe@gmail.com>, "Michael S. Tsirkin" <mst@redhat.com>,
-	=?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>, Ray Huang
-	<Ray.Huang@amd.com>, Honglei Huang <honghuan@amd.com>
-Subject: [RFC PATCH v2 2/2] virtio-gpu: propose generic read-only blob resources
-Date: Wed, 9 Dec 2026 10:05:35 +0800
-Message-ID: <20261209020535.1963721-3-honghuan@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209020535.1963721-1-honghuan@amd.com>
-References: <20261209020535.1963721-1-honghuan@amd.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ua6cCjDp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DEMIMcnB
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASGIw1863739
+	for <virtio-comment@lists.linux.dev>; Wed, 9 Dec 2026 10:47:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=1YQNwCk0A0CncFmjRtnk77BWUULpYeT/+/2
+	NX6Hl2aU=; b=Ua6cCjDpkKk7eC5NQ7sB/7CSKdKn2r/6nf58LD0lZB/14wBYZOG
+	FhxUUFzqbiIE9Vy5fOUM/4cLj2GaW2vdusTIBFSFWWK4YyifKxxR4vKCAhgREp2T
+	OAfpg7BTMMI5JLNOB4sE42I/TlYVbWo1JIZN9DQKovd2SV64criAZ6aKGIY8iIbT
+	vYJWarn1ccXurbOn7nEMxCbteg00lM0b9k3T22iNitH7vx/v/tlQDe08PGa1acFG
+	N97lCCZEDLw+wWMSwctktY2SAu2tUz9FHlWmNeGcLBXuWGxZahKgwRDSL3HLOD41
+	T3fis6nHnJJbzKCEN4Mde6WF+XsOmpbR6Ow==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jererb261-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <virtio-comment@lists.linux.dev>; Wed, 09 Dec 2026 10:47:45 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55e521df962so11272101cf.1
+        for <virtio-comment@lists.linux.dev>; Wed, 09 Dec 2026 02:47:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796813265; x=1797418065; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1YQNwCk0A0CncFmjRtnk77BWUULpYeT/+/2NX6Hl2aU=;
+        b=DEMIMcnBboMww8dPugrAnfGswTXvqw57MICYi/r0eFD0wAb4TNJf+x6ITtzwsPhuiJ
+         7ORbWxOEI2Ha5ar+cjZ6txrNjMVoHhjFg7MTMvUXNGB51Nlf+bQ+TpJAV3mS5w1z+2Vh
+         bFzrb2aI6FK5NqScir0YkRgjTPAg7cIQOUZlpNzzVpfTmnMFpQkK1/DgD8ESsS0roDAX
+         L9Yn93iKp7M00E7vrfRE0mDo7++u1yJFK/evOazYQw+2klO01ElygqaHybtwlUK05nlV
+         VyeJ1MLDYVWbQnpDw3smK/f2JJtRLO9IvsHCsmyRPn16FH3CKUfpjQaTMxjNG5cR/G/+
+         JgAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796813265; x=1797418065;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1YQNwCk0A0CncFmjRtnk77BWUULpYeT/+/2NX6Hl2aU=;
+        b=aTed92+z3m01xUlVg2hkzb7i9fE0KXW8fWsgJG8OiphKtvosJPm9Qouya2SLr5jW8a
+         IC1dBQ1VxNp3iCZlhE/uhfPpIpzFx7COICVNs64bJoV9QKs0MXK6rLVX9SDokh/3FB4m
+         kpRXoGOHtqCovmzD09/1x04x17l7Pjsxox9lvuztm9DhGqd80j7bCKQNITfFPT5VRAi3
+         ZXja5mPqqmTzIw9/0nxusS+08/VTVEQerkdmUjFgyiP9v/rwLowaDPJIcHqiEQ/48Xlz
+         3eow5Pv5NkQoU1kU0QCU8cBVIMARtFI/PGK8LCEH2P09idtsRZkcUSEyD+iep/WxGwsa
+         WHqg==
+X-Gm-Message-State: APuU4Z/FkRwZUW7ynViKsDQJKlUzFftCjekrOPiiMGOLAAemdX8UBjyV
+	h2sMkXQkxzSTWnzKt64r4KpbcReW4PSuSPB8spKGD9J+rjfBVkACNVMn0rX9MhaQngDTi8g8z1y
+	gdmEkkRsDHVa3NIcipFAk2FGJFWrKHZwMHscj6k5SN44zTunf+koR+JdIIamO1+exq/0mKvuHvw
+	Lgrw==
+X-Gm-Gg: AZFdTZdHQX+A66yCWLs+Sc5Pv64dm11HmesbU0fE4v5qtMKox6jK2pWJUVhlWo4QKQc
+	Hfuw4fHA2uk+B6eoQxpbowvhICLbdMLFu3VzNPauDn2BOmdiylCBUSoVhARgfd0rdqjiIlfpqsr
+	5j78Suc516ewreM3DJbfEnH9OWUaggDvJa45UrZmjPupEzyLkgGK3N8beznMKj4E7R6XuzTH+F9
+	hr8W2v/4suqaQvruH1pY79FDVzI3vPs0TBdiFiWd8lgjsh0cG009uGU8oV0Gn4cce0q8BBmJwgl
+	s6W/kRFyIwpmxhtd2r/WCxJIceF6doQfMmblLXo8vss4Gyz+0PakaHCE34cjykRD3Pa6L49AaE7
+	KKW1MQjZUoYT55W0wIF4rtao9bPVErmDokixzm2RmUYf9JdZpHGn9QfT7EWsEErqeBVPhpoTkhJ
+	TC1RY+
+X-Received: by 2002:a05:622a:2b4b:b0:55d:b673:cbbb with SMTP id d75a77b69052e-55e7da41df9mr25493171cf.54.1796813264695;
+        Wed, 09 Dec 2026 02:47:44 -0800 (PST)
+X-Received: by 2002:a05:622a:2b4b:b0:55d:b673:cbbb with SMTP id d75a77b69052e-55e7da41df9mr25492721cf.54.1796813264017;
+        Wed, 09 Dec 2026 02:47:44 -0800 (PST)
+Received: from QCOM-LDTZRie9bq.qualcomm.com ([212.136.9.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11da3e85sm37497055e9.9.2026.12.09.02.47.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:47:43 -0800 (PST)
+From: Peter Hilber <peter.hilber@oss.qualcomm.com>
+To: virtio-comment@lists.linux.dev
+Cc: "Michael S . Tsirkin" <mst@redhat.com>, Cornelia Huck <cohuck@redhat.com>,
+        Demi Marie Obenour <demiobenour@gmail.com>,
+        Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
+        Parav Pandit <parav@nvidia.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Matti Moell <matti.moell@oss.qualcomm.com>,
+        Jan Kiszka <jan.kiszka@siemens.com>,
+        Stefan Hajnoczi <stefanha@redhat.com>,
+        Trilok Soni <trilok.soni@oss.qualcomm.com>,
+        Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+        Peter Hilber <peter.hilber@oss.qualcomm.com>
+Subject: [PATCH 0/2] Add vendor-specific device
+Date: Wed,  9 Dec 2026 11:47:05 +0100
+Message-ID: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -111,108 +126,78 @@ List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00006E1F:EE_|PH0PR12MB8799:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7c036e4d-3b2d-4adc-86af-08df5598f5ea
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|11063799006|261009221227099003|261009223027099003|6133799003|18002099003|22082099003|56012099006|10067099003|261026121527099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261022075727099003|261022115727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	vK/zfrAJXp5CSFptUDURRF2F1iU5geWMot0FhzyyXhUlVr/qF8/AzRc/EvbTdfvE8Kt7s7q5lKcMgR5+SJJSx9U5QDvZHjj9y1McPlgLgkPSliJI/xzoK3tOV/12HOZMtai7pFoWcwLOR5dPfvxO4pFRa0V9nc8hroApd5WWKsKF3oVaO3Ovc6typD9QKfyRy3G6vP/6W6RglcQztGQ1M7GC+36NL0EWWXhasbQwNeX8/0HSbC59gmA4UlfeitBGiCmHZ11az0e3etH+9GoYaVHvSzytZgKUKd7WoMxuqGW7v0UohbEZcb4FTw+UAsH+lCPlyxBNdYDgejIzsdzVzXYGS+x4q72amTVlB8QWD3403EQxCy5m9qXQlccFTdVj+OaYjXzRkLwClIHSMM/zX+Utk32UteXopnOju3Lg3DXOFy6vbBBY58uFrq+Tt6h3yCdnFRWDU2pcK8T76LRAJCvsLrp1xOj0VodGkp0tPpkWhMEk6m958mKQcmf59aInAfIYB8Cy/hK7sXMGCELk48WR39f5qEwd0pjkl+WwegoNtOf5IPy+GYvQTDh2NkvcgdxqqY8AMBZqN3yvR0dbTcCIkBYrSuoGDoYYDcwYZm7jPD9E1XckxZiluoU0HCCWfC3UBCLF6Mfalmgrscex9GMsQYqUR4diWEblv1iLDn3/bLn4AY5y09tfGtxLeupC/YAp2MqvM6ymiXwNb330og==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(11063799006)(261009221227099003)(261009223027099003)(6133799003)(18002099003)(22082099003)(56012099006)(10067099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261022115727099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	cmtssaqjSzKkDOauQSI50xvW/aHHoCO5V45+Ntwfu5ODl0dNwCY7AdVlTRA5g/uhd3ubo3LE/yZooiKZ1L9wgNLO7cajmr9kEoU1Fk7wZbRn0ua3QPGLQhGfaUgSYekLynN0o6wW+1hqM1kkzdQxCEa5Snw3pW1WqAwJrJLqMhdF7Q+/ZwRwIdvmTV8w6G3DNqE4ci5d70ozBZm2dL5tek/LigrWYz2TbVMJNeka+C84ErJIUw3YUraBHXH/lvQnsph5rjSvXcb59fUA1JHP/azkaRWnkhKeOcIdRsyMY9lClSmf5VeWJJ7hv7on60tx3UNYXFNKfApkbRJTq9XjRqcRDixMaZGQcfF7hOXM+Ufnp+v5ctzRmhcDJ8xXhJsDfa9oJTzEZobH91oMirJiIgLC3+VP2ULh29hMZav36ywwGT7mV52/3BQTSc4ko4ay
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 02:05:55.8634
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7c036e4d-3b2d-4adc-86af-08df5598f5ea
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF00006E1F.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8799
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfX6I/TUxRy48Tz
+ /SfritBwQcn/NrRWIUcrSbs+Hqv0m8duvFzQs0odnzRD/ESBPBtpygpRzD2z2dVk7IC4fqjftjc
+ uU0ojHa7H9X86/r56HYIvvHuqqdGjebfFw7QVxBNAt92gZH1/ahEhp68t+zimN7xsvv2mBrjeP8
+ u+oU/1jUEKBAWSfvgLFUpSrk+mFEy0ZTv9CBqUDCRFL2xwQ3Fti0xhH5mOJsjMbFlktYj/wAla5
+ j+fgi9fDqyhtWBMXtQgF6qbcvndyotzp2Zn7QeGUbHifEw+bVL9WRL+NrLiE5YDfYjzGZ1dz+mh
+ z/8dlGzClTScf4JNbX9bQmyRx5xIyscsSoAFzbgMsvvydsWtMfLRsmpHs+V0ypapplaKlsOlqAR
+ vfDvlhqsZaQLht48SzOgC906EbegDPvd5A+SLCPj6qrNq1RUBGVQeOZH8C31EsthPLlJYkYiv2I
+ nZ2DomQ2v0pJZDtA7Ww==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfX+HHvs/aoBBSc
+ lWcPfdMpxXZTb4nFeXzN1OZwyCZkPe3IRB+i8S3JwCdZxoaeJRuhkdXinghHVRWmLPR6MT5rDa6
+ 7uKOuagH0iAIK5lJrsOMLNPZxhxVaQE=
+X-Proofpoint-ORIG-GUID: DcHMVml1DL6ggvS7i71yX8eSc6x83BRh
+X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b1931d1 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=eJqlfArth77X5_zVQ3AA:9
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-GUID: DcHMVml1DL6ggvS7i71yX8eSc6x83BRh
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
+ spamscore=0 clxscore=1011 bulkscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090039
 
-Add VIRTIO_GPU_BLOB_FLAG_USE_READONLY for guest-only blob resources the
-device must not write, and the VIRTIO_GPU_F_BLOB_READONLY feature bit.
-How a context uses such a resource is up to its context type. Feature
-bit 6 and flag 0x0008 are proposed assignments.
+This series reserves device ID 52 for vendor-specific devices and adds a
+minimal device specification for them, as suggested in the discussion
+of the QPSFI device ID [1][2][3][4]. The series supersedes the QPSFI
+patch [1].
 
-Signed-off-by: Honglei Huang <honghuan@amd.com>
----
- device-types/gpu/description.tex        | 19 +++++++++++++++++++
- device-types/gpu/device-conformance.tex |  1 +
- 2 files changed, 20 insertions(+)
+The Linux DCP display driver series [5], to be updated, is planned as
+the first user. That driver is intended to be upstreamed.
 
-diff --git a/device-types/gpu/description.tex b/device-types/gpu/description.tex
-index 12ac0be..a11051d 100644
---- a/device-types/gpu/description.tex
-+++ b/device-types/gpu/description.tex
-@@ -39,6 +39,8 @@ \subsection{Feature bits}\label{sec:Device Types / GPU Device / Feature bits}
-   synchronization timelines supported.  Requires VIRTIO_GPU_F_VIRGL.
- \item[VIRTIO_GPU_F_BLOB_ALIGNMENT (5)] configuration field
-   \field{blob_alignment} is valid. Requires VIRTIO_GPU_F_RESOURCE_BLOB.
-+\item[VIRTIO_GPU_F_BLOB_READONLY (6)] VIRTIO_GPU_BLOB_FLAG_USE_READONLY
-+  is supported. Requires VIRTIO_GPU_F_RESOURCE_BLOB.
- \end{description}
- 
- \subsection{Device configuration layout}\label{sec:Device Types / GPU Device / Device configuration layout}
-@@ -628,6 +630,7 @@ \subsubsection{Device Operation: controlq}\label{sec:Device Types / GPU Device /
- #define VIRTIO_GPU_BLOB_FLAG_USE_MAPPABLE     0x0001
- #define VIRTIO_GPU_BLOB_FLAG_USE_SHAREABLE    0x0002
- #define VIRTIO_GPU_BLOB_FLAG_USE_CROSS_DEVICE 0x0004
-+#define VIRTIO_GPU_BLOB_FLAG_USE_READONLY     0x0008
- 
- struct virtio_gpu_resource_create_blob {
-        struct virtio_gpu_ctrl_hdr hdr;
-@@ -677,6 +680,10 @@ \subsubsection{Device Operation: controlq}\label{sec:Device Types / GPU Device /
- memory access, sharing between driver instances and/or sharing with
- other devices. This is done via the \field{blob_flags} field.
- 
-+VIRTIO_GPU_BLOB_FLAG_USE_READONLY makes a VIRTIO_GPU_BLOB_MEM_GUEST
-+resource read-only for the device. How a context uses such a resource is
-+up to its context type.
-+
- If VIRTIO_GPU_F_VIRGL is set, both VIRTIO_GPU_CMD_TRANSFER_TO_HOST_3D
- and VIRTIO_GPU_CMD_TRANSFER_FROM_HOST_3D may be used to update the
- resource. There is no restriction on the image/buffer view the driver
-@@ -719,6 +726,18 @@ \subsubsection{Device Operation: controlq}\label{sec:Device Types / GPU Device /
- \item If VIRTIO_GPU_F_BLOB_ALIGNMENT has been negotiated, in
- VIRTIO_GPU_CMD_RESOURCE_CREATE_BLOB requests \field{size} MUST be aligned
- to \field{blob_alignment} as defined in the device configuration.
-+\item The driver MUST NOT set VIRTIO_GPU_BLOB_FLAG_USE_READONLY unless
-+VIRTIO_GPU_F_BLOB_READONLY has been negotiated.
-+\end{itemize}
-+
-+\devicenormative{\paragraph}{Device Operation: read-only blobs}{Device Types / GPU Device / Device Operation / Device Operation: read-only blobs}
-+
-+\begin{itemize}
-+\item The device MUST NOT write to the guest memory of a resource created
-+with VIRTIO_GPU_BLOB_FLAG_USE_READONLY.
-+\item The device MUST fail VIRTIO_GPU_CMD_RESOURCE_CREATE_BLOB with
-+VIRTIO_GPU_BLOB_FLAG_USE_READONLY if VIRTIO_GPU_F_BLOB_READONLY has not
-+been negotiated or \field{blob_mem} is not VIRTIO_GPU_BLOB_MEM_GUEST.
- \end{itemize}
- 
- \subsubsection{Device Operation: controlq (3d)}\label{sec:Device Types / GPU Device / Device Operation / Device Operation: controlq (3d)}
-diff --git a/device-types/gpu/device-conformance.tex b/device-types/gpu/device-conformance.tex
-index 782ef81..623333e 100644
---- a/device-types/gpu/device-conformance.tex
-+++ b/device-types/gpu/device-conformance.tex
-@@ -5,4 +5,5 @@
- \begin{itemize}
- \item \ref{devicenormative:Device Types / GPU Device / Device Initialization}
- \item \ref{devicenormative:Device Types / GPU Device / Device Operation / Device Operation: Command lifecycle and fencing}
-+\item \ref{devicenormative:Device Types / GPU Device / Device Operation / Device Operation: read-only blobs}
- \end{itemize}
+As the device ID alone does not identify the interface of a
+vendor-specific device, a driver is not selected based on the device ID
+alone. Instead, a normative statement requires that the driver identify
+the device by platform-specific means before setting the FEATURES_OK
+status bit.
+
+Requiring the identification only before FEATURES_OK allows for generic
+code, such as the Linux virtio core, which currently resets the device
+and sets the ACKNOWLEDGE status bit before matching a driver. Unlike in
+[4], the normative statement addresses the driver rather than the
+platform, as the platform is not a conformance target.
+
+This series does not define an in-band identification of
+vendor-specific devices. Such an identification, e.g. a UUID in the
+device configuration space, could be added later through a feature bit.
+
+[1] https://lore.kernel.org/virtio-comment/20261021180031.7175-1-peter.hilber@oss.qualcomm.com/
+[2] https://lore.kernel.org/virtio-comment/d4a11a65-ebed-41c9-8482-cf0ec94dce79@gmail.com/
+[3] https://lore.kernel.org/virtio-comment/CAAjaMXZgKGWL0dJJSh74Pf20EezY8zPOsSg1aNkp_ssvXuP7BQ@mail.gmail.com/
+[4] https://lore.kernel.org/virtio-comment/20261022091645-mutt-send-email-mst@kernel.org/
+[5] https://lore.kernel.org/all/20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com/
+
+Peter Hilber (2):
+  content: Reserve ID 52 for vendor-specific devices
+  virtio-vendor: Add device specification
+
+ conformance.tex                            | 12 ++++++++----
+ content.tex                                |  3 +++
+ device-types/vendor/description.tex        | 21 +++++++++++++++++++++
+ device-types/vendor/device-conformance.tex |  4 ++++
+ device-types/vendor/driver-conformance.tex |  7 +++++++
+ 5 files changed, 43 insertions(+), 4 deletions(-)
+ create mode 100644 device-types/vendor/description.tex
+ create mode 100644 device-types/vendor/device-conformance.tex
+ create mode 100644 device-types/vendor/driver-conformance.tex
+
 -- 
-2.34.1
+2.53.0
 
