@@ -1,125 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813270;
-	b=D22igZlv5CfzKxbhPhw7baruK3VDL2Ej7k0548yDVt6z4sGYcw0OCkKZZdj0P12rMzyb
-	 nRx0MUhh6vpunOkCgn4NrllxoFm5MUts+24UcBU+dI1dtnbRiRnomxQO9zc4fF1rk9JRF
-	 ibO2T05rQRM8BHOiC5Qtqka4LtVTRljqyyzR0v0/rGiAh/mLk0shzplMj4/+JludG+Bh7
-	 eOgNX7OtcRek/UpPwM4dKqqcspENK24YQpDF2f8ZHll1X2lOWSIqDwLLfdCo9XLcvq327
-	 Oxk8Wx6eoIyKePR0GiGpHCRTTY1QYnlLQrzHYkmrJp4IfnENzgRRG4nA2Uvj9n1AfNw==
+	t=1796819912;
+	b=0Lf7kI+sqyLDc6m+ydl8pA57rrQ+qWXbWioWTySqeUPjd78ig1SBqpPedP+Fb/t/C0cr
+	 BIPsxLhXhkWqng1WeUZMrr0da0CWyqjBAbrooeCvrQ5PFYfYSjkudAuhq5RxOj46WOgnk
+	 1jcuLiCWXpzNw+xlbLKyrvL2cqCuarDFVXW6se0WgeNr+b8+0GgbGzowPtdCwpGCOIr81
+	 HCvnYH1eP9OTHQvhsybhc3vfiszitr+fAGJo0yiDIvCSRerzDiFIYP0duPN+KvVX6e/Cz
+	 yICLNV8Xcq9bG/8xzie/E04YTvuR814P5BcYiYSS5WHWb+xxEDYguUggzbjQQZuy4xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813270;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=QX7KcgdX5v5aJ8Fc1a7414wuTnZAiGM90NesJ5gV81Y=;
-	b=ZSPdC70bemQ5U/IYoobZ+2oGPhGRxm5Xly+OhxlNNla2IMGlxMNV+BUoqLGfTUb00fVq
-	 r3f8oCqAFb2eS3VNuehffSsa1flxrwAOs3QWak9yinKkI6543PBXMYrIq6re4LlE0X2XN
-	 mQ3Kiyj2V6VPzTflqrN+HK85/24AWDC+gz/s21T39c4D/tiwrNlKlbtcO5z4QELukTDs6
-	 SbHfYtEtAcyCOmoPIUEoNZygBkaunG29o4CgxHwLVSzTTIQWBK9vbed6IWMeRKzp7nrpw
-	 QpBtwsKJCbK05ujdMNt2YwhSbPf33iH8fIRGtR4ggTBIWAh3WlAfKqTxSpPNc5JpSKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819912;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=oM6i02rgA/UKSwbRRBjsFguq7cpNW5L2gtI/gpceDtI=;
+	b=MZD4KMnoYn0zgE67DBfgVWKuETKgWCuL3P6S+HTLTkbhM/xSfYkA2VrOBirQsO6H3EAt
+	 OwBttXXHsV3rmHrYvuya4yyz/fi5dFUVtgMPgaJMlXtZNVHgA6Af9Y5ZckA3F9aoUEHn6
+	 DpeWjdYGYLRVETHOdu3Y8dKh1agqQPpuq70QueCQXKgG5vTmClHU0ewWJBtG3MoxK2Fx8
+	 HKz04VOU0nV8QVLzCuzGt19n806MHGwlzuKJVV8oUESpiohS9zxP6ABIEEyyyvOET7VZF
+	 tzgNKv7yAc5bjX0mjqukNUL8bmVB7yoV856R4IQcVNncguVxJD+eSpPHcAKOuN80buw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kC86cG5L;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WbFQaCv2;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="YsXPrH+/";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A08606A31D
-	for <virtio-comment@lists.linux.dev>; Wed,  9 Dec 2026 10:47:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A08606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23790606A31D
+	for <virtio-comment@lists.linux.dev>; Wed,  9 Dec 2026 12:38:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23790606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kC86cG5L;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WbFQaCv2
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASZQX1407364
-	for <virtio-comment@lists.linux.dev>; Wed, 9 Dec 2026 10:47:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=QX7KcgdX5v5
-	aJ8Fc1a7414wuTnZAiGM90NesJ5gV81Y=; b=kC86cG5LjqYehCta1n7F0N+ekis
-	MrPhlANVdpuv+cVXb+lnjlFadA7BAhKI7m5T3ZtErSngcADNXobtYVuflGjsExAF
-	mYrWsKV7gGGwUpoWKNLSqjylOPhEs9B6Jj5pMUITTCXxJ/cbVQziZyACq8vPQ19W
-	m1jGGoyAEwoIXtoAWLZGd2Ql1kMX6v7zPPk/tT/zqxldvEdvCdgZBUAuTF8tW3hc
-	qpQIN/9hVWJ/58krVyh/6RJtOTaE4QVm04TxYeDkRTzbnaPybj10GwjohKVzAN5G
-	8RWSe7nCjfnYkVyzz4yAargvmTG7dVxhnzwZHwnwKmuIIBBFhcl9F9Lo24g==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeresb168-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <virtio-comment@lists.linux.dev>; Wed, 09 Dec 2026 10:47:48 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55e521df962so11272551cf.1
-        for <virtio-comment@lists.linux.dev>; Wed, 09 Dec 2026 02:47:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YsXPrH+/
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso5981915e9.3
+        for <virtio-comment@lists.linux.dev>; Wed, 09 Dec 2026 04:38:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796813268; x=1797418068; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QX7KcgdX5v5aJ8Fc1a7414wuTnZAiGM90NesJ5gV81Y=;
-        b=WbFQaCv22fVKT+DAoJblO1e3cwavJCQv2Q2rj4N0bRh6t4WRjhuyx5WAnO6KtrxwIW
-         q1WhvD72lUR9Whg9VYcKuT6eqvn1lhlhxN7EFlOmOZmdn4Y9vTKo3cwPDbwiNrdUzR04
-         3ifx1gcLZZJcKwBAHue5yF76Z8WX8W4yWVCg8LpegNpvcWle6x7Yj96ntUQOmKgvfmWc
-         KNN4v0K/7ubRqRdoWa6UTy5dPQo2fjzVNM4UoQ7bPdIl5DHkoLO604Yn0Fe0x05hIm3J
-         tT4RPlp6Szi6CPZ1VOoI8GoMG63keqhzQaKh18lY9Ktd1Zkc5v4JQx+d3ML7y4WZVUzJ
-         z3kg==
+        d=linaro.org; s=google; t=1796819909; x=1797424709; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=oM6i02rgA/UKSwbRRBjsFguq7cpNW5L2gtI/gpceDtI=;
+        b=YsXPrH+/Szxzg2/BvdcYGMvNAbivLcXq0JHhHGywmM6g8Tb6GGYjyS5Rg8DEXzjGrg
+         82ePvehm4x9X+Kof1IbX84b0EkgN3UvanMy1s5mMXxJGxHGbfFTL0aFLNnuNCgZPSQaD
+         LHIDZoCMdnKpY06I9ikIm/tf4QLIUvhHnWUnZgEkMOG+xOTD56j+lv7Pwcm/UW6YQAD4
+         wEgAS6ZHPTTPW5/LWMflSrg9pDTi/irgWt/t21RFm57hA1srtngU/15fXL6Ugsgq5oKi
+         zp0L+nnk8lyAA4900ewSym7vo7wJsIzYh6QmkvxPx03x0iX83/277jBmB7Z6KtEWMGZB
+         DB6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796813268; x=1797418068;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QX7KcgdX5v5aJ8Fc1a7414wuTnZAiGM90NesJ5gV81Y=;
-        b=UbSDjtrds+yquX9Uki/QFqBnxkj0WkdN6L3H8aq3e20QpB9DSuq5PAY5vPfOvZHlev
-         4uBc6RjKWHRYN30q4wbAPAj8YjI3TNlRvV7hkxHzvhjJM0qKfewjHC4W4QdbzJHUBHB3
-         roi5fy445x1NqUH21gtI/AIywPIrhmvNWo+4KYJ1qirBvj5WAYTl0pe0LilzBFpFYyoU
-         uQK11QByoCG2PcTKnhIZ66pq4wItU/tVJObIEtTK5VouNvDg2dmZ6byhicVRJqVerJ4t
-         CEk4+uKE2W5xIc1941Sfj0rKwIA2V6f0qh1UibY/p2r0hr6SqrOrntGuWjHhK7S6OIrB
-         1Pig==
-X-Gm-Message-State: APuU4Z+JY9NnWuYQ6CxWyIgTlSNtEh/9bzpcGyrIMRheobUGAZU2TB/Y
-	Q0pwKqJGL3Qypo+587UfgYszwIsOR4N+M/7Qc9gAoO4+egGBJBo2/BfZY03x+US85V29TzcbsAd
-	iitFafrIp9OuX6HF/oi+fV9tzlPjzvBVJxk8e9xvHnKPGmpG7eXlEdPTWGYZfqXkeKjV9xRymBB
-	nrng==
-X-Gm-Gg: AZFdTZcTtah8fOqPF5G+Q4EB+oaauiNPGpmQWP1P7RcURsZPaQ+gfpaTSk6nzt7Z4S9
-	hmyaEyhmE7nrJs6YfanIsS3CRf9vlJMEj0n6m+6ASeo58DXBTF0rwobk+QpBCgMMzfKjisYY1k3
-	+kI6C/jt0eBTn3z2YcOpdYNO4T2zH4qTAR2XeJf08mJuvx8c6K7/q6BpVsfxqCP+aELit8oXKYK
-	WOo0s2dEYJZKAPAu9ZBExStc9fNeVn/s2ziWMRnpueX+lMRRmBRlBhROIAAyJKDUS+id8ay0scb
-	BeXrbyffsEFNxjcPLkab8dUEgWCA7Erc4RxiXZrw0vrqjs/DTuf7EaqtVQ6YEPAYPSYuY6fj8Sa
-	TqD3/jNlt0x03sqLIY4VEqlUDIchFC1kDomIhjiRVOt4vWTKHravxn5ojIV2cHkzYy0n9c0Fccb
-	X2u3ut
-X-Received: by 2002:a05:622a:190e:b0:55d:846e:5bf5 with SMTP id d75a77b69052e-55e7da25454mr29073741cf.38.1796813267641;
-        Wed, 09 Dec 2026 02:47:47 -0800 (PST)
-X-Received: by 2002:a05:622a:190e:b0:55d:846e:5bf5 with SMTP id d75a77b69052e-55e7da25454mr29073421cf.38.1796813267110;
-        Wed, 09 Dec 2026 02:47:47 -0800 (PST)
-Received: from QCOM-LDTZRie9bq.qualcomm.com ([212.136.9.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11da3e85sm37497055e9.9.2026.12.09.02.47.45
+        d=1e100.net; s=20260707; t=1796819909; x=1797424709;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oM6i02rgA/UKSwbRRBjsFguq7cpNW5L2gtI/gpceDtI=;
+        b=Ae7VBo+/l2yyzitQfHkRrt9sfRmv5/9Og5YiFhkQiIOL6uHckq1tZ+UBL+4TVw/k0m
+         dPatVSCVbwBmHnpz362KN24RKYOo9aMeE6n6I+xtUNLnZKCKetm3zWngr3kLqC3MfZJp
+         7Q5lt8zWdYdFLpGYw6Y+PnaFdugbcSzsDLHO5ra8Q1DDGikYX+b44L6hIWPkoujSIICn
+         u5jRMFerb6Dhpx1Yd6tf6k8n33yKPpQIVyJbZthxVQkdwEPDPbrK84fHETGKHlM4oRqK
+         52e1F5MRmb3E+Jl7f8w6Ahpb5bG/rdOOzYM1M5HtvNsOhvzBm4ulvDnVz17LuOpQiDBK
+         Nnxg==
+X-Gm-Message-State: APuU4Z9OzdV8Zn2Um7XgxT2INNDtRQkn3SyugNx2+YTEbwaiEKKK6JgY
+	aYsq1iJLLKmctlThSymICXCrm6dYVPjZMhAolL7pApXKIPWCAyq0BQG6xnMofSeAABg=
+X-Gm-Gg: AZFdTZcfvIt3m0HJbCwiXg1l5HrTKQwxszHFY4neqGKLgi3+uMHaIUITL24A65dTIq+
+	wMHzphrqxKjacpy3TYuoURdwu1YvGt1TXVvzlkmK6ewCZKNWSa7LJR2CIA5GQpc0VU+PYm7aWVS
+	0HysJr9by9ePI2NoN8TP/Q2uHzRWoedx7zyuiPFb8xo6f5lyORHmHa4yAYUgB91q1xig35HKBTN
+	MHImcbw9vXqozpzZzXiB0iIqzBuFJjOLtaDAzJIw7J1g9WHNo1bBZdGg2ereqFs0B89Krs1TqiN
+	WH30DXyRJA7GAmrGtFOZy+zH/v6sY4LmItKKXIQpForNQ8Y4jlt7dKEJuvw/bEuTCk82dKyEyKl
+	++1wVQNrhAZNOGMv2Y54Ic8UhpMKe+pjV6CsuBTNMsYrPZBH0YUYxv4Il3IWfcKuakBZiLiLljl
+	8LjlEmXyNeD31e9JcY/6zJVD5p1GX8qCL+Ph7EcoK+vqIL6u9IJIc0Jx+YN4HUeJVHKEcyCAFGT
+	VIfEJ2KtJSJ6JxHIJnQgVGQlZbNV7gefKR4ww+UJ/p1ruDTXp+cx4Zf7KuqYN0Gw0neTbLKs6Jn
+	dYhXRc7+hKnY0rE8dAsEiRgLHg0WINJTl/YstWqL3SLAOpPlmW1q2lpy3MIUx+Xf2+xeKamzx1Q
+	2ywMy+saLppNXarqvgQUQ23laI8dlasCbY70TzoXZ9Ry7qD0X8MtHQX/ePwKUTTW9N/VHfCLZ63
+	hFgEeXVkbxaOGayqiamM512JPaR+xQ+PpByy4F7I1YhA54Lr4tALdGlJNSjTaJWgYgpNNcwQ==
+X-Received: by 2002:a05:600c:4504:b0:4bb:6814:738c with SMTP id 5b1f17b1804b1-4bc0ed529f1mr48381135e9.22.1796819909368;
+        Wed, 09 Dec 2026 04:38:29 -0800 (PST)
+Received: from satan.local (ppp-2-86-128-127.home.otenet.gr. [2.86.128.127])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d3ee9dsm36588925e9.2.2026.12.09.04.38.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:47:46 -0800 (PST)
-From: Peter Hilber <peter.hilber@oss.qualcomm.com>
-To: virtio-comment@lists.linux.dev
-Cc: "Michael S . Tsirkin" <mst@redhat.com>, Cornelia Huck <cohuck@redhat.com>,
-        Demi Marie Obenour <demiobenour@gmail.com>,
-        Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
-        Parav Pandit <parav@nvidia.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Matti Moell <matti.moell@oss.qualcomm.com>,
-        Jan Kiszka <jan.kiszka@siemens.com>,
-        Stefan Hajnoczi <stefanha@redhat.com>,
-        Trilok Soni <trilok.soni@oss.qualcomm.com>,
-        Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
-        Peter Hilber <peter.hilber@oss.qualcomm.com>
-Subject: [PATCH 2/2] virtio-vendor: Add device specification
-Date: Wed,  9 Dec 2026 11:47:07 +0100
-Message-ID: <20261209104707.5845-3-peter.hilber@oss.qualcomm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
-References: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
+        Wed, 09 Dec 2026 04:38:29 -0800 (PST)
+From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+Subject: [PATCH RFC] VIRTIO 802.11 device
+Date: Wed, 09 Dec 2026 14:38:24 +0200
+Message-Id: <20261209-virtio-wifi-v1-0-fdfdfe626f6d@linaro.org>
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -129,165 +93,95 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfX0pkmZ86Mh1yQ
- fCSWFPPS6ZSOQZ5FFCgwclqgMrHCsTUO4r9vocz7VZWRsoVj/JoFRNZIVdfMoE5kU+79FpqTInc
- wzob8nIsot4u8BXrHISO00nOA5ZbJSo=
-X-Proofpoint-ORIG-GUID: SLL2IYCZ2zTdX0h77LpTNqf65Q9Gjy-P
-X-Authority-Analysis: v=2.4 cv=brvZl0ai c=1 sm=1 tr=0 ts=6b1931d4 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=KKAkSRfTAAAA:8
- a=20KFwNOVAAAA:8 a=EUspDBNiAAAA:8 a=AHC8O3fH5-5a4wFNYLcA:9
- a=dawVfQjAaf238kedN5IG:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfX0XL++51FGL9X
- YXn83GQnvQ4CHoVtwmGXoxP5Xa1gYJBoCtagEXnxLPhcxd4VbaM/npKkS2HOIZ3VigJOimHuwmb
- wseV8kGVj+4ZLlxc0hSkJpN2ZhtmqoJlluu2aeVmCNiI4VoyOmIXXfx64CFjA36OXiW7Mpi2GpO
- Ao+v5L6SwXOqszWL7LJR6vTTzXzf6aIF7pumozPNZDKgIepPnxFIQ7BiFS3cHVgdu7BSMsBZ8Ze
- edPqnKCHvRotBGPyE8uR3ZQjDzpLESXmcDUB1jXZy9++WNN7dVn+Hjj7EwFyAKIrrJGHB61RJ5q
- yapqyCKceXT6NHxtk89rex/liIKa5bnoevgS4nu5rrRwOloMUBOg1BIXJjrB7CIkRpnsUUfKVRk
- vdw9PrUtC6j2xTsBh7wSN08Elw3Beie3dh9EArkuQIA2tA22fuv+WPAjYiexrwCs2EK8C0tCRVq
- 7Yaj2Ro66y52IDOjBbw==
-X-Proofpoint-GUID: SLL2IYCZ2zTdX0h77LpTNqf65Q9Gjy-P
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 phishscore=0 priorityscore=1501
- lowpriorityscore=0 bulkscore=0 impostorscore=0 adultscore=0 spamscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090039
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNL3bLMopLMfN3yzLRM3TRDc3NDcxMLExNLMyWgjoKi1LTMCrBp0Up
+ Bbs5KsRDB4tKkrNTkEpA5SrW1AJzyQel0AAAA
+X-Change-ID: 20261209-virtio-wifi-f17717484496
+To: virtio-comment@lists.linux.dev
+Cc: =?utf-8?q?Mitsuya_Ikuya_=28=E4=B8=89=E3=83=84=E5=B1=8B_=E9=83=81=E5=93=89=29?= <mitsuya.ikuya@jp.panasonic.com>, 
+ =?utf-8?q?KUZU_KAZUKI_=28=E8=91=9B=E7=94=9F_=E4=B8=80=E6=A8=B9=29?= <kuzu.kazuki@jp.panasonic.com>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Johannes Berg <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org, 
+ Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2271;
+ i=manos.pitsidianakis@linaro.org; h=from:subject:message-id;
+ bh=VYqBDGJQcvt5IlKYOwUxcdDOrpGxqEsHF+zNU2pvbSI=;
+ b=owEBiQJ2/ZANAwAKAXcpx3B/fgnQAcsmYgBrGUvDUNbbrb8l9cHBjJfY49EumME+KxidKkKZ7
+ NAsZ9g48wqJAk8EAAEKADkWIQTMXBtORKBW84dwHRB3Kcdwf34J0AUCaxlLwxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDMACgkQdynHcH9+CdDgNg/8C8d4Amvn3gTib7otJ7wRE+PF+7Hf9E6
+ fh/QNiGdaW82Qz88X/H61EoC8GzAWwZXSvxecUnghT9aiMl7yUerweYLJCo5ThRQpGKfobLMKkX
+ vFwk4DJIAafQejwM4cFkzRIfgvXJz0KuxQR02zfue1U2kZduTyfZcbIIPONkC0jQmF0f0BnlxIZ
+ AxLQrIEEo00NOUQQ0iWadvOizu3kq5ocqn9XtSDF7FJnGPzh2ZzyDU6Xo3gK6ZwuSveLeVusv3i
+ CqDBiWHD5BEgD/e/Ya3LUyCz10gHGycFFAkH/ov/lXX6fzFBQE7NWuFjl/yIcZiD+DtFZV7winf
+ pDV8COenx4hl8JtGJ5PfLYepsx//7yEMWZui431hrf0Tr+IE8SK9venF25PctDWMS1m5O9Mc1ck
+ gstf+58oOQwjPS34cSzRdneM09K5KCr9eycCTgvv17FzQkOErUTQgoLX4Ssqw8qLDEXzyuQhnzo
+ Kxm7Yz6eiyxx80jqzb457qN5HLwWMf0oi7nZBQiL45T6iuYG2a2Clg+rKE8Zgdr2tmOPU9Ug0ER
+ N8FEso+7J80WcMEuwVdNBG/mV/9QPpqUyUh2bjrTEH3Zw9quI6ojb81gPlkX9wbXPCMDooqKo0N
+ tI7F8ZVMF8+noLntakQxrOVji1DoIIR78V5NpzA42fqGU6VnVzUE=
+X-Developer-Key: i=manos.pitsidianakis@linaro.org; a=openpgp;
+ fpr=7C721DF9DB3CC7182311C0BF68BC211D47B421E1
 
-The device ID alone does not identify the interface of a vendor-specific
-device. A driver which is selected based on the device ID alone could
-drive a device of another vendor, or another device of the same vendor.
+This is an RFC proposal for a virtio device that allows the
+virtualization of 802.11 protocols such as wifi.
+It reappropriates the already allocated mac80211 wlan device ID, 10.
 
-Require that the driver identify a vendor-specific device by
-platform-specific means before setting FEATURES_OK. Leave driver
-binding to the platform. Leave the device-specific interface to the
-vendor.
+The generic architecture of the device operation allows for device
+backend implementation to take many forms:
 
-Suggested-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-Suggested-by: Michael S. Tsirkin <mst@redhat.com>
-Signed-off-by: Peter Hilber <peter.hilber@oss.qualcomm.com>
+- A completely simulated wifi device
+- A userspace application that controls the wifi hardware by
+  communicating with the kernel (like e.g. wpa supplicant)
+- A kernelspace implementation, such as vhost in Linux or an RTOS driver
+
+For our proof-of-concept we developed a userspace rust-vmm device
+backend that controls the wifi device with the nl80211 API and in turn
+exposes a HardMAC interface to the guest.
+
+Both rustvmm device backends and guest frontend driver can be found
+here:
+
+  https://github.com/epilys/vhost-device branch `wifi` (current state tagged as wifi-rfc-2026-12-09)
+
+  Directory:
+
+  https://github.com/epilys/vhost-device/tree/wifi-rfc-2026-12-09/vhost-device-wifi
+
+  Usage instructions:
+
+  https://github.com/epilys/vhost-device/blob/wifi-rfc-2026-12-09/vhost-device-wifi/guest-driver/README.md
+
+We plan on also posting the guest driver as an RFC to LKML/linux-wireless.
+
+I was able to verify its operation in:
+
+1. Station mode by being able to associate with a 2.4/5GHz station, with
+   and without authentication.
+2. AP mode by creating 2.4/5GHz access points, with
+   and without authentication.
+
+PS: No LLMs/Generative AIs were used for this effort; I take responsibility
+for any mistakes and/or oversights.
+
+Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
 ---
- conformance.tex                            | 12 ++++++++----
- content.tex                                |  1 +
- device-types/vendor/description.tex        | 21 +++++++++++++++++++++
- device-types/vendor/device-conformance.tex |  4 ++++
- device-types/vendor/driver-conformance.tex |  7 +++++++
- 5 files changed, 41 insertions(+), 4 deletions(-)
- create mode 100644 device-types/vendor/description.tex
- create mode 100644 device-types/vendor/device-conformance.tex
- create mode 100644 device-types/vendor/driver-conformance.tex
+Manos Pitsidianakis (1):
+      Add 802.11 Device
 
-diff --git a/conformance.tex b/conformance.tex
-index 9af31e2c0ff6..8166d8cd072b 100644
---- a/conformance.tex
-+++ b/conformance.tex
-@@ -37,8 +37,9 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
- \ref{sec:Conformance / Driver Conformance / PMEM Driver Conformance},
- \ref{sec:Conformance / Driver Conformance / CAN Driver Conformance},
- \ref{sec:Conformance / Driver Conformance / SPI Controller Driver Conformance},
--\ref{sec:Conformance / Driver Conformance / Media Driver Conformance} or
--\ref{sec:Conformance / Driver Conformance / RTC Driver Conformance}.
-+\ref{sec:Conformance / Driver Conformance / Media Driver Conformance},
-+\ref{sec:Conformance / Driver Conformance / RTC Driver Conformance} or
-+\ref{sec:Conformance / Driver Conformance / Vendor-Specific Driver Conformance}.
- 
-     \item Clause \ref{sec:Conformance / Legacy Interface: Transitional Device and Transitional Driver Conformance}.
-   \end{itemize}
-@@ -68,8 +69,9 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
- \ref{sec:Conformance / Device Conformance / PMEM Device Conformance},
- \ref{sec:Conformance / Device Conformance / CAN Device Conformance},
- \ref{sec:Conformance / Device Conformance / SPI Controller Device Conformance},
--\ref{sec:Conformance / Device Conformance / Media Device Conformance} or
--\ref{sec:Conformance / Device Conformance / RTC Device Conformance}.
-+\ref{sec:Conformance / Device Conformance / Media Device Conformance},
-+\ref{sec:Conformance / Device Conformance / RTC Device Conformance} or
-+\ref{sec:Conformance / Device Conformance / Vendor-Specific Device Conformance}.
- 
-     \item Clause \ref{sec:Conformance / Legacy Interface: Transitional Device and Transitional Driver Conformance}.
-   \end{itemize}
-@@ -170,6 +172,7 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
- \input{device-types/spi/driver-conformance.tex}
- \input{device-types/media/driver-conformance.tex}
- \input{device-types/rtc/driver-conformance.tex}
-+\input{device-types/vendor/driver-conformance.tex}
- 
- \conformance{\section}{Device Conformance}\label{sec:Conformance / Device Conformance}
- 
-@@ -264,6 +267,7 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
- \input{device-types/spi/device-conformance.tex}
- \input{device-types/media/device-conformance.tex}
- \input{device-types/rtc/device-conformance.tex}
-+\input{device-types/vendor/device-conformance.tex}
- 
- \conformance{\section}{Legacy Interface: Transitional Device and Transitional Driver Conformance}\label{sec:Conformance / Legacy Interface: Transitional Device and Transitional Driver Conformance}
- A conformant implementation MUST be either transitional or
-diff --git a/content.tex b/content.tex
-index f962a6a2c4d2..c3bc3f9c5ef3 100644
---- a/content.tex
-+++ b/content.tex
-@@ -839,6 +839,7 @@ \chapter{Device Types}\label{sec:Device Types}
- \input{device-types/spi/description.tex}
- \input{device-types/media/description.tex}
- \input{device-types/rtc/description.tex}
-+\input{device-types/vendor/description.tex}
- 
- \chapter{Reserved Feature Bits}\label{sec:Reserved Feature Bits}
- 
-diff --git a/device-types/vendor/description.tex b/device-types/vendor/description.tex
-new file mode 100644
-index 000000000000..9a37391ce58f
---- /dev/null
-+++ b/device-types/vendor/description.tex
-@@ -0,0 +1,21 @@
-+\section{Vendor-Specific Device}\label{sec:Device Types / Vendor-Specific Device}
-+
-+The vendor-specific device ID is shared by devices whose device-specific
-+interface is not defined by this specification.
-+
-+\subsection{Device ID}\label{sec:Device Types / Vendor-Specific Device / Device ID}
-+
-+52
-+
-+\subsection{Device Initialization}\label{sec:Device Types / Vendor-Specific Device / Device Initialization}
-+
-+The device ID alone does not identify the interface of a vendor-specific
-+device. Therefore, the device ID alone is not sufficient to select a
-+driver. Instead, the driver identifies the device by platform-specific
-+means before setting the FEATURES_OK status bit.
-+
-+\drivernormative{\subsubsection}{Device Initialization}{Device Types / Vendor-Specific Device / Device Initialization}
-+
-+The driver MUST NOT set the FEATURES_OK status bit unless the driver has
-+identified the device, by platform-specific means, as a device which the
-+driver supports.
-diff --git a/device-types/vendor/device-conformance.tex b/device-types/vendor/device-conformance.tex
-new file mode 100644
-index 000000000000..97fb61f078f8
---- /dev/null
-+++ b/device-types/vendor/device-conformance.tex
-@@ -0,0 +1,4 @@
-+\conformance{\subsection}{Vendor-Specific Device Conformance}\label{sec:Conformance / Device Conformance / Vendor-Specific Device Conformance}
-+
-+No normative statements apply specifically to the vendor-specific
-+device.
-diff --git a/device-types/vendor/driver-conformance.tex b/device-types/vendor/driver-conformance.tex
-new file mode 100644
-index 000000000000..c376a504f015
---- /dev/null
-+++ b/device-types/vendor/driver-conformance.tex
-@@ -0,0 +1,7 @@
-+\conformance{\subsection}{Vendor-Specific Driver Conformance}\label{sec:Conformance / Driver Conformance / Vendor-Specific Driver Conformance}
-+
-+A driver for the vendor-specific device MUST conform to the following normative statements:
-+
-+\begin{itemize}
-+\item \ref{drivernormative:Device Types / Vendor-Specific Device / Device Initialization}
-+\end{itemize}
--- 
-2.53.0
+ conformance.tex                          |    4 +
+ content.tex                              |    3 +-
+ device-types/wifi/description.tex        | 1283 ++++++++++++++++++++++++++++++
+ device-types/wifi/device-conformance.tex |   15 +
+ device-types/wifi/driver-conformance.tex |   10 +
+ introduction.tex                         |    5 +
+ 6 files changed, 1319 insertions(+), 1 deletion(-)
+---
+base-commit: bb1dd2e1fe89b862f38f15873d835a698b196f89
+change-id: 20261209-virtio-wifi-f17717484496
+
+Best regards,
+--  
+Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
 
