@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.69
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.70
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796781961;
-	b=kiqynGTXTXFarMcFHbKu/4lIEANeoJsU/63GeKT12KeCitZYR6X6JbOl8mrd4W6r5tbb
-	 r2dkgfzs32q33dKdKlpgd5g/zXy+3/X2d6tV0/qzNupK+qxqnxfHn3IaLUcMcjGf1MQuA
-	 6Nc7ufwYwoEgQSp7nT6pNVtdP3aUaCptG0kteHfKhIAI/aXsaNGyW2keP+pnS78fYn6GR
-	 o7GbJ8Wj4c3oxfdjskxH+uQPUicobj5ZJCATall9L+08Y0xWAXNo3QgwZ7SvjarIAr+ou
-	 RPZahJk8msk6O70XFzceqUUbdWt45W6Pxd6qK6KvI2AxguoqBJ1AVQuAp81JWbzYKgQ==
+	t=1796781963;
+	b=tagh8Cl9H6d8aS6pxnBdKFdJySuva6EgPsJl81bewxeb+1j0m6A2UGgSr6qCXx/UydGr
+	 xk/zZoTMOsYTno3hAvdbHn0rbmF0Thu81qmJNtKhmpxxBG6uH9/J/gG6k45rzlkbr5HwA
+	 Jjpd8udANGvuriG0JlX1Ah5jGmfA8VtrpWQl+gtt/VMiSgnvckM7mDHgqzCJrhO/KXxho
+	 c+ZE+4kRziaA4ATA5B5MoMAahpwml/0VhT9cdNT0/xZXJQcWnSBORx5oyek9/oe06uDmp
+	 iHqlS93SOaUoe0LutqB9clh7vU4SsHaAp/YJIO7sf6H73G+fuddBjvZ4qDHQxcXwtRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781963;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XEhEqaTWu5/Laj+kPbccQbJgWv2MfJor/zkO0bAJezc=;
-	b=J0yUp2n0iFekeV4Ej1N664VQZPHk9eD6LWRsV7ZIXr1qsTsYxwSid1eZJ2TpH3bVNZDA
-	 9iq8ylbfuYbUl7//94IHIsgzVyBzs40avP/a9rjiJE/t+qk5rPhSNGstRRWy2oQs+I4o/
-	 idRa+QB0D1Tke6cuQx+vDEkFniiDn2Z/WBfg+zbCL0r37BLCPsXy77fAT+V3z/Uxe0vUi
-	 soXxr6wKcauBIRVsNg+O1w14llZqcopTWkA2tSXyYdAgluViY0Oh/wEMGLugN+os+Mq68
-	 x8aTNu/IELsm6QkcjjNaJpolTCoU86lwXRHXV6iMn9b1fTjxcaBwzfYoqE1N1tQGUMw==
+	bh=8Jrh+FygyGei9y9A3SbpcHC1GHhX8EEFES4ZpAr2bPs=;
+	b=QwVnfFfXEfGtPdtpaFfwuA1xMiDcVIF41Rrlaw3GWp2kDOEEJoJk+kwhYauMW6C3LcOz
+	 wwJZ6J45/2sBhHSjx+XJ1thsmAjE5AA8mgDvjkEJJGUKYVQ+RNg850ldQuvFdxBgdeDZr
+	 1k6c3sLxG3RS/G7KSXzz4Y2t1e06BwotqHZqyqN0Cd5jW2ApSSmnV6Q1MD4DIEKBv5SCN
+	 zuvrOV2w4XALb+byMLBjMQHggIgxm6mcMIo37GYTp1tZ9MCCjFAN6PesbMuAlDnJVaW0C
+	 3c994xv7g+Vr6uRLPdTsEBxGtOW0St1wUKWtgWQf8oxd+pSFBOituiMiWA5xhg98NGQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="VH5nrw/G";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.69
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011069.outbound.protection.outlook.com [52.101.57.69])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zapWck2n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.70
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010070.outbound.protection.outlook.com [52.101.201.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8533606A32F
-	for <virtio-comment@lists.linux.dev>; Wed,  9 Dec 2026 02:06:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8533606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037AD606A32D
+	for <virtio-comment@lists.linux.dev>; Wed,  9 Dec 2026 02:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 037AD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VH5nrw/G
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zapWck2n
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yHrhrmDu63GCLgW82neX9Q3PS0vy//urj804W5+ocl8EEU1KIU3PJr4lXQsqAHfTyLq2h38kgrLJH3yOXs5zMwnYX+XI2XApLiXCXhJA2lOHUUXr/hRhFz7t3LP6V5Qove/YW32Uqsb5V+DpWMsIRpSzTdL3DhGabJmOpnsditTq5XUtfWR7/cPOvxOa09iss5BSRGqrPEd2QFyfQK7E/n9gKLA9SV9bGFNZTaNymz3e7/LA6ZiWcbycxPWy41fJOf21vruizWv+xdQ74LxWdZF3+yiouMK6zdKoR6hKJKMzFlA417uzoIsrr8wXfxYyrRPllwZGM3Rg4PVS8dpuEw==
+ b=jqaBEWqiN9iBfhdN5S+WO+pzKFCKg+wuwgEROqVyq2lrUfnJoGAgD+3VybARHwY87akfeScrwmIo9LtGUM0DcocgoFhOwMvmDUABQtU77yDN0ZJecqtr9VNPu+MKMbFZwFDisPm0yA8lmeeIFgYQaUx6BQj9gwdLGU3sE4CwnecdafRLIMUxfDpOnYRZrPpmaUlC8jOcklVytCSekphk9nVMDYzaPuYCM+BSRQ4U6BExwFcYmNIipYkXGrDpimDcZPUu6CYKo2C0L8+lbSvLaa+wITXud2b9HA9f+RweqsfNusmhLWmoIShEiX1tiTK1bg1t3f3rCjsqcxQeIeCwUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XEhEqaTWu5/Laj+kPbccQbJgWv2MfJor/zkO0bAJezc=;
- b=RflUXZIkpISc9YGUAnuKeKAHG0WGQRFuIl1hxdtyqjVNzW3LQkHGxV5FDN6nQ29NF2jdiYDlkq+4dPc8ykXtI2MGz2iGQmvB2UsEX3PKx6bOWdY3bMFxm0T60IBts2gzWiSPCYhS/GPNnYxGvGEyYQNN2VmQfg1tJNvDF53L1qwfIOy0lkPZG4pHSCWfMEHmG9dPQ+65N9MODUt/d8iSeLXoD4jwbA2KbaVu6Bg2mSpjsJlPbc1QRHsg/x3h7JDdM4skCXy5TtvUA+Y+xCj+kVg4nZIvhy6N1D/VYV9r5Wyv8BnOg/DZXyfVIctT30U8fX98FurviBqpYl/dEUveBg==
+ bh=8Jrh+FygyGei9y9A3SbpcHC1GHhX8EEFES4ZpAr2bPs=;
+ b=cORIqwOMnB4rTtvoWfSLyK1Kk0f3adLurBvgvglRIxUU+B30NrS+NyGbFEb3n00YDKLukM5VO9fmjUX1r6oQ/FpbDkkltBtj+w2D1GICFBQw6v7FURKXusw93cuaaTz4li4JLiXx4kwd7iFtTZNvCMTiq4NaHu0LsBvm1+ADr8xwFvamJ+oUXUv2wVxpe56K1ihlzvm5Dh+25FMk6Fi2aFEOgB8x6nXBZWFsC5mGUhWG7U4QIrI918JWoAEeBYsIJj0EMWxTdNsinPPhHkS0mnbSNmZX3k1i3XovYqvM9sXmXItH5SZJAS2z0ZBR+XPQazY0F2lacb8s2PDFgtBUvg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XEhEqaTWu5/Laj+kPbccQbJgWv2MfJor/zkO0bAJezc=;
- b=VH5nrw/GCglhuiJWCRDALNwckX6SBlSfm1SY6g+BbUr9HMk7gftf0StcLWcuOPqniF5boNCg6FeJ0xgDbzHocWIB0qzQoMHvIHxDK9DauYbfLTN4zqN2cPTigV4C4Jt6hfwSyXfDZhX2f1OsukJYgpco+Fvi2zIkW1HHc0qdZ/4=
-Received: from DSSP220CA0005.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:3d3::13) by
- MN6PR12MB8472.namprd12.prod.outlook.com (2603:10b6:208:46c::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 02:05:53 +0000
-Received: from DS2PEPF00006E21.namprd05.prod.outlook.com
- (2603:10b6:8:3d3:cafe::53) by DSSP220CA0005.outlook.office365.com
- (2603:10b6:8:3d3::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 02:05:53 +0000
+ bh=8Jrh+FygyGei9y9A3SbpcHC1GHhX8EEFES4ZpAr2bPs=;
+ b=zapWck2nsftZKaYBJHVjk3IJlacDyjpH6mgI3+wNHUwMBK3LYDAkV53hYjY+a2YheRjqtFWnWztaYdDYqvvKMu+FcU9+W5TNVayW1AiEVHbnQGNRD+NGT/y1outiuwI0hV1W/Nt+BxxSYslJSIfGzgNf3nah/AnJnb0/MWDLjdQ=
+Received: from DS2PEPF00004563.namprd21.prod.outlook.com
+ (2603:10b6:f:fc00::519) by PH0PR12MB8799.namprd12.prod.outlook.com
+ (2603:10b6:510:28e::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 02:05:56 +0000
+Received: from DS2PEPF00006E1F.namprd05.prod.outlook.com
+ (2603:10b6:f:fc00::2e4) by DS2PEPF00004563.outlook.office365.com
+ (2603:10b6:f:fc00::519) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.0 via Frontend Transport; Wed, 9
+ Dec 2026 02:05:56 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- DS2PEPF00006E21.mail.protection.outlook.com (10.167.23.214) with Microsoft
+ DS2PEPF00006E1F.mail.protection.outlook.com (10.167.23.212) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 02:05:52 +0000
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 02:05:55 +0000
 Received: from honglei-remote.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 20:05:50 -0600
+ 2026 20:05:53 -0600
 From: Honglei Huang <honghuan@amd.com>
 To: <virtio-comment@lists.linux.dev>
 CC: Dmitry Osipenko <dmitry.osipenko@collabora.com>, Akihiko Odaki
@@ -95,9 +95,9 @@ CC: Dmitry Osipenko <dmitry.osipenko@collabora.com>, Akihiko Odaki
 	Chia-I Wu <olvaffe@gmail.com>, "Michael S. Tsirkin" <mst@redhat.com>,
 	=?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>, Ray Huang
 	<Ray.Huang@amd.com>, Honglei Huang <honghuan@amd.com>
-Subject: [RFC PATCH v2 1/2] virtio-gpu: propose a ROCm native context capability set
-Date: Wed, 9 Dec 2026 10:05:34 +0800
-Message-ID: <20261209020535.1963721-2-honghuan@amd.com>
+Subject: [RFC PATCH v2 2/2] virtio-gpu: propose generic read-only blob resources
+Date: Wed, 9 Dec 2026 10:05:35 +0800
+Message-ID: <20261209020535.1963721-3-honghuan@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261209020535.1963721-1-honghuan@amd.com>
 References: <20261209020535.1963721-1-honghuan@amd.com>
@@ -116,63 +116,103 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00006E21:EE_|MN6PR12MB8472:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6b12727c-b6b3-45f2-db0b-08df5598f42b
+X-MS-TrafficTypeDiagnostic: DS2PEPF00006E1F:EE_|PH0PR12MB8799:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7c036e4d-3b2d-4adc-86af-08df5598f5ea
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|82310400026|1800799024|36860700016|11063799006|261009223027099003|261021123027099003|261021133027099003|261021135927099003|261021130227099003|261021121427099003|3023799007|13003099007|22082099003|18002099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261026135527099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003|261026130827099003|261028144727099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|11063799006|261009221227099003|261009223027099003|6133799003|18002099003|22082099003|56012099006|10067099003|261026121527099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261022075727099003|261022115727099003|261102123227099003;
 X-Microsoft-Antispam-Message-Info:
-	MCpOu1kOzBqVODFVzJJN9YCqirTKhQtqbcQT1q1JOCybFTEUP3aMxIgUu1PV/Bnn2PyQFnWi1kKgEcTgZSoIrULLWlTsM7yS6Yh5pVEBhu/GIUczwicgMhUCWQuQCdlTeRlGjctoK9R7n25spCcdT7ZifGWCVytQ4cGGhfbSFhW0Dtntrd5mMGgs4FNrNW3Ai3lCEPEw3sI+9hrxPtx3lRIvlodnq6xi6UmqbPhynN5jJnOzfIHy0nHH2vTAU1WGPJBuCK9/2g7en0AZF2oi6bOQWgxHvgiYhgMSZ/dEXI7X1hmdHz4qSE4MTd24OhDjnoRcDb7J2bQRFiMlaVxW12EoEORK3KPJSZyiZEpYrPKXjgYF0AiUrgLTB0aliNZGh00ywoG7faFtTUyk94eJ93EdXnYV5r/mVJUYQbZYdi2nNMICMW4E0BUnZ2vJjl7EKAam9zPtUEk/JPY2kK86fI/4hsZfFDAEK9Sf37JZt3bLvaPkcuaY8gzq6ztjZtT4pzvzMip69qbc8c52hm7ZFfbOqRI/Npx/RW1yY5IOplu5oueoognYNTVUckaz1h3S7JMFWfhFoZ1AVjwsUrGWkzX/0gaFfCDMSJ1TDb2sbW4ap3lbckv7zEiX+NmZVBaAt3es3MDtkg3IQVfz3b9kWg==
+	vK/zfrAJXp5CSFptUDURRF2F1iU5geWMot0FhzyyXhUlVr/qF8/AzRc/EvbTdfvE8Kt7s7q5lKcMgR5+SJJSx9U5QDvZHjj9y1McPlgLgkPSliJI/xzoK3tOV/12HOZMtai7pFoWcwLOR5dPfvxO4pFRa0V9nc8hroApd5WWKsKF3oVaO3Ovc6typD9QKfyRy3G6vP/6W6RglcQztGQ1M7GC+36NL0EWWXhasbQwNeX8/0HSbC59gmA4UlfeitBGiCmHZ11az0e3etH+9GoYaVHvSzytZgKUKd7WoMxuqGW7v0UohbEZcb4FTw+UAsH+lCPlyxBNdYDgejIzsdzVzXYGS+x4q72amTVlB8QWD3403EQxCy5m9qXQlccFTdVj+OaYjXzRkLwClIHSMM/zX+Utk32UteXopnOju3Lg3DXOFy6vbBBY58uFrq+Tt6h3yCdnFRWDU2pcK8T76LRAJCvsLrp1xOj0VodGkp0tPpkWhMEk6m958mKQcmf59aInAfIYB8Cy/hK7sXMGCELk48WR39f5qEwd0pjkl+WwegoNtOf5IPy+GYvQTDh2NkvcgdxqqY8AMBZqN3yvR0dbTcCIkBYrSuoGDoYYDcwYZm7jPD9E1XckxZiluoU0HCCWfC3UBCLF6Mfalmgrscex9GMsQYqUR4diWEblv1iLDn3/bLn4AY5y09tfGtxLeupC/YAp2MqvM6ymiXwNb330og==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(23010399003)(82310400026)(1800799024)(36860700016)(11063799006)(261009223027099003)(261021123027099003)(261021133027099003)(261021135927099003)(261021130227099003)(261021121427099003)(3023799007)(13003099007)(22082099003)(18002099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261026135527099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026130827099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(11063799006)(261009221227099003)(261009223027099003)(6133799003)(18002099003)(22082099003)(56012099006)(10067099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261022115727099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	J/aikRRyB9lk9x5itezsT09AqDNhHVJm2M8JwdMsvvWiKTg7NWgHXDaOO6/Rwua9DyOv3xpEHso4wtEmnEvlMscN7DLf+ARLnKJFDOgj76yfZZ7nazbBYE3l6ni0037Xrj58udsBOxNfhKXY8kYjmIWHoeIZ/0WDh2lPqK+x/Lo8fPn7W+gbJ2EvRvvyiAr/LUokGkLA9nEW9gHnWILW4B2Q1RgsPfG1XyGO6P08zRMH2pE2x6R2Y1mRDHwMzYK4uXJYuk7e8FAbgcUpsVZr4uCnFGZ8eDTDQf6b44XOQGKe6I2K8ol1X1m+L3npAlVTriyypHPAGp3aLie6oWayqrUz7kiwWGduwyl/t0b6Hjn1NoaMUgIU5mLPVONqb3G9LUipvdqA7ZquV6JwiMJYPJKf+XqAtCPW6pU4S6/Me5emGQ4YwjXFrtsOBl+63rEp
+	cmtssaqjSzKkDOauQSI50xvW/aHHoCO5V45+Ntwfu5ODl0dNwCY7AdVlTRA5g/uhd3ubo3LE/yZooiKZ1L9wgNLO7cajmr9kEoU1Fk7wZbRn0ua3QPGLQhGfaUgSYekLynN0o6wW+1hqM1kkzdQxCEa5Snw3pW1WqAwJrJLqMhdF7Q+/ZwRwIdvmTV8w6G3DNqE4ci5d70ozBZm2dL5tek/LigrWYz2TbVMJNeka+C84ErJIUw3YUraBHXH/lvQnsph5rjSvXcb59fUA1JHP/azkaRWnkhKeOcIdRsyMY9lClSmf5VeWJJ7hv7on60tx3UNYXFNKfApkbRJTq9XjRqcRDixMaZGQcfF7hOXM+Ufnp+v5ctzRmhcDJ8xXhJsDfa9oJTzEZobH91oMirJiIgLC3+VP2ULh29hMZav36ywwGT7mV52/3BQTSc4ko4ay
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 02:05:52.9239
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 02:05:55.8634
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6b12727c-b6b3-45f2-db0b-08df5598f42b
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7c036e4d-3b2d-4adc-86af-08df5598f5ea
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF00006E21.namprd05.prod.outlook.com
+	DS2PEPF00006E1F.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR12MB8472
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8799
 
-Propose capability set ID 10 for the ROCm native compute protocol and
-point to its current public protocol proposal. This is a review proposal,
-not an already assigned capability number; confirm the allocation and a
-stable protocol reference before adoption.
+Add VIRTIO_GPU_BLOB_FLAG_USE_READONLY for guest-only blob resources the
+device must not write, and the VIRTIO_GPU_F_BLOB_READONLY feature bit.
+How a context uses such a resource is up to its context type. Feature
+bit 6 and flag 0x0008 are proposed assignments.
 
 Signed-off-by: Honglei Huang <honghuan@amd.com>
 ---
- device-types/gpu/description.tex | 4 ++++
- 1 file changed, 4 insertions(+)
+ device-types/gpu/description.tex        | 19 +++++++++++++++++++
+ device-types/gpu/device-conformance.tex |  1 +
+ 2 files changed, 20 insertions(+)
 
 diff --git a/device-types/gpu/description.tex b/device-types/gpu/description.tex
-index ac3b427..12ac0be 100644
+index 12ac0be..a11051d 100644
 --- a/device-types/gpu/description.tex
 +++ b/device-types/gpu/description.tex
-@@ -542,6 +542,9 @@ \subsubsection{Device Operation: controlq}\label{sec:Device Types / GPU Device /
- 	Mesa's (mostly) autogenerated Vulkan protocol.
-   \item \href{https://chromium.googlesource.com/chromiumos/platform/crosvm/+/refs/heads/main/rutabaga_gfx/src/cross_domain/cross_domain_protocol.rs}{VIRTIO_GPU_CAPSET_CROSS_DOMAIN} --
- 	protocol for display virtualization via Wayland proxying.
-+  \item \href{https://gitlab.freedesktop.org/virgl/virglrenderer/-/merge_requests/1708}{VIRTIO_GPU_CAPSET_ROCM} --
-+	native-context protocol for ROCm GPU compute workloads. The linked
-+	proposal describes the capability data and context command stream.
-   \end{itemize*}
+@@ -39,6 +39,8 @@ \subsection{Feature bits}\label{sec:Device Types / GPU Device / Feature bits}
+   synchronization timelines supported.  Requires VIRTIO_GPU_F_VIRGL.
+ \item[VIRTIO_GPU_F_BLOB_ALIGNMENT (5)] configuration field
+   \field{blob_alignment} is valid. Requires VIRTIO_GPU_F_RESOURCE_BLOB.
++\item[VIRTIO_GPU_F_BLOB_READONLY (6)] VIRTIO_GPU_BLOB_FLAG_USE_READONLY
++  is supported. Requires VIRTIO_GPU_F_RESOURCE_BLOB.
+ \end{description}
  
- \begin{lstlisting}
-@@ -556,6 +559,7 @@ \subsubsection{Device Operation: controlq}\label{sec:Device Types / GPU Device /
- #define VIRTIO_GPU_CAPSET_GFXSTREAM 3
- #define VIRTIO_GPU_CAPSET_VENUS 4
- #define VIRTIO_GPU_CAPSET_CROSS_DOMAIN 5
-+#define VIRTIO_GPU_CAPSET_ROCM 10
- struct virtio_gpu_resp_capset_info {
-         struct virtio_gpu_ctrl_hdr hdr;
-         le32 capset_id;
+ \subsection{Device configuration layout}\label{sec:Device Types / GPU Device / Device configuration layout}
+@@ -628,6 +630,7 @@ \subsubsection{Device Operation: controlq}\label{sec:Device Types / GPU Device /
+ #define VIRTIO_GPU_BLOB_FLAG_USE_MAPPABLE     0x0001
+ #define VIRTIO_GPU_BLOB_FLAG_USE_SHAREABLE    0x0002
+ #define VIRTIO_GPU_BLOB_FLAG_USE_CROSS_DEVICE 0x0004
++#define VIRTIO_GPU_BLOB_FLAG_USE_READONLY     0x0008
+ 
+ struct virtio_gpu_resource_create_blob {
+        struct virtio_gpu_ctrl_hdr hdr;
+@@ -677,6 +680,10 @@ \subsubsection{Device Operation: controlq}\label{sec:Device Types / GPU Device /
+ memory access, sharing between driver instances and/or sharing with
+ other devices. This is done via the \field{blob_flags} field.
+ 
++VIRTIO_GPU_BLOB_FLAG_USE_READONLY makes a VIRTIO_GPU_BLOB_MEM_GUEST
++resource read-only for the device. How a context uses such a resource is
++up to its context type.
++
+ If VIRTIO_GPU_F_VIRGL is set, both VIRTIO_GPU_CMD_TRANSFER_TO_HOST_3D
+ and VIRTIO_GPU_CMD_TRANSFER_FROM_HOST_3D may be used to update the
+ resource. There is no restriction on the image/buffer view the driver
+@@ -719,6 +726,18 @@ \subsubsection{Device Operation: controlq}\label{sec:Device Types / GPU Device /
+ \item If VIRTIO_GPU_F_BLOB_ALIGNMENT has been negotiated, in
+ VIRTIO_GPU_CMD_RESOURCE_CREATE_BLOB requests \field{size} MUST be aligned
+ to \field{blob_alignment} as defined in the device configuration.
++\item The driver MUST NOT set VIRTIO_GPU_BLOB_FLAG_USE_READONLY unless
++VIRTIO_GPU_F_BLOB_READONLY has been negotiated.
++\end{itemize}
++
++\devicenormative{\paragraph}{Device Operation: read-only blobs}{Device Types / GPU Device / Device Operation / Device Operation: read-only blobs}
++
++\begin{itemize}
++\item The device MUST NOT write to the guest memory of a resource created
++with VIRTIO_GPU_BLOB_FLAG_USE_READONLY.
++\item The device MUST fail VIRTIO_GPU_CMD_RESOURCE_CREATE_BLOB with
++VIRTIO_GPU_BLOB_FLAG_USE_READONLY if VIRTIO_GPU_F_BLOB_READONLY has not
++been negotiated or \field{blob_mem} is not VIRTIO_GPU_BLOB_MEM_GUEST.
+ \end{itemize}
+ 
+ \subsubsection{Device Operation: controlq (3d)}\label{sec:Device Types / GPU Device / Device Operation / Device Operation: controlq (3d)}
+diff --git a/device-types/gpu/device-conformance.tex b/device-types/gpu/device-conformance.tex
+index 782ef81..623333e 100644
+--- a/device-types/gpu/device-conformance.tex
++++ b/device-types/gpu/device-conformance.tex
+@@ -5,4 +5,5 @@
+ \begin{itemize}
+ \item \ref{devicenormative:Device Types / GPU Device / Device Initialization}
+ \item \ref{devicenormative:Device Types / GPU Device / Device Operation / Device Operation: Command lifecycle and fencing}
++\item \ref{devicenormative:Device Types / GPU Device / Device Operation / Device Operation: read-only blobs}
+ \end{itemize}
 -- 
 2.34.1
 
