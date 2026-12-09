@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827420;
-	b=zHjOwrbQ8scdeSGcVFXXEq1nIV3S8wWCdMhM27BAOjs4G8eamRITRbe3GkhpPw6f0MW6
-	 c0pqfugFgcw0+VPO0E4uemFfMyjkUjNoWz2LQVrtKyxMB+MsLkNY9NPLwiBQ12MUDVUhi
-	 24kfUZO+Zv6Yf+oTUrCkh8rw+ZX/WcWyGxOlUMch5F1mIsbguhB9zXSBIfmxGJM5Ip0te
-	 M0dkTzAUyb1xjiupTADtLtTuFvnMO8hmZeoop1KHD4GvplqpvOUc2hIqgVWTRco4GKe9C
-	 Su9jBDHrT07zBE/vbBRx53uw8ch6GRqL66CwHqVWL969WJwoSPo65vhOGpFGknqD1IA==
+	t=1796827548;
+	b=I4BaFS0wDxdvuk1gMWAgDviWs2t+egFVN6WMuJcNRZARNabvC2S9Imv7bCtiBRh4/mlS
+	 U4MSbBbjOxbqhlPvDOwj4A/O0tZ+M0WFjr4VPik3HxNO57C6sxsiKq0OPQT9EprAGiiZz
+	 5wsl6jFDPf34vEqBG4JNHItTeA25jhOSwoYboEWEA0CGrGm3qA7g4A5b8WSGk0tbx9+IN
+	 jnjpDg9hi5H3fVMkKg+MsKRF3ua+Zvoe4PpBWcvlfiLVakhjiMPg1hj3r8GhNeUwGB3bG
+	 5JTDRqN0RuuyC7LIzdB1B9OXKCyuFTIJQfkyUbY4Tbuj/Ozu1c8iC7+o0zrysEpBMvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827548;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
 	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
 	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
 	 Content-Type:Content-Disposition;
-	bh=DuNmXTxjyiupqO7vmurHjoOvEbP9SsBzXUBrz3mia6E=;
-	b=rGqmzoDlNm4f2yLB108t0eNFGZ8GdbH/UexvFr0DLEpOgO3iwtoXGKLOGHeM9Q87HrPK
-	 d9ZZvOXv7SFXMOKvXY2Z6Sl/U8metHDaqHfvk2vgY4PlCDeKFh83EqIfFTQaBeYF0UbCv
-	 8yAziSq0N0bl0EzbKJpykSihvEWR5lesjAUGzCqgNEIDSsiBNQJz6xlRuDgVEKNxjnQv5
-	 LY5M98Kkf5zDbprTthK7XQ98pd1dltsFp62hAzIqgB4HBIfip9xZYghkZfq8P1SYqy4a/
-	 E3/hoYk1l3laRF4uacOpoBv3rbJl5M6JQfFcIUZ9qBv7ELq2YqBbq1jc1VssudwWI+A==
+	bh=YcUEXwIxw4OAMv18wBI+WBn55U5sCRsg0zhim9WwClo=;
+	b=sczfdtrQRj/olruQ6ruvzhvGc6Jwjk+TbZnS9T6BOoVx6dbdUCj7SJ2Mliue8P7G61a4
+	 aDg2h8WGcU29YWW6Tl9OSXHE9ZKEOiGZT+oMecydVDQA9BgJLewHb4N3LKmKYU+qegR1z
+	 rFIgD83OhgVXcEzCH/geYEp1GQlUagS0D1EGNFkja3VGyoZM5jfmuZUfIjrgzHZEuRG7v
+	 2s8zSYh+qAwkYe+xvxmCcBvqBP86vqjQ0M/lyJyt25e+ffYfHNL2D6Y6KhEwwcTjPWPrD
+	 ZiU/TVNTVOHUuelHSQnf5ikIFj/f9UoMPT9t6oZwUvkK7EN819qV/xDOD/2iuochuzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YVNTCc41;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FoazltRB;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35FE606A31D
-	for <virtio-comment@lists.linux.dev>; Wed,  9 Dec 2026 14:43:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C35FE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B02606A31D
+	for <virtio-comment@lists.linux.dev>; Wed,  9 Dec 2026 14:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89B02606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YVNTCc41
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FoazltRB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796827418;
+	s=mimecast20190719; t=1796827546;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=DuNmXTxjyiupqO7vmurHjoOvEbP9SsBzXUBrz3mia6E=;
-	b=YVNTCc41TlH1Wogwm7zpmuD1OAqriqHx7g0+f6bFDOVtvu7TNV8zffLKsius4eq2D8EIdW
-	EzO9PNN0bVVhrof96isDAmwREW98wUuAeI8CPPY8GXuhe8kGqqEIjqAkfZPj1OSiukCEHM
-	EoraXaVEDv1uDLi5JjBdT475GS6tsxc=
+	bh=YcUEXwIxw4OAMv18wBI+WBn55U5sCRsg0zhim9WwClo=;
+	b=FoazltRBWTMD8C9o4+qOnm5C8L5ddOFn4xchVLalkA7STqsUfH2+lz1yp4Mhkx9ExLz9hk
+	5x1sgfq31kvZoQgqFuXQ6CHMj4d3r2mTCDkEXka8agEp99NXgXaLPnyEL66pE8KKWUtUb2
+	K3oiKNQYua08j4M9v+CVI9ExyPTrQ1M=
 X-MC-Rep: binary re single
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-437-2Qt0T9s9O7qAcvHFv1Uieg-1; Wed, 9 Dec 2026 14:43:37 +0000
-X-MC-Unique: 2Qt0T9s9O7qAcvHFv1Uieg-1
-X-Mimecast-MFC-AGG-ID: 2Qt0T9s9O7qAcvHFv1Uieg_1796827416
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4903fc8537aso698899f8f.0
-        for <virtio-comment@lists.linux.dev>; Wed, 09 Dec 2026 06:43:36 -0800 (PST)
+ us-mta-104-tWSkpjMpMPGYqg5M-sBxSg-1; Wed, 9 Dec 2026 14:45:42 +0000
+X-MC-Unique: tWSkpjMpMPGYqg5M-sBxSg-1
+X-Mimecast-MFC-AGG-ID: tWSkpjMpMPGYqg5M-sBxSg_1796827541
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso498550f8f.1
+        for <virtio-comment@lists.linux.dev>; Wed, 09 Dec 2026 06:45:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827416; x=1797432216;
+        d=1e100.net; s=20260707; t=1796827541; x=1797432341;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DuNmXTxjyiupqO7vmurHjoOvEbP9SsBzXUBrz3mia6E=;
-        b=u4HVmNi9pwc3nzOiSYWYxbJ5a2j1UOEi0VwkY3rRgfV0rJiZvlVQvTRKEQKcZgtcos
-         iJ/R7DYyuhwN2YgKhMQtibVIU4l+HgreGhvtgxU3fWZJudk3qnls/nCYKiUM4i58T9f0
-         SxNNaSusw8IvuBnKq60ZbUp4rPPfgjLx7v1zytrhNdhA0Qq5xTu8aFz4sboq5DmLzsJl
-         qzRmBzp8vLvbXxLy6IFUJg8Ll7jqNmNrOtdlFVBDEaTqBtA4YuTb1v2E4HKzllNHuIKn
-         jpKEPuXtipTVU8yB5Thknc58DAgWlzusokLoiFGSB8uIPtVgyNdQuZCkkItEDvYGUj8S
-         EI9Q==
-X-Gm-Message-State: AB4q+uE3Kd0CgG3H7yszpabCYxIjX5RWZifGG6jj+23hrgmAIIVVHOV8
-	r2mh9MQ0KiCFvjsMHn3EH61wZHYB6MgoCulPxJ/OsHqLW4x30cuCzvdexM7RMK8z3eCBTx+Isss
-	Hbh4leMZwQDUyMs4ccbOiURVBVB/wvbVdK2MhZGGR809pHK/WIlnmumBHPot20ibAyklG
-X-Gm-Gg: AZFdTZc1R4rIINSn37FzpzuT3k09ttRuZ0LRyxSVwLqGjN7hNTc7ej6G+WAa0MJ1FRU
-	NNUyqMJW7X5pCE1whBph0E9JeTwiK/VtzBHJdjuk1D3xkNNQ7RUYkZh90fMSrGOxaOy/imor1Uo
-	5bOCvyNDzflVVViTyWiRy+4YYk8h92BYiuzBv5CDY9vGFpgCjvIN/PL0Na5duLxXVywF/uK4Sia
-	cWQvkMTXQDDJX0E4fkiuMA+EB+m6RG91IpYDsMhF/tMA80jxv027PPMO4NmUTQJra7rdywbnOgw
-	K1/YF3ivDblWRbMLWEVfLpFWKvWx+qT3X0x690KuZnCRvvr4viGWhmp0BFZB3EY04a+x2KPlAV3
-	LP+xTD2IrH3NNg/A69TI+x+WJPs908PsQXg02lUnu
-X-Received: by 2002:a05:6000:200f:b0:4aa:2bf2:4d98 with SMTP id ffacd0b85a97d-4e045f4b285mr5531502f8f.29.1796827415708;
-        Wed, 09 Dec 2026 06:43:35 -0800 (PST)
-X-Received: by 2002:a05:6000:200f:b0:4aa:2bf2:4d98 with SMTP id ffacd0b85a97d-4e045f4b285mr5531454f8f.29.1796827415037;
-        Wed, 09 Dec 2026 06:43:35 -0800 (PST)
+        bh=YcUEXwIxw4OAMv18wBI+WBn55U5sCRsg0zhim9WwClo=;
+        b=WTuX5cnkziXmmwqRLT17wNuBupHa+sDa2xq1Hg9eQFkloBe9MEZXSFK4SYOyMNBu5X
+         c7vgJ10PxVSMHEz7GIdV/sSbSShXtxGR388YNRuZGGeVAham66LT6qGid0ZTV5jIkGXh
+         2J35Riwt/OraOYwl0JVJB4lUhBP027nOMUyWPQk+1cq6SyWwGp2UB0ykyAI0aUHf4raT
+         Nl7xhOYtxKAzwBI5Siu18hhTWweA7foDNf7NSLo+X/uuRaiE0DLKNJFRf5kQbcsZYurm
+         XQm+jp9KX8I8RFPjng+BKFCQGzIoEXzMNkKehSTvP7CHFnsEpN9Kk9KwBDDLHZuSBZzd
+         tIEA==
+X-Gm-Message-State: AB4q+uEDOICpQ8UExRTDGorSgpGDka7S+qrEWULvWPDl3fnGbSHtEGJ6
+	lUBefwbfzCk5sO2jHHP93TQ+4ZjYLbRjMr/REMbmmx0WcnNpsGGsAie81OMnT7PbfjV/Kn3gOdV
+	wn6LuTXp0DXSZMpHxdNYeLDOrV1eK1cjVdk6slN/CxmIiCDdHRhOaoJHOLVzGmhR7s6vJ
+X-Gm-Gg: AZFdTZeM9GUe7XLu2dkSHVdfpfNgI/6ijjDR1pfRjZ+HjWOpTdVofcajUXgZc1GUaGN
+	L3p8Zemb0GWOkpJhryJb2LT1uica6TsRNCibXWVa3+QFGpdzjhxhT3qyO2xKH79OTKXlNNigdRJ
+	/kyV6SwYwas/KBK2WLgcAwDWSRnbihHeSATKeEJUrC2STiraDIKVt8teBQA11gLtx4M5Zx2FM9p
+	kvYWXJqS8k02Ygx94jgn6JTVqnZHyAEy4kRSMTguY+fMcJDIfca6Y2bvzapfRlOoJJ/YCdJsBF6
+	4qbL5OlFJd7bit4fobxpmdOryen6d/+SrkDy7MrOe0XL5TxneHUFd4eqH7ud1aMZYpieOOderlF
+	9Xxy29h22kZwrTnvcVRwB/3MNQSDIwShqRj5mrdej
+X-Received: by 2002:adf:e008:0:10b0:4a7:e4c7:2795 with SMTP id ffacd0b85a97d-4e04a07fa39mr3894524f8f.36.1796827540912;
+        Wed, 09 Dec 2026 06:45:40 -0800 (PST)
+X-Received: by 2002:adf:e008:0:10b0:4a7:e4c7:2795 with SMTP id ffacd0b85a97d-4e04a07fa39mr3894492f8f.36.1796827540334;
+        Wed, 09 Dec 2026 06:45:40 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0286718easm6892572f8f.29.2026.12.09.06.43.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5a66sm6933444f8f.10.2026.12.09.06.45.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:43:34 -0800 (PST)
-Date: Wed, 9 Dec 2026 09:43:31 -0500
+        Wed, 09 Dec 2026 06:45:39 -0800 (PST)
+Date: Wed, 9 Dec 2026 09:45:36 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
 To: Peter Hilber <peter.hilber@oss.qualcomm.com>
 Cc: virtio-comment@lists.linux.dev, Cornelia Huck <cohuck@redhat.com>,
@@ -97,10 +97,9 @@ Cc: virtio-comment@lists.linux.dev, Cornelia Huck <cohuck@redhat.com>,
 	Stefan Hajnoczi <stefanha@redhat.com>,
 	Trilok Soni <trilok.soni@oss.qualcomm.com>,
 	Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Subject: Re: [PATCH 2/2] virtio-vendor: Add device specification
-Message-ID: <20261209093917-mutt-send-email-mst@kernel.org>
+Subject: Re: [PATCH 0/2] Add vendor-specific device
+Message-ID: <20261209094445-mutt-send-email-mst@kernel.org>
 References: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
- <20261209104707.5845-3-peter.hilber@oss.qualcomm.com>
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -110,148 +109,64 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261209104707.5845-3-peter.hilber@oss.qualcomm.com>
+In-Reply-To: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: vgllq1fotcJjwHldFTkl4MIEd5qItrmI-E45pmi84d0_1796827416
+X-Mimecast-MFC-PROC-ID: BrtzBLixPR2Hc97SV1GhcQo-hUgP5nrxJc8__Fpmb8g_1796827541
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Wed, Dec 09, 2026 at 11:47:07AM +0100, Peter Hilber wrote:
-> The device ID alone does not identify the interface of a vendor-specific
-> device. A driver which is selected based on the device ID alone could
-> drive a device of another vendor, or another device of the same vendor.
+On Wed, Dec 09, 2026 at 11:47:05AM +0100, Peter Hilber wrote:
+> This series reserves device ID 52 for vendor-specific devices and adds a
+> minimal device specification for them, as suggested in the discussion
+> of the QPSFI device ID [1][2][3][4]. The series supersedes the QPSFI
+> patch [1].
 > 
-> Require that the driver identify a vendor-specific device by
-> platform-specific means before setting FEATURES_OK. Leave driver
-> binding to the platform. Leave the device-specific interface to the
-> vendor.
+> The Linux DCP display driver series [5], to be updated, is planned as
+> the first user. That driver is intended to be upstreamed.
 > 
-> Suggested-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-> Suggested-by: Michael S. Tsirkin <mst@redhat.com>
-> Signed-off-by: Peter Hilber <peter.hilber@oss.qualcomm.com>
-> ---
+> As the device ID alone does not identify the interface of a
+> vendor-specific device, a driver is not selected based on the device ID
+> alone. Instead, a normative statement requires that the driver identify
+> the device by platform-specific means before setting the FEATURES_OK
+> status bit.
+
+
+There was a suggestion to use 0, can you pls include a short discussion
+of why is 52 preferred?
+
+> Requiring the identification only before FEATURES_OK allows for generic
+> code, such as the Linux virtio core, which currently resets the device
+> and sets the ACKNOWLEDGE status bit before matching a driver. Unlike in
+> [4], the normative statement addresses the driver rather than the
+> platform, as the platform is not a conformance target.
+
+So why not DRIVER? Seems more logical.
+
+> This series does not define an in-band identification of
+> vendor-specific devices. Such an identification, e.g. a UUID in the
+> device configuration space, could be added later through a feature bit.
+> 
+> [1] https://lore.kernel.org/virtio-comment/20261021180031.7175-1-peter.hilber@oss.qualcomm.com/
+> [2] https://lore.kernel.org/virtio-comment/d4a11a65-ebed-41c9-8482-cf0ec94dce79@gmail.com/
+> [3] https://lore.kernel.org/virtio-comment/CAAjaMXZgKGWL0dJJSh74Pf20EezY8zPOsSg1aNkp_ssvXuP7BQ@mail.gmail.com/
+> [4] https://lore.kernel.org/virtio-comment/20261022091645-mutt-send-email-mst@kernel.org/
+> [5] https://lore.kernel.org/all/20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com/
+> 
+> Peter Hilber (2):
+>   content: Reserve ID 52 for vendor-specific devices
+>   virtio-vendor: Add device specification
+> 
 >  conformance.tex                            | 12 ++++++++----
->  content.tex                                |  1 +
+>  content.tex                                |  3 +++
 >  device-types/vendor/description.tex        | 21 +++++++++++++++++++++
 >  device-types/vendor/device-conformance.tex |  4 ++++
 >  device-types/vendor/driver-conformance.tex |  7 +++++++
->  5 files changed, 41 insertions(+), 4 deletions(-)
+>  5 files changed, 43 insertions(+), 4 deletions(-)
 >  create mode 100644 device-types/vendor/description.tex
 >  create mode 100644 device-types/vendor/device-conformance.tex
 >  create mode 100644 device-types/vendor/driver-conformance.tex
 > 
-> diff --git a/conformance.tex b/conformance.tex
-> index 9af31e2c0ff6..8166d8cd072b 100644
-> --- a/conformance.tex
-> +++ b/conformance.tex
-> @@ -37,8 +37,9 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
->  \ref{sec:Conformance / Driver Conformance / PMEM Driver Conformance},
->  \ref{sec:Conformance / Driver Conformance / CAN Driver Conformance},
->  \ref{sec:Conformance / Driver Conformance / SPI Controller Driver Conformance},
-> -\ref{sec:Conformance / Driver Conformance / Media Driver Conformance} or
-> -\ref{sec:Conformance / Driver Conformance / RTC Driver Conformance}.
-> +\ref{sec:Conformance / Driver Conformance / Media Driver Conformance},
-> +\ref{sec:Conformance / Driver Conformance / RTC Driver Conformance} or
-> +\ref{sec:Conformance / Driver Conformance / Vendor-Specific Driver Conformance}.
->  
->      \item Clause \ref{sec:Conformance / Legacy Interface: Transitional Device and Transitional Driver Conformance}.
->    \end{itemize}
-> @@ -68,8 +69,9 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
->  \ref{sec:Conformance / Device Conformance / PMEM Device Conformance},
->  \ref{sec:Conformance / Device Conformance / CAN Device Conformance},
->  \ref{sec:Conformance / Device Conformance / SPI Controller Device Conformance},
-> -\ref{sec:Conformance / Device Conformance / Media Device Conformance} or
-> -\ref{sec:Conformance / Device Conformance / RTC Device Conformance}.
-> +\ref{sec:Conformance / Device Conformance / Media Device Conformance},
-> +\ref{sec:Conformance / Device Conformance / RTC Device Conformance} or
-> +\ref{sec:Conformance / Device Conformance / Vendor-Specific Device Conformance}.
->  
->      \item Clause \ref{sec:Conformance / Legacy Interface: Transitional Device and Transitional Driver Conformance}.
->    \end{itemize}
-> @@ -170,6 +172,7 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
->  \input{device-types/spi/driver-conformance.tex}
->  \input{device-types/media/driver-conformance.tex}
->  \input{device-types/rtc/driver-conformance.tex}
-> +\input{device-types/vendor/driver-conformance.tex}
->  
->  \conformance{\section}{Device Conformance}\label{sec:Conformance / Device Conformance}
->  
-> @@ -264,6 +267,7 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
->  \input{device-types/spi/device-conformance.tex}
->  \input{device-types/media/device-conformance.tex}
->  \input{device-types/rtc/device-conformance.tex}
-> +\input{device-types/vendor/device-conformance.tex}
->  
->  \conformance{\section}{Legacy Interface: Transitional Device and Transitional Driver Conformance}\label{sec:Conformance / Legacy Interface: Transitional Device and Transitional Driver Conformance}
->  A conformant implementation MUST be either transitional or
-> diff --git a/content.tex b/content.tex
-> index f962a6a2c4d2..c3bc3f9c5ef3 100644
-> --- a/content.tex
-> +++ b/content.tex
-> @@ -839,6 +839,7 @@ \chapter{Device Types}\label{sec:Device Types}
->  \input{device-types/spi/description.tex}
->  \input{device-types/media/description.tex}
->  \input{device-types/rtc/description.tex}
-> +\input{device-types/vendor/description.tex}
->  
->  \chapter{Reserved Feature Bits}\label{sec:Reserved Feature Bits}
->  
-> diff --git a/device-types/vendor/description.tex b/device-types/vendor/description.tex
-> new file mode 100644
-> index 000000000000..9a37391ce58f
-> --- /dev/null
-> +++ b/device-types/vendor/description.tex
-> @@ -0,0 +1,21 @@
-> +\section{Vendor-Specific Device}\label{sec:Device Types / Vendor-Specific Device}
-> +
-> +The vendor-specific device ID is shared by devices whose device-specific
-> +interface is not defined by this specification.
-> +
-> +\subsection{Device ID}\label{sec:Device Types / Vendor-Specific Device / Device ID}
-> +
-> +52
-> +
-> +\subsection{Device Initialization}\label{sec:Device Types / Vendor-Specific Device / Device Initialization}
-> +
-> +The device ID alone does not identify the interface of a vendor-specific
-> +device. Therefore, the device ID alone is not sufficient to select a
-> +driver. Instead, the driver identifies the device by platform-specific
-> +means before setting the FEATURES_OK status bit.
-
-The DRIVER bit.
-
-> +
-> +\drivernormative{\subsubsection}{Device Initialization}{Device Types / Vendor-Specific Device / Device Initialization}
-> +
-> +The driver MUST NOT set the FEATURES_OK status bit unless the driver has
-> +identified the device, by platform-specific means, as a device which the
-> +driver supports.
-
-The DRIVER bit.
-
-> diff --git a/device-types/vendor/device-conformance.tex b/device-types/vendor/device-conformance.tex
-> new file mode 100644
-> index 000000000000..97fb61f078f8
-> --- /dev/null
-> +++ b/device-types/vendor/device-conformance.tex
-> @@ -0,0 +1,4 @@
-> +\conformance{\subsection}{Vendor-Specific Device Conformance}\label{sec:Conformance / Device Conformance / Vendor-Specific Device Conformance}
-> +
-> +No normative statements apply specifically to the vendor-specific
-> +device.
-> diff --git a/device-types/vendor/driver-conformance.tex b/device-types/vendor/driver-conformance.tex
-> new file mode 100644
-> index 000000000000..c376a504f015
-> --- /dev/null
-> +++ b/device-types/vendor/driver-conformance.tex
-> @@ -0,0 +1,7 @@
-> +\conformance{\subsection}{Vendor-Specific Driver Conformance}\label{sec:Conformance / Driver Conformance / Vendor-Specific Driver Conformance}
-> +
-> +A driver for the vendor-specific device MUST conform to the following normative statements:
-> +
-> +\begin{itemize}
-> +\item \ref{drivernormative:Device Types / Vendor-Specific Device / Device Initialization}
-> +\end{itemize}
 > -- 
 > 2.53.0
+> 
