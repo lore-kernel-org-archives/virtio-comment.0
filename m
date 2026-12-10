@@ -1,106 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851842;
-	b=e8LLxQQvV/RxKEXnBS0WKc2PqDBnudNwoVBX11rAVsOrvLdXuu4Bp6JHhAS+vhSJVakN
-	 iTfFwVfn/jADxdRWmM+QBvdE9aA6TcYccSycpjX0JDoWDm68m5HWhBZT+n8/1p61pN+iA
-	 udPMU5GZn7MvA7jrOOgYoSEQ58CcwNKi0n+g5wCyCsBnyFI5P2GB8amkckFT3vj8hGWS7
-	 GFZjX9Nik9AOkj99hxZQrwZfICv/VJBFtgxNTOs3e3pV9UUYzH2QmLX3EBAKzy7S6/P4q
-	 QIWRJI/NPojureCK9BsVQZL9TU2FUl6OYAYhe/wTIaTipb7sYrikIGZBPLltbXFvduA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851842;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Disposition;
-	bh=ugFZ7wZRCNAXCTnDg3TqCZzK1h04OZTgV9up6pQVnVM=;
-	b=D7pEF/etTd0NzhYh/EOoblDI3TmeTZV9E20hQnLWWarU938ueR5175LhAPAA/r4Bbu7d
-	 qhSJTuuLWN72fF2RnPAprXEdO6rovI/zempqG8h1I3ke/OeFV+L+iwAFddeckSKMUb2j/
-	 DbRpgo7J1r4ca+SfmkeasxzhL9ERNB6PWHlyoNaKPFkzfDhyMFb1/zj0kXPMwz6m7z06V
-	 Ce8mnCIjoaHVlyOyJSvSLaT/2tC/KF5RmHLRCVl/CZ7uRPvmcIkJZE797Mzc1pL9JTD5y
-	 G5PeV8pu/wREz4NpMYpHt+tiTCVSXR/w0F6bOY2Q2JLmDbA8R7PiImXj9lTj5B5BiZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SReCIqKQ;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796870187;
+	b=f2MyHcrKiWlz3rpfYLayNDZ57aT23nQhEjD6k76cjL33Sz8gfChQF+f4lzI2Jp86G3IW
+	 N4KCD5Rm0/cuCbC9Y6NlBWlhwNr18wkiwz7gcw+TFK0O4T9O9cEDuXAzXBpt9tOrH5mAg
+	 mKd+LRhFw1sOOdOn5ikVXqC9JtOUjJDtI1+QbY9nV+jCVC6xH7WMKV/GuqmyKqwXpRtBc
+	 Ru+UaMOVT/qoAiL6lrbjgPPqNvwMKWs1ynTqyd45ipCoKoEkyUEpEZQm0Ro8MuMqNUjNe
+	 Oi9+FXjuU5bzDIBzXSt6ONZO2J4YFPEHD1kyOjIUAg/BrNGSyXZKRW3qVuda7hC5K6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870187;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=K9i0zAwoT2sr48YVrsuDffdVuraP6muaR0wxMHc4zJU=;
+	b=rARnXcEECR1Yc4iIx6w+eU2tM8plXy7UnsN9M/K13u6NMGMtsPoKz87Pe6VsbZ9hyJGd
+	 diLwljNj/8C8W5gSoz6Q1bU5CuhUo/O/yR3cKOxjFIHFW3jf7eJZeR2rJ0s7NmDKGrPUW
+	 TAHnWk50YE3TnXJAMk/22HDx6wK3LA2g7tYYCJChdOiBEIdVeo+OAR2lOsEHJvVQE07Jl
+	 txDNy1eICmq6XMAu08u3ljYDnBX6Lugi7ekaOIPKOAN6rGqqAsJ0a8lU9Vi3B4RbzftKc
+	 I/+s5Zj4IRccSNoKjIJHEfxCw95Xl3ImTXK7xuzeAjrzcSjRcEpKkYmcFUM+5MhyVsA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WcdPZ189;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.48
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012048.outbound.protection.outlook.com [52.101.53.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB45606A31A
-	for <virtio-comment@lists.linux.dev>; Wed,  9 Dec 2026 21:30:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB45606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7FD606A31A
+	for <virtio-comment@lists.linux.dev>; Thu, 10 Dec 2026 02:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C7FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SReCIqKQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796851840;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ugFZ7wZRCNAXCTnDg3TqCZzK1h04OZTgV9up6pQVnVM=;
-	b=SReCIqKQKhQj3987B5N2sFg+7TqXucjpZbi18pqe5IAMNJzS7uubQq41aOdbu7S23HVAh5
-	ql1RPEUXEN94Jw1WwdQvtImkS604YRyZdnIXgdd7h8VOAsuKr6SarGXEKIXM5Oy0WlfufA
-	HIlinqZ3ycODnfQ1g0/Mx2GurSVkglE=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-656-tXZp5Wp3PFuHfD0Hff2UBw-1; Wed, 9 Dec 2026 21:30:38 +0000
-X-MC-Unique: tXZp5Wp3PFuHfD0Hff2UBw-1
-X-Mimecast-MFC-AGG-ID: tXZp5Wp3PFuHfD0Hff2UBw_1796851838
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso5825e9.1
-        for <virtio-comment@lists.linux.dev>; Wed, 09 Dec 2026 13:30:38 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796851837; x=1797456637;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ugFZ7wZRCNAXCTnDg3TqCZzK1h04OZTgV9up6pQVnVM=;
-        b=id8TIW2mrTbe2+leuFncOAUXz1tkvF0IqIaQ6VQS7VXOLl4bXpRYRZ4J1LGgZJ6SDN
-         Y5eUSAxyGKhCgiJtV9vVFtIs/z+u9AmU10f3X/HNzK5t78CeWnpAhFSw1ZQtIlmulFtb
-         DLS+BWoEut5Ve026f99cxaR8aWB/t2d60G33bbobODGV0Y98qLRXZgoLfNE3w8WmuUTE
-         wya89mhUhZDUB/djiEk/ot+jkTRdHm04xiUJCIbzIVT3lAmXODCJrRrA2Uz0afemF8MZ
-         JVm3J1Yku2+DGwbdeXQr1HzdBrU7tL1CTffRkYdXbgI4gd8b5wqOz+xOguE1LQ1Q2faN
-         eI9Q==
-X-Gm-Message-State: APuU4Z+/j6REZOXKlxS8HH1YU2EuwqWPylqgJ8JtYzsiYaXEcJURWTo4
-	g4wPRqS8DhUzSHzYZcQhR2zyTXEJSjelXgNa72206j4s0hIuATlBLpyz5DPi0rB2v9wrLBvMSqH
-	qn/JwkxwiObYf1P8UXPulWsYtd5D3Ddd2cT/VroN9vR7OAE8v9Jfl7jQvjTKjVYDL1nSR
-X-Gm-Gg: AZFdTZfKWQAvN75ceaFQHXGXQCHSHCiSFAE1bDKmGMdbtIo+h6rXsQdTDK4LLi9ysmo
-	uO+IjoCJp+6OVU9woqFHadbMOWM2PE749eDlJqeqFkWyn6Sh9rh6QAy3ROBnEp5OGyLfGU6xWJr
-	M0NZsXBUZJVxt70bp1QT4cMa+W3htXhPf3C2/tSuFcCZXQdhKSkAk4p7zSSHX0qZWzbeihHQ4ir
-	9wKlEVgFN1fKudqEP07v/RV4rrWGTplM11PwOKERj7yqdCNWMueDx5pxOCARO+nm5Rd3QCCPo9Q
-	rxhug6p9gjbq9PXRv+9n8JHbflfuuMYk2BtIBv8jhZ80BZiQ8X7R/SxohvgFePiwagH5uxvSS2B
-	wxlz/n4kiPq88sEs1vGXaoSoXYC0XaUANblKsu+Mo
-X-Received: by 2002:a05:600c:524f:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bc0ed3522fmr79352375e9.17.1796851837421;
-        Wed, 09 Dec 2026 13:30:37 -0800 (PST)
-X-Received: by 2002:a05:600c:524f:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bc0ed3522fmr79351965e9.17.1796851836915;
-        Wed, 09 Dec 2026 13:30:36 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a019dfdsm14627325e9.8.2026.12.09.13.30.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:30:36 -0800 (PST)
-Date: Wed, 9 Dec 2026 16:30:33 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Peter Hilber <peter.hilber@oss.qualcomm.com>
-Cc: virtio-comment@lists.linux.dev, Cornelia Huck <cohuck@redhat.com>,
-	Demi Marie Obenour <demiobenour@gmail.com>,
-	Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
-	Parav Pandit <parav@nvidia.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Matti Moell <matti.moell@oss.qualcomm.com>,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Trilok Soni <trilok.soni@oss.qualcomm.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WcdPZ189
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uBlJdNgRLeUdRrLZDyebpNbvQNt1dkF4zco0VMkRZGF10OqYc4GKwHFc4eyB7s3JDdqdrr1jQxhX498Mzdp250xWzdWRALgsb0gxunYoYKwWW6DntU1+kRTUJhOOzTiF67nMYzdTttZrT6ZsS9O78oIAIhTsROTXOfbtTIY6x+cQY8oWprW4u0NhSXNsycydjyheHSYInHMOUgieJMXjEFhd9nc62Be9VlWb73lbLPBUeVN36Jhky3FIVDhy3UX4kTK0pJCD8gOjuaEjrLvv5KKZDVJhEVzmryaGR2jpfrm4lCGkoo81y2JtJsHKpKcAUpZ6qsGr7DQkUqaY9MznEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=K9i0zAwoT2sr48YVrsuDffdVuraP6muaR0wxMHc4zJU=;
+ b=Thf+45nXKr2fdkLGgwN01cdFSYodh26Sd6qE4E2+0O0+QTl+INOc5g1pAVGgbxDEGl9XbL0FenHor2ge2AmcERHzTfklpzWEYhR9lfylZ52Al6txDiAPh1WOXNmZ5kJZQ4icw8RejL2wyySZxgXi2oGBb1nIxO12IrAsO9W+GCyS/l/FKZXikwlF3t4qyodY+5oZDl7lm0A5xkhEJwjsbgtgnOl+d6bVo909EAJVI+MadzlR37TK2sEDAl00a466TmDzYINCGosqdUZYEsb4UHzEl2rhHFjqv/+vbzvG1G6zCx+gXT0vSdWI3YgnhLuOFXe7drLL2k99shHpqWfNog==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=K9i0zAwoT2sr48YVrsuDffdVuraP6muaR0wxMHc4zJU=;
+ b=WcdPZ189pYlO6zmYiJfdz3RWQ4k2ugGXmGV9PVOyRpJrxS84ENvwzLBJekWgrjstCyYc8/4yfdMBYCbokq9prDMZq5js763P8FWdKImks14xrphg++PoWTWDimlcqGXyWDyIvHMCxB/TTluYcSAcqzNarn+kF67bocywngaHBe9iRmzBa+YRtpbyoPTZrnLG1AkHU0hBGTyxb2psVD/ekmRwD7Zq4DdfHOVSAKWlRAAXdfSiWx8g9Cl7Ey17WZnGBzpfazm3hoGQC6ZqTAdAId1tgv6eGyt0kSt+lFgRp3L7TEWCIPVjyXqUhxMpBGcDItjnofiifenHcU+7JJB+RA==
+Received: from SJ0PR12MB6806.namprd12.prod.outlook.com (2603:10b6:a03:478::7)
+ by DM6PR12MB4091.namprd12.prod.outlook.com (2603:10b6:5:222::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
+ 2026 02:36:22 +0000
+Received: from SJ0PR12MB6806.namprd12.prod.outlook.com
+ ([fe80::3981:4d43:82f5:adf6]) by SJ0PR12MB6806.namprd12.prod.outlook.com
+ ([fe80::3981:4d43:82f5:adf6%3]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 02:36:22 +0000
+From: Parav Pandit <parav@nvidia.com>
+To: Peter Hilber <peter.hilber@oss.qualcomm.com>, "Michael S. Tsirkin"
+	<mst@redhat.com>
+CC: "virtio-comment@lists.linux.dev" <virtio-comment@lists.linux.dev>,
+	Cornelia Huck <cohuck@redhat.com>, Demi Marie Obenour
+	<demiobenour@gmail.com>, Manos Pitsidianakis
+	<manos.pitsidianakis@linaro.org>, Dmitry Baryshkov
+	<dmitry.baryshkov@oss.qualcomm.com>, Matti Moell
+	<matti.moell@oss.qualcomm.com>, Jan Kiszka <jan.kiszka@siemens.com>, Stefan
+ Hajnoczi <stefanha@redhat.com>, Trilok Soni <trilok.soni@oss.qualcomm.com>,
 	Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Subject: Re: [PATCH 2/2] virtio-vendor: Add device specification
-Message-ID: <20261209162430-mutt-send-email-mst@kernel.org>
+Subject: RE: [PATCH 0/2] Add vendor-specific device
+Thread-Topic: [PATCH 0/2] Add vendor-specific device
+Thread-Index: AQHdh8q9MGOIpk57dUeVfRftn34jFrdUyFEAgABAQYCAAIVswA==
+Date: Thu, 10 Dec 2026 02:36:22 +0000
+Message-ID:
+ <SJ0PR12MB6806E743C3319FEB8D231E59DC542@SJ0PR12MB6806.namprd12.prod.outlook.com>
 References: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
- <20261209104707.5845-3-peter.hilber@oss.qualcomm.com>
+ <20261209094445-mutt-send-email-mst@kernel.org>
+ <axmD1uI882pcIQFJ@QCOM-LDTZRie9bq.na.qualcomm.com>
+In-Reply-To: <axmD1uI882pcIQFJ@QCOM-LDTZRie9bq.na.qualcomm.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ0PR12MB6806:EE_|DM6PR12MB4091:EE_
+x-ms-office365-filtering-correlation-id: 950085d6-d1e1-430d-4c19-08df566660d1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|7416014|10070799003|23010399003|366016|1800799024|56012099006|11063799006|4143699003|22082099003|18002099003|10067099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|38070700021;
+x-microsoft-antispam-message-info:
+ MvMrA4sXuNPT3VfngfqRlJP6qztCQdRszfCx7AV6gX3hjbVxCk5Rg/CLxmZaMuLTTp7GjU7nBHRVS3sXQ+xb1xbkDhFWkeBUPmatBsDBgSyolcsxjQGgG2tkvhBwM/Z6B7nmYBLzcCnVjmvBc8+YJ+Xs3lrKWV3H5tNEykGd/y6UyReXAFrZSDZT3gYyym/Nv3FA/uaqPiFfjSHB52+MSsO0zuk0T7oqTrH38xFFquppB0h1ZbOvCxeBnLk//tRcmoniKMNGinlFTDZiw+N5Wbwzf+1EGlzj2eluUB+/645MWCDRZkFsqbrQ9EAG5s6NsGChPs7OXh4hkbLS7KYczCKWc2/cp5o3MSIaabLlUxLBQoxuJIIXFg2SbAHY39itK5fKy/JI/wX23F7lRdknj2p/s2JuyoO2TD71QjV7aMPum6yJCzgkW7/Pe7sy/FhEKMg3j8GpYmzx0jmd0m+Y1pnbm4NDXGGtfodYvtKlDFKggVWNGSNxSWE+bVEmLaFb4DhLPFlMYKtHeuaBUooA01UYx+hRv6YyqrZkdYWV7QrUfOjLUHAgFOtqD6nnx/3vXYKQKt9uBuqlS0laCbVudWSLy0nuNpFRENoSuTfq6DoeEDhPoMWlkPBr/LaxYlF9DxSd3NsJRIyCvlAnJqq50QfLRj8Sbbt4xU1PLvrx5ww9XR/pXa9/wXnj/UuLGkLdbKCyhaSm06k8qWohIJ62vuE7ZaQ09wOpfHOLHDjzQUE=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR12MB6806.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(23010399003)(366016)(1800799024)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?6hniYODBm+x5CJW8O5HuQv6K17TxypdwBrQOUdIieBmapz90SNAtF1W1m60L?=
+ =?us-ascii?Q?Ldc+qQCtYdL457LaI5xXNR/Q/w+CyhUPXBJ7W/NQsOe7266wy66wblCcBZRF?=
+ =?us-ascii?Q?Cy/xAVe+rHv5Az/0ulCilcB9LyC/39EwsGFR+IiHtvExl5pUC95h0Jkl0u9m?=
+ =?us-ascii?Q?rWumaHLJbqpG5gaEwwFvqJapn2ebLpyV0BTgHAjck85tubpN3Kc+jihP+f1E?=
+ =?us-ascii?Q?CPnCqD5ISNtmTiPz9DRRKW72xzHiQK0AKkdgsI0L6kB+zfvsBkh+k3/tr1El?=
+ =?us-ascii?Q?mVLjzWWGWJGAvfNzh1mH8xe9PET/LFrguMZVnofFmOfpKrRu3rPiFnk42Bt/?=
+ =?us-ascii?Q?8ry+935zHyfLGEqV+B1TWwgSMdHYvZPAZQEGp9HY8arWGhWF0NvdZmLPH4MG?=
+ =?us-ascii?Q?hfEYlFcnkG/0s14PvST2+nXTe4mgin02F1JBvBtU4BAYzvMr0gEtMIUo6g8s?=
+ =?us-ascii?Q?X4li5rF8BrpH5yN8JP5dPqbdVktzvsqSijCpTU4yYylZTH3tZeOg1KVL7GE5?=
+ =?us-ascii?Q?A9o6jD5pPiAIpS/t2iKZB96aZmP7nDeNDcavwOorirvBSBXopiwxYq7w+8Yh?=
+ =?us-ascii?Q?+1maT2qCTk01Nk+/6GVStUit5TBaxQSokx3xUJ7u27nKWnkGfbuPyF67NeYH?=
+ =?us-ascii?Q?b6o5khoiykuy3cHLA3419uEIOxJDHo7o96hwfQh9O2w1fatKkH0lMsL/46j1?=
+ =?us-ascii?Q?OPe9LFZGrWCie1eZFmFWvp3Id00XB0bJYzDmdQHTWjHJWCINtkngli8nSxEC?=
+ =?us-ascii?Q?1AAphNoWlW2Sfz6vcr+cj3MPnIn7BBBK3Jir6wtSRuG+HOUX8axYV4+Em62V?=
+ =?us-ascii?Q?GPxef83GIhbrhq7qhRRNOgbePaQU14qG0hviE44C9erYfSVUyX8YYX/KpbNa?=
+ =?us-ascii?Q?pahuB2q1CI2G1PpBUbu8KbcheaLZqQPPOdq2WgH5eTVuu7Tv9KtKPr7qtAG3?=
+ =?us-ascii?Q?cQTrT3Rk1YtgOKGFfM251AIALFidbNhAfjYvm3rcKn0XZDOUhoyPdhIVyjEl?=
+ =?us-ascii?Q?3/kaxUEpqM4P70rNVTnW19KaS6z1UjiuGVLVRpZt3eY9zOGH6WbBWRu08rVJ?=
+ =?us-ascii?Q?rKzj0IaLfMlHL5ik/v0h+19RvdP3Eep3lQohbEWnIRSgFiy7kLF71qRTLzL1?=
+ =?us-ascii?Q?07wS+nl/1qCC3OT5QmihgH2D8fuAoDTdMcNH2sC3kUiX/D+uP6+WPhvPHGqF?=
+ =?us-ascii?Q?ZF7oIpDkKUiCOKkHKasPQhkZhPy+KUHKtJp8w9knaf1yi+/5/Nh9bAEhc/vp?=
+ =?us-ascii?Q?GBb3Utunku9+nnekfgib5xtEPqBuAUac1ZtIIeYoJLP4h+V+vC1dK6a0Rb2G?=
+ =?us-ascii?Q?jMwuEkSzaU2/Yh1ropQa9GpHYaG7FVgvrfWGPyii2q4iB4pg04dRWdAr6+wj?=
+ =?us-ascii?Q?7Qob/iY1nSOzm3tNbzj3lT5IWiTCPs2g4D7chDUmues724DNGaXpQO9o5YFw?=
+ =?us-ascii?Q?yu/iR2ZXmm0c6ycWUKEtJ8rrKzUw/voTR8N4vU2ZNZeXJroynD3CzYoCsT8g?=
+ =?us-ascii?Q?iO6lBDEAvjpgcUlb3StTZfY7coFeXUAreFwNTX6auHHelJnEGWDkQHJXw5QL?=
+ =?us-ascii?Q?0JBgxypkspT/X0Ebta3MQrstrDgLwK251cUJtA0+VsiWQTwNpmBz1cHs9Xnz?=
+ =?us-ascii?Q?gt9EMZyZNl3UxKRqHO+6azqJDUKYHKykgv9uzdFWzr6tEmDp1HqBSHJQrjy+?=
+ =?us-ascii?Q?rUxUnqi8Y+TaHGcXt2YFc22Oh9KP9PUJyMgwAXC72nla/YLkQWb7E439gzCP?=
+ =?us-ascii?Q?XPuUzZ9kA6bWjR26JCbEJgr0N5dOAlsM8wmcx7CgUaaTfcJGTzeY?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -110,156 +152,39 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261209104707.5845-3-peter.hilber@oss.qualcomm.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: NqBHLUmFnqnyin9cFfaiYujVRCbK-28BOVgtq6hMv_c_1796851838
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR12MB6806.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 950085d6-d1e1-430d-4c19-08df566660d1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 02:36:22.0658
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Gki0Ac2w5BXQua/sPdbgaVeY2oeBL0CudYR2gKjAKw/PN4J7chePDJW+BztcumM59kQ0CzLCrqKTdzcmOGbDaw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4091
 
-On Wed, Dec 09, 2026 at 11:47:07AM +0100, Peter Hilber wrote:
-> The device ID alone does not identify the interface of a vendor-specific
-> device. A driver which is selected based on the device ID alone could
-> drive a device of another vendor, or another device of the same vendor.
-> 
-> Require that the driver identify a vendor-specific device by
-> platform-specific means before setting FEATURES_OK. Leave driver
-> binding to the platform. Leave the device-specific interface to the
-> vendor.
-> 
-> Suggested-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-> Suggested-by: Michael S. Tsirkin <mst@redhat.com>
-> Signed-off-by: Peter Hilber <peter.hilber@oss.qualcomm.com>
-> ---
->  conformance.tex                            | 12 ++++++++----
->  content.tex                                |  1 +
->  device-types/vendor/description.tex        | 21 +++++++++++++++++++++
->  device-types/vendor/device-conformance.tex |  4 ++++
->  device-types/vendor/driver-conformance.tex |  7 +++++++
->  5 files changed, 41 insertions(+), 4 deletions(-)
->  create mode 100644 device-types/vendor/description.tex
->  create mode 100644 device-types/vendor/device-conformance.tex
->  create mode 100644 device-types/vendor/driver-conformance.tex
-> 
-> diff --git a/conformance.tex b/conformance.tex
-> index 9af31e2c0ff6..8166d8cd072b 100644
-> --- a/conformance.tex
-> +++ b/conformance.tex
-> @@ -37,8 +37,9 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
->  \ref{sec:Conformance / Driver Conformance / PMEM Driver Conformance},
->  \ref{sec:Conformance / Driver Conformance / CAN Driver Conformance},
->  \ref{sec:Conformance / Driver Conformance / SPI Controller Driver Conformance},
-> -\ref{sec:Conformance / Driver Conformance / Media Driver Conformance} or
-> -\ref{sec:Conformance / Driver Conformance / RTC Driver Conformance}.
-> +\ref{sec:Conformance / Driver Conformance / Media Driver Conformance},
-> +\ref{sec:Conformance / Driver Conformance / RTC Driver Conformance} or
-> +\ref{sec:Conformance / Driver Conformance / Vendor-Specific Driver Conformance}.
->  
->      \item Clause \ref{sec:Conformance / Legacy Interface: Transitional Device and Transitional Driver Conformance}.
->    \end{itemize}
-> @@ -68,8 +69,9 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
->  \ref{sec:Conformance / Device Conformance / PMEM Device Conformance},
->  \ref{sec:Conformance / Device Conformance / CAN Device Conformance},
->  \ref{sec:Conformance / Device Conformance / SPI Controller Device Conformance},
-> -\ref{sec:Conformance / Device Conformance / Media Device Conformance} or
-> -\ref{sec:Conformance / Device Conformance / RTC Device Conformance}.
-> +\ref{sec:Conformance / Device Conformance / Media Device Conformance},
-> +\ref{sec:Conformance / Device Conformance / RTC Device Conformance} or
-> +\ref{sec:Conformance / Device Conformance / Vendor-Specific Device Conformance}.
->  
->      \item Clause \ref{sec:Conformance / Legacy Interface: Transitional Device and Transitional Driver Conformance}.
->    \end{itemize}
-> @@ -170,6 +172,7 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
->  \input{device-types/spi/driver-conformance.tex}
->  \input{device-types/media/driver-conformance.tex}
->  \input{device-types/rtc/driver-conformance.tex}
-> +\input{device-types/vendor/driver-conformance.tex}
->  
->  \conformance{\section}{Device Conformance}\label{sec:Conformance / Device Conformance}
->  
-> @@ -264,6 +267,7 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
->  \input{device-types/spi/device-conformance.tex}
->  \input{device-types/media/device-conformance.tex}
->  \input{device-types/rtc/device-conformance.tex}
-> +\input{device-types/vendor/device-conformance.tex}
->  
->  \conformance{\section}{Legacy Interface: Transitional Device and Transitional Driver Conformance}\label{sec:Conformance / Legacy Interface: Transitional Device and Transitional Driver Conformance}
->  A conformant implementation MUST be either transitional or
-> diff --git a/content.tex b/content.tex
-> index f962a6a2c4d2..c3bc3f9c5ef3 100644
-> --- a/content.tex
-> +++ b/content.tex
-> @@ -839,6 +839,7 @@ \chapter{Device Types}\label{sec:Device Types}
->  \input{device-types/spi/description.tex}
->  \input{device-types/media/description.tex}
->  \input{device-types/rtc/description.tex}
-> +\input{device-types/vendor/description.tex}
->  
->  \chapter{Reserved Feature Bits}\label{sec:Reserved Feature Bits}
->  
-> diff --git a/device-types/vendor/description.tex b/device-types/vendor/description.tex
-> new file mode 100644
-> index 000000000000..9a37391ce58f
-> --- /dev/null
-> +++ b/device-types/vendor/description.tex
-> @@ -0,0 +1,21 @@
-> +\section{Vendor-Specific Device}\label{sec:Device Types / Vendor-Specific Device}
-> +
-> +The vendor-specific device ID is shared by devices whose device-specific
-> +interface is not defined by this specification.
+Hi Peter,
 
-I am concerned about several conflicting uses of "vendor" we already
-have in the spec:
+> From: Peter Hilber <peter.hilber@oss.qualcomm.com>
+> Sent: 10 December 2026 12:06 AM
+>=20
+> On Wed, Dec 09, 2026 at 09:45:36AM -0500, Michael S. Tsirkin wrote:
+> > On Wed, Dec 09, 2026 at 11:47:05AM +0100, Peter Hilber wrote:
+> > > This series reserves device ID 52 for vendor-specific devices and add=
+s a
+> > > minimal device specification for them, as suggested in the discussion
+> > > of the QPSFI device ID [1][2][3][4]. The series supersedes the QPSFI
+> > > patch [1].
+> > >
+> > > The Linux DCP display driver series [5], to be updated, is planned as
+> > > the first user. That driver is intended to be upstreamed.
 
-- vendor specific pci capability - where "vendor" is virtio
-- subsystem vendor id in transports - identifies the vendor but device is standard
-- vendor id in a bunch of passthrough devices such as input
+As explained earlier few times, putting non virtio device as virtio device =
+is not making any sense to me.
+Please write up the motivation in the patch on why virtio community should =
+take the burden of reviewing vendor specific changes.
 
-so adding another one is not that great.
-
-Hmm. So maybe "unspecified/experimental" is a better name? Or even
-just "experimental"?
-
-
-> +
-> +\subsection{Device ID}\label{sec:Device Types / Vendor-Specific Device / Device ID}
-> +
-> +52
-> +
-> +\subsection{Device Initialization}\label{sec:Device Types / Vendor-Specific Device / Device Initialization}
-> +
-> +The device ID alone does not identify the interface of a vendor-specific
-> +device. Therefore, the device ID alone is not sufficient to select a
-> +driver. Instead, the driver identifies the device by platform-specific
-> +means before setting the FEATURES_OK status bit.
-> +
-> +\drivernormative{\subsubsection}{Device Initialization}{Device Types / Vendor-Specific Device / Device Initialization}
-> +
-> +The driver MUST NOT set the FEATURES_OK status bit unless the driver has
-> +identified the device, by platform-specific means, as a device which the
-> +driver supports.
-> diff --git a/device-types/vendor/device-conformance.tex b/device-types/vendor/device-conformance.tex
-> new file mode 100644
-> index 000000000000..97fb61f078f8
-> --- /dev/null
-> +++ b/device-types/vendor/device-conformance.tex
-> @@ -0,0 +1,4 @@
-> +\conformance{\subsection}{Vendor-Specific Device Conformance}\label{sec:Conformance / Device Conformance / Vendor-Specific Device Conformance}
-> +
-> +No normative statements apply specifically to the vendor-specific
-> +device.
-> diff --git a/device-types/vendor/driver-conformance.tex b/device-types/vendor/driver-conformance.tex
-> new file mode 100644
-> index 000000000000..c376a504f015
-> --- /dev/null
-> +++ b/device-types/vendor/driver-conformance.tex
-> @@ -0,0 +1,7 @@
-> +\conformance{\subsection}{Vendor-Specific Driver Conformance}\label{sec:Conformance / Driver Conformance / Vendor-Specific Driver Conformance}
-> +
-> +A driver for the vendor-specific device MUST conform to the following normative statements:
-> +
-> +\begin{itemize}
-> +\item \ref{drivernormative:Device Types / Vendor-Specific Device / Device Initialization}
-> +\end{itemize}
-> -- 
-> 2.53.0
+A proper vendor neutral virtio device should be added.
+or=20
+non virtio spec to stay in its own vendor specific spec.
