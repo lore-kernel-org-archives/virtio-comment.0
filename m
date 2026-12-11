@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796975137;
-	b=s0wk4u4pCBPrxtgFTHPhfVgNv3LOPGe3T9nkAMyG6ERvaIXNOkPqaksQZd3pk/DeCts+
-	 jM60F0zdg6lHw4mP2nbMgs/yjTcUsfNJdRiXFyWck6QnHPzlK2BpL4c1OoysRb55IjvjU
-	 L5vvUb2eoFBfIkokyzM8oQmgISuTLihw7b8ZZMvnA7saKCSpn81UdXOhLC7zWt2KmyWmr
-	 BlJnu+g1DbCCZt96LWCgGfRGro844E2sR9ImLnB9N2aB6wkIkpYCIpSzglSkqiYIgw9vC
-	 RKu7IdGtM4Rbah60DIP2RSp7sKYIvtalF68NF95pl2WpW8jwtYqQtTKcHarvPHz5qCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975137;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=s5yKRSRoLYuK6L7GatX+AYweEfqbnpTE2ke3Etlw+/w=;
-	b=yPb/TlU5h8OsxJ4k/KnPP+n+HnIkB+sARP10AK9lu4l3dDjbBMmLTiK6ePuPRzibWBjL
-	 +Jkr/7WecT8tmNLh0wXc0LqBmjv9WFaQoL+ZR4x4MsAVKYUdwmA31HYCvfdZgcQeHidIO
-	 GGznzbEFN7oSyVFwUl521KdsK6RGWiEPG7g6TX4RkjwFAc6Sw6wiQt+bJ5ZZP7LFomiRL
-	 mRM+m/2b3vQ/OZzf4KAtGcp77zfopymcihRkQ8G3A43XD30epNgZajMPvAClwvV0Bec7b
-	 NWji8vy2aweKbqx2qzTV/dmXfMbs6vVwL1aPg2URzUFkYj0NhG1S+rP2XDdAMKrfptA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UXxUBVA4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796977513;
+	b=VokYNevgosg3/+FPgzYCWK3ZVtd9sziZ1rycSy8SRtZbdlHucx+QTPD7aMSjwZEh+FeU
+	 +v+hUBR+A5TPXFSPQEosOTdpnb+7DC7YQrT7IkRVVU/MQyBHFV0P2ZiHFbRWm8QcBmebi
+	 AJ6tvv0qzlB6Js7G2T1mHaQ91jeSCmryhgufgvTSTqH7mOeBTzyPBKZyYOY4JRND2a/mu
+	 S63zCu1JhGMNn5yMPyRQitKVnQh+3WxiB25LHgrUUVmNWm2ISYvVaDnpWVk1f9HkUe65M
+	 sCy32yIR/PwCact2pe8VKeCznjSurzZNpLQOy/UqADywMSko1fkhT6WRdIJMRRgqu3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977513;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:content-type;
+	bh=9xRCzH2ehh9soPbdY9gjJ6w3eRNQMP9Vo4+o3Aulku0=;
+	b=g+6496WRmsJv3ENEpCwqRYRlGNmYS0eGmWw/jPI+2/WC0vU5p3lCUuzko+fpJBh84jCs
+	 Kc4Gy1GoPEIfdK01ugOvJ3wvBfmf3Ql6EAS3TSVqCmB8cNwAqyZ3J6VprjxlYvVjTGDLc
+	 INOUGwsSuToXrpeGxA8oXhksaqEUV0EIi6X/5E90HlzqnThehGycO0IONQRRb45JEut3O
+	 LkDJO4OTBSfLcPlnRr/9qeMK6e4WJ3ISPEHF6/eITlWdb5yol6KgIqFtO5ffk3ekINI5s
+	 0yt9RdqnCDhUgco8Fq/0H0CH9uQQT1xAo4zSakYT/NBDdX613QLnnNu09HMZuE6QJQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZeJlHjnM;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F667606A31D
-	for <virtio-comment@lists.linux.dev>; Fri, 11 Dec 2026 07:45:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F667606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121B9606A31A
+	for <virtio-comment@lists.linux.dev>; Fri, 11 Dec 2026 08:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 121B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UXxUBVA4
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so5497a12.1
-        for <virtio-comment@lists.linux.dev>; Thu, 10 Dec 2026 23:45:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796975135; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mHUid3QptXpP2I6szmEGi5A0IVA48z7xxJ5njxFEtptgXJxUlPLhwVANpDfUCjTha4
-         YNtx+1bX1C2pEO/ASoxx16BAaXXcSYJEa7LwfgPDqU28B9JdG9bVl/RgThGAKAPEEgee
-         ij4wmL8UeDEfyPAN5C8t/t7U+vAE1ENoWs24VbIYU0wfgG58yaYVAv7YGZhkBzqERK6L
-         LuEFhbQAKiBDs8lM5cGe+V6Hq+l5Wi9e/so+jBcoP0ucCBLQFWouXudUsA+RMZ0O0v7F
-         yOLkS2MTDO5nXbFcP0ThN7oGbNnSeq+uOXm+Vg9YHc/wESn/y8wIIIfwxQ8f6ePjPJD3
-         kTSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=s5yKRSRoLYuK6L7GatX+AYweEfqbnpTE2ke3Etlw+/w=;
-        fh=OyvJSF6ucCVrUupT380jqkanLyIshlFjyYWXJUcM0k8=;
-        b=AVVrFU366UiArIV36CMgfLf6wUTOd0MaeTzQx7QALLoD92FGEO70wamJPYkXOaTcZM
-         JfWH8tiKVX8qbpsUvzN1p+y21oVFelEJuw/NQBgHuBatqktNU18VNjJk650qRXp/icfh
-         eD6+/Bjph4AOiH+yabBHb0LOm41HYLLvrZpcAeTEtrKBNRyX4RV/9kgyknrjVl+xX1ik
-         v70OxEvm0kYh40bAbgSpySQX23/OlXCZpFix3H0dhaCZDMmBI87lgCSOThx0CbJyfyvj
-         /MANIbOCwV2VuMmFZbTOQ6Sudlc48KLJ10erspESAVZ4aisY/oL1oynSjsI30twkkiKv
-         PCMA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796975135; x=1797579935; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=s5yKRSRoLYuK6L7GatX+AYweEfqbnpTE2ke3Etlw+/w=;
-        b=UXxUBVA4etziO1xyfACa9Tg0AfMo9Bys1A9wSxPZhH8EUVf8faDeX/abxCjRD7ZnOp
-         3awbdHy5OiJDPL0LjHXNNeM4364sR5JBt//QH+ES4QjPdg8x5zcUZexLcvs45tRFDC47
-         TFPCO9/orWM32OeyLVwD9T9bADpn+ytrVYR4WaP7M1qPpou71cv0OZaFJ2VsP5Vr4t34
-         8LVrJQsQFW3e8NI5PA28ji5D3zj9dYtsfmsKVScuGZjzIj/LMSyTih0MZJDHdD7moyUz
-         yMe4zByGvpBaHAZ8tbf98YTQkVZ+ZYs4l+wPmwPREEsBqRgdHte47ZuLwrHQGxJ34aJB
-         7VbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975135; x=1797579935;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s5yKRSRoLYuK6L7GatX+AYweEfqbnpTE2ke3Etlw+/w=;
-        b=yaleqT4Lz32A/Y1l3y/CnspMNrSlmLEhG5UXUSnXqeEqlw5w9YQlLiAtxFAwxsAgFV
-         ROHczJ5slUvTkRwxJdM4Qhp2QOcKvp11jjwHgSLZ4weXr34l/iJ/qrehMzoeiT53W8kG
-         i6BocPo0457nUO2UyPmr2UZLfJnrR+TkUXtnC1XmTpJAmgLQI/2hiDz9DDi3DpQtYwC6
-         ke3djgosx7TuOMG0mCCVa7K/U84sr0TRpP7YJCD+ITOHVvazmvINMDuLCWrjnVM+EakS
-         RA8IdHZP0ciJWfKjrptGTnTjwJdA9XDOEM2nf5RBLSwU15Jtn5URi36FOXAHckXcgKK2
-         ParA==
-X-Gm-Message-State: AB4q+uEyYWAcU+EnilkQ7HWgqhRw0xiLkHitwuOnlIk7lt7mkU1le/Xl
-	z3IFsNrOYVioK6KCIpJ72pqCCtuCnYRdRnBkQYTQPHxQcPSGdvHi3xR8jM7XoOiF606ZLkLk5MS
-	WZn1hwjJT0fRnN80loYvn7HUcIs3PB85kDb2KZN45
-X-Gm-Gg: AZFdTZetcRh9DZXny38ZtTTQZKAUNF4bfo5DZjphIpB+5RtIbsqJ6bLcNpSyKfllw1t
-	GM+mXM4Ltzcd6ipdnq6a9ykPHGee6k6gKI/JNu+XiR3fMTQlFBflYdanJ9PlopuyFnO+mrsEheX
-	Ue8JLls7/jwAx+Qdj9LKwpZcqwrIrNV9Gjj8Wzi6MtzauxvGDgZvzXUaJPJMWvq/MepmGoSwvqP
-	EwM+2jkcgUtPsrau78XNSQAmaxFNbp9mp1sqoZsLVs5xs9snP/Z9/Xiln4NcX4ceookNZ3SsomQ
-	Nc7YwSxc/wJo9FKzbvCdl812kke42xmU0LUZhVrbNlZMc5hvyBAzV4AYJA7Yxhaqovid+q5nPC1
-	iS5h7ETqs1LSCwlf2GHsSMVx7XZXuNu5Wb5i1O76wA+SRMFeRUPFdE8WPtX33Cpu9mLxLOoBXDE
-	TwKAhvEoni7k0=
-X-Received: by 2002:aa7:d84d:0:b0:6a6:7385:3eac with SMTP id
- 4fb4d7f45d1cf-6c22ee68ed6mr5591a12.11.1796975134888; Thu, 10 Dec 2026
- 23:45:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZeJlHjnM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796977513;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=9xRCzH2ehh9soPbdY9gjJ6w3eRNQMP9Vo4+o3Aulku0=;
+	b=ZeJlHjnMTzO6MY1YvR2FK6ExXj6oTgRHZ24HmwSx3LVQz9fHNaoz1VTCGOSiC20VPWvLLF
+	SXSg27KgYvdaUuM/k0rCZdunmZnFgVeY2Pq+y3PJMDCdPjspWlMGACZC547e/QIVwDAc2H
+	wl7LHV017zGdnp02zIZFdgtW+9Z9Ysg=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-314-tIyNPPf1O3uh1algzkgeAA-1; Fri,
+ 11 Dec 2026 08:25:08 +0000
+X-MC-Unique: tIyNPPf1O3uh1algzkgeAA-1
+X-Mimecast-MFC-AGG-ID: tIyNPPf1O3uh1algzkgeAA_1796977507
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8FFB41800471;
+	Fri, 11 Dec 2026 08:25:07 +0000 (UTC)
+Received: from desktop (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 31A7730000E7;
+	Fri, 11 Dec 2026 08:25:04 +0000 (UTC)
+From: Alberto Faria <afaria@redhat.com>
+To: mvaralar@redhat.com,
+	dverkamp@chromium.org,
+	virtio-comment@lists.linux.dev,
+	stefanha@redhat.com,
+	mst@redhat.com
+Cc: Alberto Faria <afaria@redhat.com>
+Subject: [PATCH] virtio-blk: Add FUA flag for ZONE_APPEND requests
+Date: Fri, 11 Dec 2026 08:25:03 +0000
+Message-ID: <20261211082503.328609-1-afaria@redhat.com>
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -104,137 +80,145 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211055004.115165-1-hattorij@google.com> <SJ0PR12MB68067380B185F4709F2910DADC532@SJ0PR12MB6806.namprd12.prod.outlook.com>
-In-Reply-To: <SJ0PR12MB68067380B185F4709F2910DADC532@SJ0PR12MB6806.namprd12.prod.outlook.com>
-From: Joe Hattori <hattorij@google.com>
-Date: Fri, 11 Dec 2026 16:45:22 +0900
-X-Gm-Features: Aa3M54o36DlFOt7fv9gvwDdzuPOEIjt56X7Fl9dyFOciXvcYiBiSImTgipRdhvw
-Message-ID: <CAFD4b0gv6grFV9_5NFtO+9-Dj12DHZ6Vp0Do=xEF7BvDKBkfLA@mail.gmail.com>
-Subject: Re: [PATCH] virtqueue: require a driver memory barrier before reading
- used buffers
-To: Parav Pandit <parav@nvidia.com>
-Cc: "virtio-comment@lists.linux.dev" <virtio-comment@lists.linux.dev>, 
-	"keiichiw@google.com" <keiichiw@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: SKJslyfoM9cs3wz_OzRAhdpQMi8sPdzYY78nWOa2z2c_1796977507
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-On Fri, Dec 11, 2026 at 4:22=E2=80=AFPM Parav Pandit <parav@nvidia.com> wro=
-te:
->
->
->
-> > From: Joe Hattori <hattorij@google.com>
-> > Sent: 11 December 2026 11:20 AM
-> > To: virtio-comment@lists.linux.dev
-> > Cc: keiichiw@google.com; hattorij@google.com
-> > Subject: [PATCH] virtqueue: require a driver memory barrier before read=
-ing used buffers
-> >
-> > The spec requires driver memory barriers when making buffers available,
-> > but not when receiving used buffers. Without a barrier after reading th=
-e
-> > used idx (split) or the flags of a used descriptor (packed), the driver
-> > can read a stale used entry or stale buffer contents.
-> >
-> > Add this requirement for both ring layouts, and add the missing rmb() t=
-o
-> > the split example, matching read_memory_barrier() in the packed example=
-.
-> >
-> > Signed-off-by: Joe Hattori <hattorij@google.com>
-> > ---
-> >  conformance.tex | 1 +
-> >  packed-ring.tex | 6 ++++++
-> >  split-ring.tex  | 6 ++++++
-> >  3 files changed, 13 insertions(+)
-> >
-> > diff --git a/conformance.tex b/conformance.tex
-> > index 9af31e2..d10d093 100644
-> > --- a/conformance.tex
-> > +++ b/conformance.tex
-> > @@ -101,6 +101,7 @@ \section{Conformance Targets}\label{sec:Conformance=
- / Conformance Targets}
-> >  \item \ref{drivernormative:Basic Facilities of a Virtio Device / Packe=
-d Virtqueues / The Virtqueue Descriptor Table / Indirect
-> > Descriptors}
-> >  \item \ref{drivernormative:Basic Facilities of a Virtio Device / Packe=
-d Virtqueues / Supplying Buffers to The Device / Updating flags}
-> >  \item \ref{drivernormative:Basic Facilities of a Virtio Device / Packe=
-d Virtqueues / Supplying Buffers to The Device / Sending Available
-> > Buffer Notifications}
-> > +\item \ref{drivernormative:Basic Facilities of a Virtio Device / Packe=
-d Virtqueues / Receiving Used Buffers From The Device}
-> >  \item \ref{drivernormative:General Initialization And Device Operation=
- / Device Initialization}
-> >  \item \ref{drivernormative:General Initialization And Device Operation=
- / Device Cleanup}
-> >  \item \ref{drivernormative:Reserved Feature Bits}
-> > diff --git a/packed-ring.tex b/packed-ring.tex
-> > index 3ee55a1..43e0554 100644
-> > --- a/packed-ring.tex
-> > +++ b/packed-ring.tex
-> > @@ -729,3 +729,9 @@ \subsection{Receiving Used Buffers From The Device}=
-\label{sec:Basic Facilities o
-> >          process_buffer(d);
-> >  }
-> >  \end{lstlisting}
-> > +
-> > +\drivernormative{\subsubsection}{Receiving Used Buffers From The Devic=
-e}{Basic Facilities of a Virtio Device / Packed Virtqueues /
-> > Receiving Used Buffers From The Device}
-> > +The driver MUST perform a suitable memory barrier after reading
-> > +\field{flags} of a used descriptor and before reading its \field{id}
-> > +or \field{len} or the buffers it refers to, to ensure it sees the
-> > +data the device wrote before updating \field{flags}.
->
-> Since the driver also can update the flags, a minor edit below reads more=
- explicit to me.
->
->
-> The driver MUST perform a suitable memory barrier after reading
-> \field{flags} of a used descriptor and before reading its \field{id}
-> or \field{len} or the buffers it refers to, to ensure it sees the
-> data the device wrote before the device wrote \field{flags}.
+Add a VIRTIO_BLK_F_REQ_FLAGS_ZONE_APPEND_FUA request flag for use with
+VIRTIO_BLK_T_ZONE_APPEND requests, and a corresponding
+VIRTIO_BLK_F_REQ_FLAGS_ZONE_APPEND_FUA feature bit.
 
-Makes sense, thanks! I sent the v2 patch:
-https://lore.kernel.org/virtio-comment/20261211074338.395732-1-hattorij@goo=
-gle.com/
+This extends the existing FUA support on OUT requests to ZONE_APPEND
+requests.
 
->
->
-> > diff --git a/split-ring.tex b/split-ring.tex
-> > index de94038..27a1c9b 100644
-> > --- a/split-ring.tex
-> > +++ b/split-ring.tex
-> > @@ -473,6 +473,11 @@ \subsubsection{Legacy Interface: The Virtqueue Use=
-d
-> >  The driver MUST NOT make assumptions about data in device-writable buf=
-fers
-> >  beyond the first \field{len} bytes, and SHOULD ignore this data.
-> >
-> > +The driver MUST perform a suitable memory barrier after reading the us=
-ed
-> > +\field{idx} and before reading the used ring entries or the buffers th=
-ey
-> > +refer to, to ensure it sees the data the device wrote before updating
-> > +the used \field{idx}.
-> > +
-> >  \subsection{In-order use of descriptors}
-> >  \label{sec:Basic Facilities of a Virtio Device / Virtqueues / In-order=
- use of descriptors}
-> >
-> > @@ -728,6 +733,7 @@ \subsection{Receiving Used Buffers From The Device}=
-\label{sec:Basic Facilities o
-> >                  virtq_disable_used_buffer_notifications(vq);
-> >          }
-> >
-> > +        rmb();
-> >          struct virtq_used_elem *e =3D virtq.used->ring[vq->last_seen_u=
-sed%vsz];
-> >          process_buffer(e);
-> >          vq->last_seen_used++;
-> > --
-> > 2.56.1.987.g2ec0ab4260-goog
-> >
->
-> Reviewed-by: Parav Pandit <parav@nvidia.com>
+Signed-off-by: Alberto Faria <afaria@redhat.com>
+---
+ device-types/blk/description.tex | 49 +++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 19 deletions(-)
+
+diff --git a/device-types/blk/description.tex b/device-types/blk/description.tex
+index 3b3a4e7..3f80ab6 100644
+--- a/device-types/blk/description.tex
++++ b/device-types/blk/description.tex
+@@ -67,12 +67,18 @@ \subsection{Feature bits}\label{sec:Device Types / Block Device / Feature bits}
+ 	from this point on in the text.
+ 
+ \item[VIRTIO_BLK_F_REQ_FLAGS (18)] Device can interpret the \field{flags}
+-    bitfield in the \field{virtio_blk_req} structure.
++    bitfield in the \field{virtio_blk_req} and \field{virtio_blk_req_za}
++    structure.
+ 
+ \item[VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA (19)] Device supports the
+     VIRTIO_BLK_REQ_FLAG_OUT_FUA flag in the \field{flags} bitfield of the
+     \field{virtio_blk_req} structure for VIRTIO_BLK_T_OUT requests.
+ 
++\item[VIRTIO_BLK_F_REQ_FLAGS_ZONE_APPEND_FUA (20)] Device supports the
++    VIRTIO_BLK_REQ_FLAG_ZONE_APPEND_FUA flag in the \field{flags} bitfield of
++    the \field{virtio_blk_req_za} structure for VIRTIO_BLK_T_ZONE_APPEND
++    requests.
++
+ \end{description}
+ 
+ \subsubsection{Legacy Interface: Feature bits}\label{sec:Device Types / Block Device / Feature bits / Legacy Interface: Feature bits}
+@@ -324,8 +330,8 @@ \subsection{Device Initialization}\label{sec:Device Types / Block Device / Devic
+     driver SHOULD ignore all other fields in \field{zoned}.
+ \end{itemize}
+ 
+-The driver MUST NOT negotiate VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA without
+-VIRTIO_BLK_F_REQ_FLAGS.
++The driver MUST NOT negotiate VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA or
++VIRTIO_BLK_F_REQ_FLAGS_ZONE_APPEND_FUA without VIRTIO_BLK_F_REQ_FLAGS.
+ 
+ \devicenormative{\subsubsection}{Device Initialization}{Device Types / Block Device / Device Initialization}
+ 
+@@ -413,7 +419,8 @@ \subsection{Device Initialization}\label{sec:Device Types / Block Device / Devic
+ \end{itemize}
+ 
+ The device MUST NOT acknowledge FEATURES_OK if the driver sets
+-VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA without VIRTIO_BLK_F_REQ_FLAGS.
++VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA or VIRTIO_BLK_F_REQ_FLAGS_ZONE_APPEND_FUA without
++VIRTIO_BLK_F_REQ_FLAGS.
+ 
+ \subsubsection{Legacy Interface: Device Initialization}\label{sec:Device Types / Block Device / Device Initialization / Legacy Interface: Device Initialization}
+ 
+@@ -480,6 +487,8 @@ \subsection{Device Operation}\label{sec:Device Types / Block Device / Device Ope
+ \begin{description}
+ \item[VIRTIO_BLK_REQ_FLAG_OUT_FUA (0) for VIRTIO_BLK_T_OUT requests] Force Unit
+     Access (FUA) flag.
++\item[VIRTIO_BLK_REQ_FLAG_ZONE_APPEND_FUA (0) for VIRTIO_BLK_T_ZONE_APPEND
++    requests] Force Unit Access (FUA) flag.
+ \end{description}
+ 
+ The \field{sector} number indicates the offset (multiplied by 512) where
+@@ -603,7 +612,7 @@ \subsection{Device Operation}\label{sec:Device Types / Block Device / Device Ope
+ \begin{lstlisting}
+ struct virtio_blk_req_za {
+         le32 type;
+-        le32 reserved;
++        le32 flags;
+         le64 sector;
+         u8 data[];
+         le64 append_sector;
+@@ -1028,22 +1037,24 @@ \subsection{Device Operation}\label{sec:Device Types / Block Device / Device Ope
+   \field{writeback} field in configuration space was 0 \textbf{all the time between
+   the submission of the write and its completion};
+ 
+-\item\label{item:flush3} the VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA feature was
+-  negotiated and the VIRTIO_BLK_REQ_FLAG_OUT_FUA bit in \field{flags} was set in
+-  the write request (regardless of whether the VIRTIO_BLK_F_FLUSH or
+-  VIRTIO_BLK_F_CONFIG_WCE features were negotiated, and regardless of the
+-  current cache mode as expressed by the value of the \field{writeback} field in
+-  configuration space).
++\item\label{item:flush3} the write is a VIRTIO_BLK_T_OUT request, the
++  VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA feature was negotiated, and the
++  VIRTIO_BLK_REQ_FLAG_OUT_FUA bit in \field{flags} was set in the request;
++
++\item\label{item:flush4} the write is a VIRTIO_BLK_T_ZONE_APPEND request, the
++  VIRTIO_BLK_F_REQ_FLAGS_ZONE_APPEND_FUA feature was negotiated, and the
++  VIRTIO_BLK_REQ_FLAG_ZONE_APPEND_FUA bit in \field{flags} was set in the
++  request;
+ 
+-\item\label{item:flush4} a VIRTIO_BLK_T_FLUSH request is sent \textbf{after the write is
++\item\label{item:flush5} a VIRTIO_BLK_T_FLUSH request is sent \textbf{after the write is
+   completed} and is completed itself.
+ \end{enumerate}
+ 
+ If the device is backed by persistent storage, the device MUST ensure that
+ stable writes are committed to it, before reporting completion of the write
+-(cases~\ref{item:flush1}, \ref{item:flush2} and~\ref{item:flush3}) or the flush
+-(case~\ref{item:flush4}).  Failure to do so can cause data loss
+-in case of a crash.
++(cases~\ref{item:flush1}, \ref{item:flush2}, \ref{item:flush3}
++and~\ref{item:flush4}) or the flush (case~\ref{item:flush5}).  Failure to do so
++can cause data loss in case of a crash.
+ 
+ If the driver changes \field{writeback} between the submission of the write
+ and its completion, the write could be either volatile or stable when
+@@ -1239,7 +1250,7 @@ \subsubsection{Legacy Interface: Device Operation}\label{sec:Device Types / Bloc
+ even when only the status byte was actually written.
+ \end{note}
+ 
+-The \field{reserved} field was previously called \field{ioprio}.  \field{ioprio}
++The \field{flags} field was previously called \field{ioprio}.  \field{ioprio}
+ is a hint about the relative priorities of requests to the device:
+ higher numbers indicate more important requests.
+ 
+@@ -1334,9 +1345,9 @@ \subsubsection{Legacy Interface: Framing Requirements}\label{sec:Device Types /
+ 
+ \begin{itemize}
+ \item MUST use a single 8-byte descriptor containing \field{type},
+-  \field{reserved} and \field{sector}, followed by descriptors
+-  for \field{data}, then finally a separate 1-byte descriptor
+-  for \field{status}.
++  \field{flags} (previously \field{ioprio}) and \field{sector},
++  followed by descriptors for \field{data}, then finally a
++  separate 1-byte descriptor for \field{status}.
+ 
+ \item For SCSI commands there are additional constraints.
+   \field{sense} MUST reside in a
+-- 
+2.56.1
+
