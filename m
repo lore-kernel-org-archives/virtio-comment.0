@@ -1,97 +1,97 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155309;
-	b=Q1povTTXDcNRx6czIYroA1cpGXQv/Mpj2hkr5lCxdm85mGlucU73Wuv+T7ElRxUkxE0U
-	 K7i1K/+5NUQrgbeNTVwDa1vKvE2rBMZSze97Tq300+/SIzXJDJchFknrTRMDc/FiHsQJM
-	 FXIH/TLrwkA3dhirIT4v7RV5cTN/UbkZYL18MVskXT5h+F0J+oA8G172XTrZhh7X7GgqJ
-	 34ybxCYapHVhuU7QNF7OdwVK3xZ+tYSoiQ9tedvi4AgB5IfKnI/a1RMGs9X1aFp1t2uuO
-	 LjEhZaohnXKA3kAlfDYRtVjsdixTDBzfw1UFsiXbwBySLqHoVdFNIAaAYKSyeG3SIfA==
+	t=1797171788;
+	b=ts5dM9EAVff7knRZ426miI6+M/r2QaHBOyupSkvdbg/23ySoSM/rkZjc4nAXG0QjldWc
+	 pnSRtg1r8JYm+FaFVnaTdyA2q4W0VrtaN5dl1TxHJuNrxh7Lx9bLPlffAAhdrKxpZ8a6D
+	 XDTPU6h4zR6pbjLSmwcUBIa1nGSZyfykuZCgWGvA2/7jQnhDAXSZuDwqzaQXGbltXdElD
+	 EHFDN+Tl2eLYxIEuh5PNf3vYENgdhC+NmuEpAC4aIieG742rrc7JwUkOxah9+lvpB7EXS
+	 xO31abJYDiUh5HNpgVAm8+SJEAw8HJEGD758GmTCgiFk52L3YYWUKiSH4MMbOc0Uiig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171788;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
 	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
 	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
 	 Content-Type:Content-Disposition;
-	bh=ILhOJxQ2+cZrHVdls+d8l0AGTZW9OIQsSqYwx8l8018=;
-	b=Yh+VWgc5WnkEcz7rllReVhqBggj7t8v45RpdR+jpBpphG4TgTjd95rekJJ3jOr2hrrr4
-	 XpVgsVzLB6H+8qbpt6D0JcG1mUbzPulVskISY2kzzQKMX3NAtbavQyoa1lmcrl92GgYK9
-	 yDyavrCJuAxubyeM2Ipmz+eyK6zAi2xm9c5qe9Q7C4VWJxVQl9V1Y/38c5Kbyyt6dQtRa
-	 t3P+5LY2g+fVeE52SCNVwz06yKxXbWioBLWkxIEhv89uDErp0m11M2LeCLTN0K279Qn+i
-	 bxp9dGtjwLX0UI7OO5k9tHiznIA1fKBUsKTgdbWpsLyHqIlnRrzCJm0KbXSXpQ/EShQ==
+	bh=B2zh8VCt7VDTqNmrgnauVUn0WXu3boo1xNN+Z0BbrVM=;
+	b=1167v7KEiZjJBaKjpUnmJh98m9NqfUHeThEske14VsCTMFtu890x1hQwLTPbOp457DUO
+	 7zaPfGALRePdesaS9AqTl5DACb8vLf7qNjiiUMGcfIvLA4CkJqIO/mxJiU2kb6M5rz3oN
+	 4gZzH9zGbhzFm5ia5g5Re0VkbRIKwzp8y1mvgpRto+I2S/1LtHj38eyjDU0KhHbBlTx/K
+	 cU7nLPlKJH+hjPn2xcZMbRlx9PLsppy4h6gs1c8ynTbP5l49Uo/+4iJZBGgBPfC1Ovl4U
+	 WL7DcChHPrSyVGX9D15MQNi58XJbyVnoOg0UHpixTqomaQLZ0YsDUCjl14TrHrGYLzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="YC/7h/Z8";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MOHQtRgf;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D81E606A327
-	for <virtio-comment@lists.linux.dev>; Sun, 13 Dec 2026 09:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D81E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6DAE606A692
+	for <virtio-comment@lists.linux.dev>; Sun, 13 Dec 2026 14:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6DAE606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YC/7h/Z8
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MOHQtRgf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797155307;
+	s=mimecast20190719; t=1797171786;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ILhOJxQ2+cZrHVdls+d8l0AGTZW9OIQsSqYwx8l8018=;
-	b=YC/7h/Z8cWNLaw+Hthjpquh64xLBpN1WfV6wHTT7QMkPmcpRpGO/NOP4tR9uUMeLK1Xrv0
-	f8H8QMiRKrj+kiRYWprYr+DhktYDpM+/STTSq3JwsJMNMYZY/5PAd303+eK2lTGKwa1VMN
-	GDNNAPPY3pj2P/9Kx3M7eum3kv3zzNY=
+	bh=B2zh8VCt7VDTqNmrgnauVUn0WXu3boo1xNN+Z0BbrVM=;
+	b=MOHQtRgfPMpXXrDn/91G+v3cJSq4RSmgIULnsL2uiu7ij7zmMCknwqoTHH1Db9UhG1p2w+
+	7ZMBEO+mtKI7P3/77c0yYQ9p7NVvx9k4fwdhQABX6c3e71fV8E0825UocyJXaeE9+4GUa3
+	7+pvxEu+dB53qgx+IBlRvbp/EiI2v/0=
 X-MC-Rep: binary re single
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-531-gZ3K1M3qOs6OMsgaFVa7oQ-1; Sun, 13 Dec 2026 09:48:25 +0000
-X-MC-Unique: gZ3K1M3qOs6OMsgaFVa7oQ-1
-X-Mimecast-MFC-AGG-ID: gZ3K1M3qOs6OMsgaFVa7oQ_1797155304
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a82fb7e71eso1316430f8f.0
-        for <virtio-comment@lists.linux.dev>; Sun, 13 Dec 2026 01:48:25 -0800 (PST)
+ us-mta-681-430CZBZPNvSri56Yh1RB7w-1; Sun, 13 Dec 2026 14:23:04 +0000
+X-MC-Unique: 430CZBZPNvSri56Yh1RB7w-1
+X-Mimecast-MFC-AGG-ID: 430CZBZPNvSri56Yh1RB7w_1797171783
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bc2a904758so20248685e9.2
+        for <virtio-comment@lists.linux.dev>; Sun, 13 Dec 2026 06:23:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797155304; x=1797760104;
+        d=1e100.net; s=20260707; t=1797171783; x=1797776583;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ILhOJxQ2+cZrHVdls+d8l0AGTZW9OIQsSqYwx8l8018=;
-        b=RKK2kCEnFX7/a8MabgSy9WN9Fkge4lXh+0n4IHVUg0YAnWKDrQHCqg0GiICLGAI1E8
-         En/+GeLxETrFHzG9MIPwBNkM7xZQ124ezQ3LvigtfkyYjh6l0chUR6d6lTge1tD1vBig
-         00ebZ2GhmhV4Fx3zlpTELFgskU0E1+xbDVlr7o04bXAYjIDD5/AYO2W3OTFLjiqQizYT
-         yrNrzn49vaWB6aslO7zapj71cSaLBmLVTEgJcoULyCtGMAy/Dd//toVYtYl+sgti+/Yt
-         iIke4QA0900jnV1LqLLBYJG7JhZxpV6UBI85QkFBgbSERWlGoRpDILfu8Ch9lNfvYSK8
-         m+Jw==
-X-Gm-Message-State: AB4q+uF/Wv5ECMoOHHsjAQmrg47HqSBcm209w7iPyq1CyWXJvI3CPoEk
-	l8KmjprPY43ckn88MB4CObCD4k3BLbUYgoAGHsOHIXWFGz0f2+Y/Jw/pyK1B/W/fed/1V0lJqZX
-	GvUaQQcCOen2UIIavXOzJW2cuhxvRXVgcY22jUFt2EV1CSk4lDoPUKKOuUuKFwH4xX6ND
-X-Gm-Gg: AZFdTZdFaxz5W/pphH856z+ul6gqvlviXAB4+xBNv8zO5ctBIlwkyiqbZCiNtLiOSLf
-	4kOQ46QB3EDSylfKzIrVXH6hBKTEWjwZomJrJQL1DHzPoN3uYAoxhLgEfXGVpRCNf6ElsUmyWTh
-	hYLlXFdpqy4mmBTW7k5BGtYdhHUuyKu2P2Zoyp+84df7kYxy2bWBwwZC45vXAhnRUeRwDFqRypm
-	uIg0eo/c+0W1+Bq19BFczlJwG3pyQh6Lwvv62VwzmJ5qgY5qz+68PxcdTaZWTzgYFlxRoHgERsj
-	zQuyES9M2u1gmNWTIFru4iBFgyEQkfMQM7SE+j3h3YK8nd/KEyeJtnPm3htUUWN6jUFIgnWSXpd
-	0TuMcSLqu2g7yv6F/UH+wwPm25RLvrZe5qvSy3l1ujw==
-X-Received: by 2002:a5d:5d04:0:b0:4cf:4a06:5d26 with SMTP id ffacd0b85a97d-4e4e65cdce3mr6085971f8f.51.1797155304322;
-        Sun, 13 Dec 2026 01:48:24 -0800 (PST)
-X-Received: by 2002:a5d:5d04:0:b0:4cf:4a06:5d26 with SMTP id ffacd0b85a97d-4e4e65cdce3mr6085951f8f.51.1797155303726;
-        Sun, 13 Dec 2026 01:48:23 -0800 (PST)
+        bh=B2zh8VCt7VDTqNmrgnauVUn0WXu3boo1xNN+Z0BbrVM=;
+        b=LbpTXwApU3fTQGKOYYZ5y0dzIB3lym7Y4yMbNZSyQRmFyNdaTT+oKZM2WsDyuB2H14
+         fVtjhpfNEtglhB8dOYzSZfwFFUgUsrueGveUcg5D4UQ75YSfr3Xih6r5zllmb/Kzm2ob
+         BhNa7BHov5EMnITKFeVspZteYpRdQosE4dpttmYA4PcYTElYstGjiqkxH0qA1zGoZJXW
+         +jfAo8EsAAzMhv13WVLFxOIReh5CGpoLCMo+ZKKflNS7YqTJUGtztzjnQRfy1ktK5Vpd
+         CJej0WlAqsDUX98do5SVKIQPAtwdCF+swn1xfwveuWwZjrwPcOGbS3KO+gsJ+nKM9UML
+         EABQ==
+X-Gm-Message-State: APuU4Z+XmHxnCaqPx06WVvPg5/Bmn2PPIsDIHxA7J8Th7XN51Fvysn9t
+	P1lGKOdN0CBWrF21m7NjSFvr5J8L464JVK8hirwaB23iSTqOboeXjKbSkdenTaFUCogW6kxPCC9
+	p19d3lqc4rrE2UJoOmUAzHArj1I47otibDT0Us0dUuwv+FgH343yAy4DPvUl69jdb5izC
+X-Gm-Gg: AZFdTZfUrkWuiMp/IBFto7ySgJ3Re+L+v8e1qWODM1cJypBu8vLum5LoCvVkTuqSLs3
+	wp13hBQTiU9RpdwC+qUfzpLKG1++UxIUZOdBZN/hXqg9I0LgLwaGh5kyMKbUG/WVlfWq62GTZ1S
+	1hFX7bxOleKvcuC04w/je7NJ1RTCajdV+80FY1J10US8S7Rwxe76wIz4MDURX3Jr+Bh4P60jC8n
+	R72cNTFoc+hXeJIk9IykBXf0PW8h70rIQVORG+NpsEPRdDM4X36fAdnDfMXJYSMNyKyHlUZhGpc
+	HWl+0DaEEjh8r/x/pyHolnIW5sxonXKrcYf6K9d7zIRPefQzM2bx+r/svSbmVe/Kv72yKEk636S
+	bhE2Mhi3PGhYzqhxuMqZh1tHAXqWbG1qH289otn2DWA==
+X-Received: by 2002:a05:600c:6207:b0:4bc:866:305 with SMTP id 5b1f17b1804b1-4bc34d84210mr72883795e9.25.1797171783251;
+        Sun, 13 Dec 2026 06:23:03 -0800 (PST)
+X-Received: by 2002:a05:600c:6207:b0:4bc:866:305 with SMTP id 5b1f17b1804b1-4bc34d84210mr72883455e9.25.1797171782669;
+        Sun, 13 Dec 2026 06:23:02 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cdf9sm2899708f8f.39.2026.12.13.01.48.22
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm4389447f8f.21.2026.12.13.06.23.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 01:48:22 -0800 (PST)
-Date: Sun, 13 Dec 2026 04:48:20 -0500
+        Sun, 13 Dec 2026 06:23:01 -0800 (PST)
+Date: Sun, 13 Dec 2026 09:22:58 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Joe Hattori <hattorij@google.com>
-Cc: virtio-comment@lists.linux.dev, parav@nvidia.com, keiichiw@google.com
-Subject: Re: [PATCH v2] virtqueue: require a driver memory barrier before
- reading used buffers
-Message-ID: <20261213044611-mutt-send-email-mst@kernel.org>
-References: <20261211074338.395732-1-hattorij@google.com>
+To: Kevin Wolf <kwolf@redhat.com>
+Cc: virtio-comment@lists.linux.dev, rjones@redhat.com, stefanha@redhat.com,
+	cohuck@redhat.com, Alex Fishman <afishman@redhat.com>
+Subject: Re: [PATCH 0/1] virtio-blk: Support extended device identifiers
+Message-ID: <20261213092226-mutt-send-email-mst@kernel.org>
+References: <20261204093804.16684-1-kwolf@redhat.com>
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -101,102 +101,43 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261211074338.395732-1-hattorij@google.com>
+In-Reply-To: <20261204093804.16684-1-kwolf@redhat.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Gv4jimi8b9_b1eODUXIGH6P6SE7efXjsx-p2jiRFPa4_1797155304
+X-Mimecast-MFC-PROC-ID: waC4qMZgSythCB3mykKVP_DDnq2qBa0CW_34epTH6zs_1797171783
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Fri, Dec 11, 2026 at 07:43:38AM +0000, Joe Hattori wrote:
-> The spec requires driver memory barriers when making buffers available,
-> but not when receiving used buffers. Without a barrier after reading the
-> used idx (split) or the flags of a used descriptor (packed), the driver
-> can read a stale used entry or stale buffer contents.
+Cc Alex
+
+On Fri, Dec 04, 2026 at 10:38:03AM +0100, Kevin Wolf wrote:
+> A while ago, Richard Jones proposed a spec change to increase the length
+> of the virtio-blk device identifier. He since abandoned that series, but
+> the requirement to be able to convert VMs from a disk type that supports
+> longer serials to virtio-blk still exists. At the same time, discussions
+> around the topic have revealed that people also would have good use for
+> additional identifiers such as a WWID, or that they would consider an
+> additional longer identifier safer than extending the existing serial.
 > 
-> Add this requirement for both ring layouts, and add the missing rmb() to
-> the split example, matching read_memory_barrier() in the packed example.
+> While I believe that extending the length of the existing serial is the
+> best way forward in most use cases for the original problem (and in
+> particular for new VMs), this proposal enables additional identifier
+> types, too, so that cases that need something else are still covered.
 > 
-> Signed-off-by: Joe Hattori <hattorij@google.com>
-
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-
-Pls open an issue and request a vote.
-
-> ---
-> v1 -> v2:
-> - Clarify in packed-ring.tex that the device updated flags, per Parav.
+> A prototype implementation for Linux and QEMU can be found at:
 > 
->  conformance.tex | 1 +
->  packed-ring.tex | 6 ++++++
->  split-ring.tex  | 6 ++++++
->  3 files changed, 13 insertions(+)
+>     https://gitlab.com/kmwolf/linux/-/commits/virtio-blk-serial
+>     https://gitlab.com/kmwolf/qemu/-/commits/virtio-blk-serial
 > 
-> diff --git a/conformance.tex b/conformance.tex
-> index 9af31e2..d10d093 100644
-> --- a/conformance.tex
-> +++ b/conformance.tex
-> @@ -101,6 +101,7 @@ \section{Conformance Targets}\label{sec:Conformance / Conformance Targets}
->  \item \ref{drivernormative:Basic Facilities of a Virtio Device / Packed Virtqueues / The Virtqueue Descriptor Table / Indirect Descriptors}
->  \item \ref{drivernormative:Basic Facilities of a Virtio Device / Packed Virtqueues / Supplying Buffers to The Device / Updating flags}
->  \item \ref{drivernormative:Basic Facilities of a Virtio Device / Packed Virtqueues / Supplying Buffers to The Device / Sending Available Buffer Notifications}
-> +\item \ref{drivernormative:Basic Facilities of a Virtio Device / Packed Virtqueues / Receiving Used Buffers From The Device}
->  \item \ref{drivernormative:General Initialization And Device Operation / Device Initialization}
->  \item \ref{drivernormative:General Initialization And Device Operation / Device Cleanup}
->  \item \ref{drivernormative:Reserved Feature Bits}
-> diff --git a/packed-ring.tex b/packed-ring.tex
-> index 3ee55a1..0579724 100644
-> --- a/packed-ring.tex
-> +++ b/packed-ring.tex
-> @@ -729,3 +729,9 @@ \subsection{Receiving Used Buffers From The Device}\label{sec:Basic Facilities o
->          process_buffer(d);
->  }
->  \end{lstlisting}
-> +
-> +\drivernormative{\subsubsection}{Receiving Used Buffers From The Device}{Basic Facilities of a Virtio Device / Packed Virtqueues / Receiving Used Buffers From The Device}
-> +The driver MUST perform a suitable memory barrier after reading
-> +\field{flags} of a used descriptor and before reading its \field{id}
-> +or \field{len} or the buffers it refers to, to ensure it sees the
-> +data the device wrote before the device wrote \field{flags}.
-> diff --git a/split-ring.tex b/split-ring.tex
-> index de94038..27a1c9b 100644
-> --- a/split-ring.tex
-> +++ b/split-ring.tex
-> @@ -473,6 +473,11 @@ \subsubsection{Legacy Interface: The Virtqueue Used
->  The driver MUST NOT make assumptions about data in device-writable buffers
->  beyond the first \field{len} bytes, and SHOULD ignore this data.
->  
-> +The driver MUST perform a suitable memory barrier after reading the used
-> +\field{idx} and before reading the used ring entries or the buffers they
-> +refer to, to ensure it sees the data the device wrote before updating
-> +the used \field{idx}.
-> +
->  \subsection{In-order use of descriptors}
->  \label{sec:Basic Facilities of a Virtio Device / Virtqueues / In-order use of descriptors}
->  
-> @@ -728,6 +733,7 @@ \subsection{Receiving Used Buffers From The Device}\label{sec:Basic Facilities o
->                  virtq_disable_used_buffer_notifications(vq);
->          }
->  
-> +        rmb();
->          struct virtq_used_elem *e = virtq.used->ring[vq->last_seen_used%vsz];
->          process_buffer(e);
->          vq->last_seen_used++;
-
-
-interestingly, if we did:
-int idx = le16_to_cpu(virtq->used.idx)
-
-then here
-
-virtq.used->ring[idx]
-
-
-would only need a barrier on alpha.
-
-
-anyone, we don't need to optimize this.
-
+> I'm planning to send these patches to the respective mailing lists after
+> polishing them a bit more, unless of course this discussion results in
+> major objections before then.
+> 
+> Kevin Wolf (1):
+>   virtio-blk: Support extended device identifiers
+> 
+>  device-types/blk/description.tex | 80 ++++++++++++++++++++++++++++++--
+>  1 file changed, 75 insertions(+), 5 deletions(-)
+> 
 > -- 
-> 2.56.1.987.g2ec0ab4260-goog
-> 
+> 2.56.1
