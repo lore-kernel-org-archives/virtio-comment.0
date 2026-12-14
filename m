@@ -1,115 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259784;
-	b=a9isR3/OXHEhI/8NfDgElvvw74fZnFfoWkfZ8ek1VxQsC8N1lZSIuICc5mtkpVbnsmaR
-	 3JxGJ8VRCMtHSaAGnHaVrUGNygPUfG2LczUALY2HcX2IgrcxqFGqIoGSaNtTNx5JdGW2d
-	 tx+Bin/6bakZm/cnyOiTnE37e5bPtXuQ+L13+nbU16nx9WFeaniBxIS6S3NdLDT9AcBOP
-	 T6csvddA2rl+uoK7ihQC84oz5dONe4mNegoaggtrpXs81iGjzo40RRoE9p9qX+J77tHuS
-	 LFFEQQEpXvWa4hrWfSCGv1Y8VUljfdWSjg6vZKZ79gPTm15Oq2sDAw+5zqpjPch1sTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259784;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jAAHhxddi6g+tzVPP95tdlXvBXH8bA011CPDGZMW728=;
-	b=rUZuzZIVefDaesJP1529Z7mXMocX8oD0WVRfRv6SxDHPq7HL3X9XMo15MS0aJr64Y7Uc
-	 773PfLHghoJUstbEEZI+m7CEF1HosKzkl4yGfGpx9CWx1pbdWNTnUILtN5vFR9ywvraEs
-	 TcMnR4bmWAZdO2yn8ISrVSba68p136oOnn1S5L1cHKDmJ4XzkmauqPQFZimZ9v5sqZ02v
-	 dNFBRl/CKcGIDJk4rW7xAuHwKDhSN6wpGfhhXyCGgsaLJc2Qmg9KnYyM/Pe+rJ8Tfg1sw
-	 y2HjWNzS25f6Ov8T/jYHflPrdzuT0x0+fRTnyqQPJcqLgX+mx3ialKhg0wn2AlfYq4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=invisiblethingslab.com;
-	spf=pass smtp.mailfrom=invisiblethingslab.com;
-	dkim=pass header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=C3mlMDd1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=M0CmMrju;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797287633;
+	b=aLEKdC6Hkppu8cIBkb4J79oXB7Mjm7PhWqoYbohT3xzA/EVcAiv+zPuIrx9zWjbKTSAF
+	 kwwlE0N71S+V+hnIcm+RoKepPI4/2m0AaiRQ4AfG7kSafqSWLWfZxhN/BOguqLimb/kIf
+	 n59RS6ORIXEnlxkrjniFPoaA05OWQ5/LkzUPJvDGhhp8Iik4OR3hpT6zaj7u/M05uSgmc
+	 56/mNvHs4lr01byQDpFrMGQvOIpDvoCka333UjWFe+gkFfXSr4X6L0ptdJpCXlsEzB8Oh
+	 RIEXfHYyRoFq95S7J8ZM16i8v5+njQKxOs81qsCAlBorGveVu4qikd6I4KhiInS9X2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287633;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=WfQePyhlaDNbZmmSEOcS+PZ6ig2a9BPwSo3miSLXFmQ=;
+	b=rMbd9BqWMZCS8OOukKatoHcWBzT8cOtqyt7O7CUinaLNaotfIIrHXCS7p1j4UjCWOH61
+	 Dj8H1+M4IgzmQUuQRVGw+Pb5lCtIkAq5WHwxpJo/kOItS4H5u/3jdDJ1rMqdayIhg+MgD
+	 ydwY0n5vxoUUOtmmDwAIyQKh5qhQWvW5UTZLRroiMzC0mQgZd2ARxbwo5NA2CC7T8bheV
+	 0bPI9hnxu8edeC/PPuBErxUxjgZYB+tS2Ug1dp43EQvsYNFvZrlHmS6GC7i5wmJtCHYhb
+	 UGN3IkR39HpzLC2n0AuBKGR6wQqw/n8tVxKm8CZkmFTm/HFUWaIE1YgaJXRzx4bJXlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fWDnWF5F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3846073C90
-	for <virtio-comment@lists.linux.dev>; Mon, 14 Dec 2026 14:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D3846073C90
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=invisiblethingslab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=invisiblethingslab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F76606A322
+	for <virtio-comment@lists.linux.dev>; Mon, 14 Dec 2026 22:33:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F76606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=C3mlMDd1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=M0CmMrju
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7B5481400266
-	for <virtio-comment@lists.linux.dev>; Mon, 14 Dec 2026 09:49:42 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Mon, 14 Dec 2026 09:49:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	invisiblethingslab.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797259782; x=1797346182; bh=jAAHhxddi6
-	g+tzVPP95tdlXvBXH8bA011CPDGZMW728=; b=C3mlMDd1blvKS7VO99hQQpfBzv
-	ExRdDIXVFIo5B7dwbG9SlSWRnUmjWuhXwWE0Z9N8mE4x3IhvPeoAs8z1l2SueT4o
-	NMxhfJJAiaKf4zgt+LOL9mvKSTqTPDPKH7e0kUY6nta4VhesSOElzi4j8W/XBMaG
-	k2LKdAByHC9ChsuqD1bAQ52FdvjPFjMEv2cB1m/GVKir4uKUhoFVllpsQL9AlW+T
-	Rw5nH0RAkFwIvuRcRWnA0DuJszW/JtlfNNTF9jhBr+Iy6G4SJvbNw+FFyIZJvhm8
-	/YY6ThZY46Hjr7rmOK3zrBB9Iw+iO24VOWvnSrFCXUTg7NxbrzyRi6M26h3w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797259782; x=
-	1797346182; bh=jAAHhxddi6g+tzVPP95tdlXvBXH8bA011CPDGZMW728=; b=M
-	0CmMrjuWg0W458KEe7zj1Iyas78pCIHfVdu2RPT79KOPm5DmiC/bjoay4tErYV/V
-	92SjL6hQcZPZyh2yGPNNBAJlKFRR34j2QD41SsbakpGf4cLfmt4ytpoPPr/GNm2b
-	wslw7ZKSbBvIDeG2pOO2BAmbXFwEqeNVIlcuMm2xbE90Srvh7VnkS99qKYTT36FL
-	r5C7I4hR9mec/u2QHgh+9nchc0cgpP5sGxEcd34naXfWGphnMYRCeGPVSrfx2fQ8
-	BbFn+BzyrEaUfQX2ZgDrJ/p4teYmUj1O2xMdBq6pmdJE3C6uh5FgEwHA0Bq11FYM
-	/DQbOeEyndounX3F04TuA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=invisiblethingslab.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797259782; d=invisiblethingslab.com;
-	mf=PHZhbEBpbnZpc2libGV0aGluZ3NsYWIuY29tPg==;
-	rt=PHZpcnRpby1jb21tZW50QGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm1:rsa-sha256:ECjGeT8AGaNsPCgSAufHOTDvRIKC0K5ygOcdcyM/Ns0koch
-	0R2r+Xy9nkbQcoCZY9Jp8wqTfE1p4EqABBXbmCA8JkWm9QivpjHip8Ky41EDgLJO
-	farErEm/NB9p000ZcWXT9FW+T4g/JRg42cC+oFDqcVJ5FPPQXfmxrCrLYwdAKzhC
-	B4A9fwFfNX2bUBQKup3GDinH+U3FDg1g5bh8HjR+NXv4q/WSccFZwk30JPtA4SLh
-	F7RboTFXhHgbecVb+W8ZaDMwTyPKfHNejtS8YzIKTo+NX/Cvv9B/SpAfhxt86T85
-	KjHuD8XFehXqIdC3VrOPGpM7OZQ8AgUc48UeLAA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=15;
-	hn=autocrypt,cc,content-language,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:/PQzWVPz2SuAdxaUoi7Fd0xoY7mSPsYMYKurL2Dsffk=:i9q07RvgAV9tRkV8qb7227xFF0lDRa19YMOOG9PlwUw=;
-X-ME-Sender: <xms:BgIga74Y_Ol_rJS_pqCDuEv1d5ZteBHCdTmxbwW1W74ESIffwSANqQ>
-    <xme:BgIgaz8-LuLRxnXIPYhn2GQ9fqqYkmlOs4EZnZ45h3BvfceFmZvaSbmv3gdepD8UC
-    Dd_IwZYTEnj5bAdPjbA4z4QeFm3JFEvkahYtiF7QodyV078fmRt>
-X-ME-Received: <xmr:BgIga9HyzjlwBqVfK_rlaoKl27pvLn_l-N6c91pTmTbLdNW_H_llSLFVfy48AAeq-6VqSDivdryldse5i-Fwimx2_PCsgQbeIw>
-X-ME-Proxy-Cause: dmFkZTFMXbOYJ603RO/c8LBYwprx7A99XNnGYOHTjadz7kILshOML6pRdVTHf2Foe+7YMq
-    Ir+37vQoj3nq6BXK8Gk6cFRJV9sx8E5eJn5KRvSpOG+K1abpVlL/SjqRGD7MxG+SinansY
-    bg1VPXBkwOOVgBTXYLFev1wooYDITU2y+GnRRPHs611AdTH3rVYzxStqSIo5RNdBVxP5Z4
-    m9ZLp+lfFmMAwb9BOLKPgDBevoKVaFSXoQVAIOk8UUKrmLkzs/BqzBVKz1vyAooUb7RcT5
-    qgvrtni33Wfjfyj1l0UM9eZlaSrmqB8tHew7Pd/+45aKwxCbFziBDLqKGgZxFupIw5Lpqb
-    ExHTzde8D7v8bD/5OdmjHzCExJfZ2WAeRHFr252/izaZ5fwEMPKu0Y/REuktNyVyvo+ZIQ
-    NQmTAcZOE/8NESiSGefyVMqMqc8UlO5eP9P5COJkwD7r1sHb/GI0SDHDoQTU/40ipTgnsA
-    AelV39VSazR8Akp+ywOkzzJs94eFAhG0gqcThcKuVX4AJvM5laC6n6o3dTq3B0sVY2G3oV
-    +T1oxkkX5MKkh//+F2MCDGU1AWCcEFGZFqGlntLoKSdsnbufgHEOYzT83D0+/esNcVKKCZ
-    NB9KWbOI8to6DEz1upZi1koIPOWf08fFC35NzHNENwlls525Des5UTv8wkgQ
-X-ME-Proxy: <xmx:BgIga4Wg83q13sZ6ksSN4KPXmRZT61ck3MkUxHKjt3zKsL6so_Os8A>
-    <xmx:BgIga58_TyCarKj67oENZgcJLW-rJSOcNFs4skjZbfRFtIqrpM8ljw>
-    <xmx:BgIga14B7T9puWTr-pemvSlwQ_9XFM1qFlc_oPyNURhVPgdkh8zuBA>
-    <xmx:BgIgaynLRncuOE6K84pQwUKSl5KkUhoFdUnSnTewAZ8BcEb7cNyCWg>
-    <xmx:BgIga_IsCzl9kj0SxsyZ5jl2Wsm5pq_q5PlCAAb18yYavgYYuEhMqhJG>
-Feedback-ID: i001e48d0:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 09:49:40 -0500 (EST)
-Message-ID: <0ff91821-a9e8-4f42-9382-7553ba51a099@invisiblethingslab.com>
-Date: Mon, 14 Dec 2026 11:49:36 -0300
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fWDnWF5F
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-194d0c31715so3312c88.0
+        for <virtio-comment@lists.linux.dev>; Mon, 14 Dec 2026 14:33:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797287632; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EmBTWrtSdsIV+wdUA9vlovTxXv0/+Uipy8/KXg/zsfNQkbJnamsrCOdYl7JOlOMhrM
+         Bm8qJuoT8oHqEk+j8UGAQyBf/gQXvN8KIPqGmIHI9UoY8m3hr0AkBSMCOTOOv58uh2Tt
+         YRKkFW5gdOezay1GrvybANlVYv4h2ofoZeZk5GpXdGy8C1Ddz+IPBbrFyJy3GMfqi3sF
+         mJRUNA5aeBAEt8X820hquQ7Igf926xoHRlF+2TuGuVT7q2u6UboXFR5brqh46DXbY5nd
+         yEfMeWCMa9h1eApngtzBicSTOrPa8lUjRFsrm9ViVlssvAMj5LKgDBv9ALSWmKy5mEY9
+         8JHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=WfQePyhlaDNbZmmSEOcS+PZ6ig2a9BPwSo3miSLXFmQ=;
+        fh=qBNmWGTVM/YtZfRhh16BMN3IYaEUfOPBVHMMpgQ8E+c=;
+        b=RuqEAVT/7EUsd7+fxg6P92K7EytnDZjYYnkZlsSEdbuZN6a+Gb0iuda9jptBD5dKV2
+         9opBjJtvOWNN6xU3g3c26H7inyy80HOhhT54QSiitvpnQGwslvE0p0KRNpKKa2FxI0Ne
+         4R3N20e/RwCCGNm4i5rlLYkfHkbM83xcUu1qT5uwMDpqN7EaeW8toI/VyfogGpJXDjz0
+         tNxmpbi91WeSKC+n5cqOhj8/UWp5dFDG6aYBd43FQeNtmT+iZaiqa7RL2bLlgwvv+DSX
+         7wTo/jmImlmNZ+OceSblEfouQdyl3G2rbd7ex0AvGo3cZANzYKP4gk083w9q1CtH2hNX
+         hs0w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797287632; x=1797892432; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WfQePyhlaDNbZmmSEOcS+PZ6ig2a9BPwSo3miSLXFmQ=;
+        b=fWDnWF5FrKj/2OTEdL9uTYkosbbbyw8Rx/OS8xAkc0CK258QjzTDzfcFKbA2OG1XrU
+         3sDt+bENZfauaA4G+HCmSsi0zek8nJs0PGIWvmZh1JHqH02N1bmabke2CbUtYewTx5pQ
+         aExOP905RqOYtMtAh90iOyzhgXuINcN+uA0D90q70kaQhr4f/P0RlzHYsM7JOXprf0wc
+         su5NVm/uJ1QGyzOVc1pCIvf3w+hXXfaOOLOstJBjagnFFxoqTovK+UYJP3AMPtvMyJse
+         JoY9m49lF9Av71OsKBfO2p2wjsHo8dEr1Um/w92xARAleSDrWeif0H9OEKw01FVvWANn
+         ypEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797287632; x=1797892432;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WfQePyhlaDNbZmmSEOcS+PZ6ig2a9BPwSo3miSLXFmQ=;
+        b=s33HBiESyHQ0FbEcThBBFHLaoRyLk1TiKs25WB2wEUDJiIEGYNUyQ1mFwLmFRkReBy
+         DyeC/LqbS2ysLcEJCABLVf9sEbNgdgEgwN6YuLj6TjnLg6G0LyZnwj1EwMiBi9olMdJy
+         c+U0/2fsVSz4cBSyo5brxpeB1f5avW2/ctajGW2E6TVjKJCed987LBhk2T23lISxaWMj
+         HyY7oLih93tQivQD8zfYMAtVBmWPcZsvD19hN90fH4QVeO/LrOmVbY6NxyKc11KLmsN0
+         DQGICpxSKyBFFE8cmbqVFE3BWEo6zGiDp1KzFCqgD9GhcgukDWpbsN0gEpUWq/oCheLw
+         OWkQ==
+X-Gm-Message-State: APuU4Z9xFwYUM+Qxs5Q8DpKWxJI5XRWGJDp4LMm5TX16aOrr9zJHfzKu
+	+a4HxHPj+ZcCq1LROQN8sF6JDxAn7dLG5aCKrttkkZrGJfSwFxV3448SU7lD48ibP10xW+yghPW
+	ozMgnq4GIXZIOxApSfWQNE2QCj1bJJZdY7TJB11wH
+X-Gm-Gg: AZFdTZc+UQm57tkCwqv//UoJBCN9a5vPUaq/r1ZlSLsFquskDmZrqbfRf/IBitx4O5w
+	E8NCyQmGiiReCS+zbIg5nT4R2TIviDOAiVEd0uHq0uPP1rYcxaEYrATW7LxSWeeQUuntWSukDj1
+	jWvFhrixH0lcWopOXp0+G+ii1qjx3WVZofPJLdq7xYH7E2BLytIQxioyizr4sM0uytZaFlD6mUk
+	wDTW9KLhC9CrchDsCvp9ckDN13MiazGMmJ3PCGkv9WUcNWSSWfi595Xev/zN62KMpd6YMbws74O
+	U2B9ZXrzCKAtex6X+TNEkBKwIfzkir7KFq8IUnQpuL8vs1MCcYnzdidjPvZww59Gmtl1rt+ebY6
+	9swg+5dgnslnarHnVW9T68+P1yT2jK0jt6vtMIknHubPPzZz0pIirF/X+avL8HOoXFIXYqzeUcL
+	6n32tRLoWEvaPI8pC3bOCLyAea8OaQ1L0QoPIwVwYLB2nILauef9IVDt5wt92PQkcscs12QDycR
+	NIKXaeCxiFKWITn1hpkOl7RekBEYa6J
+X-Received: by 2002:a05:7022:6b91:b0:137:e62c:421c with SMTP id
+ a92af1059eb24-1b780fa35c0mr288229c88.4.1797287631054; Mon, 14 Dec 2026
+ 14:33:51 -0800 (PST)
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -119,195 +104,108 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6] Add VIRTIO_F_DMB (Device Memory Buffer)
-To: "Graf (AWS), Alexander" <graf@amazon.de>,
- "Michael S. Tsirkin" <mst@redhat.com>
-Cc: "Wise, Jasper" <jaspwise@amazon.co.uk>,
- "virtio-comment@lists.linux.dev" <virtio-comment@lists.linux.dev>,
- Jason Wang <jasowangio@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
- Parav Pandit <parav@nvidia.com>,
- "nh-open-source@amazon.com" <nh-open-source@amazon.com>
-References: <20261109143451.60558-1-jaspwise@amazon.co.uk>
- <52fe27d3-e926-4282-b145-e0dae8b42310@invisiblethingslab.com>
- <20261214063253-mutt-send-email-mst@kernel.org>
- <b656fb5f-cbe7-4c17-ba0c-37667dc085dd@invisiblethingslab.com>
- <20261214065305-mutt-send-email-mst@kernel.org>
- <24795351-4d20-4ad2-a08d-72ed50dd9657@invisiblethingslab.com>
- <20261214073036-mutt-send-email-mst@kernel.org>
- <bc725f93-6cd8-41cb-9669-0b5a3e2cef25@amazon.com>
-Content-Language: en-US
-From: Val Packett <val@invisiblethingslab.com>
-Autocrypt: addr=val@invisiblethingslab.com; keydata=
- xm8EaFTEiRMFK4EEACIDAwQ+qzawvLuE95iu+QkRqp8P9z6XvFopWtYOaEnYf/nE8KWCnsCD
- jz82tdbKBpmVOdR6ViLD9tzHvaZ1NqZ9mbrszMXq09VfefoCfZp8jnA2yCT8Y4ykmv6902Ne
- NnlkVwrNKFZhbCBQYWNrZXR0IDx2YWxAaW52aXNpYmxldGhpbmdzbGFiLmNvbT7CswQTEwkA
- OxYhBAFMrro+oMGIFPc7Uc87uZxqzalRBQJoVMSJAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMB
- Ah4HAheAAAoJEM87uZxqzalRlIIBf0cujzfSLhvib9iY8LBh8Tirgypm+hJHoY563xhP0YRS
- pmqZ6goIuSGpEKcW5mV3egF/TLLAOjsfroWae4giImTVOJvLOsUycxAP4O5b1Qiy+cCGsHKA
- nCRzrvqnPkyf4OeRznMEaFTEiRIFK4EEACIDAwSffe3tlMmmg3eKVp7SJ+CNZLN0M5qzHSCV
- dBBkIVvEJo+8SDg4jrx/832rxpvMCz2+x7+OHaeBHKafhOWUccYBLKqV/3nBftxCkbzXDbfY
- d02BY9H4wBIn0Y3GnwoIXRgDAQkJwpgEGBMJACAWIQQBTK66PqDBiBT3O1HPO7mcas2pUQUC
- aFTEiQIbDAAKCRDPO7mcas2pUaptAX9f7yUJLGU4C6XjMJvXd8Sz6cGTyxkngPtUyFiNqtad
- /GXBi3vHKYNfSrdqJ8wmZ8MBgOqWaaa1wE4/3qZU8d4RNR8mF7O40WYK/wdf1ycq1uGad8PN
- UDOwAqdfvuF3w8QMPw==
-In-Reply-To: <bc725f93-6cd8-41cb-9669-0b5a3e2cef25@amazon.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261120192838.1171099-1-keiichiw@google.com> <20261124203511.GC1934447@shajnocz.csb>
+In-Reply-To: <20261124203511.GC1934447@shajnocz.csb>
+From: Keiichi Watanabe <keiichiw@google.com>
+Date: Mon, 14 Dec 2026 16:33:38 -0600
+X-Gm-Features: Aa3M54oLZ42mHU1-jlZu1fzf2_jtMDy69N4OlBbe93kWZ75UZ8h-QM7m9o8qWiI
+Message-ID: <CANb2CJFYZhUpf-8BnSYSfJg_GyoqrvYOq8vyMUhx1AmOdAgFYw@mail.gmail.com>
+Subject: Re: [PATCH] split-ring: fix inverted empty-ring checks in receiving
+ used buffers note
+To: Stefan Hajnoczi <stefanha@redhat.com>
+Cc: virtio-comment@lists.linux.dev, hattorij@google.com
+Content-Type: multipart/alternative; boundary="000000000000d0101c06629fa297"
+
+--000000000000d0101c06629fa297
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Thanks! Could you please open a voting ballot for these changes?
+
+Fixes: https://github.com/oasis-tcs/virtio-spec/issues/254
 
 
-On 12/14/26 9:40 AM, Graf (AWS), Alexander wrote:
-> Hey Val,
+On Tue, Nov 24, 2026 at 2:35=E2=80=AFPM Stefan Hajnoczi <stefanha@redhat.co=
+m> wrote:
+
+> On Fri, Nov 20, 2026 at 01:28:38PM -0600, Keiichi Watanabe wrote:
+> > In the Receiving Used Buffers From The Device polling example, both
+> > comparisons check `vq->last_seen_used !=3D le16_to_cpu(virtq->used.idx)=
+`
+> > instead of `=3D=3D`. When unconsumed used buffers are present
+> > (`last_seen_used !=3D used->idx`), the loop immediately enables
+> > notifications and breaks without processing any buffer; when the used
+> > ring is empty (`last_seen_used =3D=3D used->idx`), the loop skips the
+> > re-enable/break block and reads past `used->idx`. The snippet also
+> > mixes `virtq->used.idx` with `virtq.used->ring[...]` and omits the `&`
+> > address-of operator when initializing `struct virtq_used_elem *e`.
+> >
+> > Replace both `!=3D` checks with `=3D=3D`, use consistent `virtq->used->=
+`
+> > member access, and take the address `&virtq->used->ring[...]`.
+> >
+> > Signed-off-by: Keiichi Watanabe <keiichiw@google.com>
+> > ---
+> >  split-ring.tex | 6 +++---
+> >  1 file changed, 3 insertions(+), 3 deletions(-)
 >
-> On 14.12.26 13:34, Michael S. Tsirkin wrote:
->> On Mon, Dec 14, 2026 at 09:10:17AM -0300, Val Packett wrote:
->>> On 12/14/26 8:53 AM, Michael S. Tsirkin wrote:
->>>> On Mon, Dec 14, 2026 at 08:51:58AM -0300, Val Packett wrote:
->>>>> On 12/14/26 8:33 AM, Michael S. Tsirkin wrote:
->>>>>> On Mon, Dec 14, 2026 at 08:29:35AM -0300, Val Packett wrote:
->>>>>>> Hi,
->>>>>>>
->>>>>>> On 11/9/26 11:34 AM, Jasper Wise wrote:
->>>>>>>> From: Alexander Graf <graf@amazon.com>
->>>>>>>>
->>>>>>>> Virtio devices assume R/W access of guest RAM to perform DMA into it to
->>>>>>>> access its virt queues and data to operate on. This basic assumption
->>>>>>>> leads to multiple problems:
->>>>>>>>
->>>>>>>> Confidential Compute - In SEV-SNP or TDX, the host has no direct access
->>>>>>>>                             to all of guest RAM. We work around DMA access by
->>>>>>>>                             having the guest limit DMA access to a common
->>>>>>>>                             shared memory window between guest and host
->>>>>>>>                             (swiotlb).
->>>>>>>>
->>>>>>>> Vhost-user - vhost-user backends require access to all guest memory, not
->>>>>>>>                   only the memory they are actually supposed to access. This
->>>>>>>>                   is fine for trusted backends, but if you want to limit
->>>>>>>>                   visibility into guest, you need to do weird stunts like
->>>>>>>>                   bouncing memory in the vmm [1].
->>>>>>>     From the Qubes OS side, we've been working on virtio-gpu on Xen (with a
->>>>>>> vhost-user backend + a frontend implementing virtio-mmio on Xen PVH), and it
->>>>>>> turns out we also have a need for a fixed region… but *not* for restriction,
->>>>>>> rather a pool/arena region for performance.
->>>>>>>
->>>>>>> Our use of Xen grants already restricts host visibility into guest RAM to
->>>>>>> only the regions the guest specifically wants to share —dynamically— and the
->>>>>>> Linux kernel already has DMA hooks for virtio devices that grant the memory
->>>>>>> used for virtqueues, payloads and so on to the backend ("host") domain.
->>>>>>>
->>>>>>> However, we ended up hitting a performance wall using that model as-is: the
->>>>>>> gpu backend was constantly mapping-unmapping the payloads (command buffers
->>>>>>> and such) through very slow hypercalls. And to fix that, I've implemented a
->>>>>>> custom pre-allocated arena region, which is… weaker but vaguely *related* to
->>>>>>> this proposal overall I think?
->>>>>>>
->>>>>>> (In our case the pool is owned by the guest driver, which writes pool
->>>>>>> base/len to MMIO config region on probe. The backend uses that to eagerly
->>>>>>> map that ahead-of-time and share with the frontend, which reuses the mapping
->>>>>>> whenever a payload address falls into the mapped region.)
->>>>>>>
->>>>>>>> To restrict DMA visibility, virtio-iommu allows the guest to open specific
->>>>>>>> windows into guest memory to the device, but it comes with its own bag
->>>>>>>> of problems, such as dynamic allocations and complicated device <->
->>>>>>>> iommu connections that need to be represented reliably.
->>>>>>>>
->>>>>>>> Instead, introduce a simple mechanism that lets a device communicate
->>>>>>>> through its own dedicated shared memory region: Device Memory Buffer.
->>>>>>>> A device that offers Device Memory Buffer exposes a shared memory
->>>>>>>> region, owned by the device, in which the driver places the virtqueues
->>>>>>>> and the buffers they reference.
->>>>>>>>
->>>>>>>> Once VIRTIO_F_DMB is negotiated, an imaginary per-device IOMMU
->>>>>>>> translates bus address N to position N in the region, for every N from
->>>>>>>> 16 up to the region's length, and translates no other address. That
->>>>>>>> covers the virtqueues, the buffers, and memory a request refers to, such
->>>>>>>> as the backing pages a GPU driver attaches to a resource. To process
->>>>>>>> virtqueues the device reads and writes no guest memory outside the
->>>>>>>> region. Addresses that are protocol messages about guest memory, such as
->>>>>>>> balloon page frame numbers, keep the meaning their device type gives
->>>>>>>> them.
->>>>>>> ..but we don't want it to affect the backing pages of guest blobs
->>>>>>> (virtio_gpu_mem_entry), those deliberately come from arbitrary guest
->>>>>>> userspace applications (I have in fact proposed spec changes to upstream
->>>>>>> what we're doing there[1]).
->>>>>>>
->>>>>>> We only want a fixed memory pool to avoid dynamic share-unshare map-unmap
->>>>>>> churn right now. It would be nice if we could somehow fit our use case into
->>>>>>> this proposal if it gets accepted and implemented, to not have more than one
->>>>>>> fixed-pool-shaped thing in the API surface! but this difference is making
->>>>>>> that seem a bit difficult.
->>>>>>>
->>>>>>> If you have any ideas on how that might fit into your design, please tell
->>>>>>> me!
->>>>>>>
->>>>>>>
->>>>>>> [1]: https://lore.kernel.org/virtio-comment/20261124211931.809982-1-val@invisiblethingslab.com/
->>>>>> So what is wrong with just mapping this pool in a viommu?
->>>>> Xen grant-dma-ops is already our "iommu"; mapping the pool is not an issue.
->>>>>
->>>>> I'm talking more about the entire concept of having a fixed pool/region
->>>>> that's negotiated between both sides, and having the kernel allocate
->>>>> virtqueue payloads from it.
->>>>>
->>>>> So far, Linux has been using straight kvmalloc/kmem_cache_zalloc/etc. for
->>>>> all of it — I have custom local patches that do gen_alloc from the pool, and
->>>>> custom MMIO config regs to negotiate the pool.
->>>>>
->>>>> DMB sounds similar because it also negotiates a fixed region (but provided
->>>>> by the device as SHM, not by the guest), and so it would also involve having
->>>>> the guest suballocate from said region?..
->>>>>
->>>>> The mail above says "virtio-iommu allows the guest to open specific windows
->>>>> into guest memory to the device, but it comes with its own bag of problems,
->>>>> such as dynamic allocations". Well, we also have specific windows into guest
->>>>> memory working just fine, and the dynamic allocations turned out to be a
->>>>> problem indeed — a performance one..
->>>> So ... don't do dynamic allocations? What is forcing you to do them?
->>> I've just said that Linux has been dynamically allocating from anywhere
->>> since forever, and I have patches to make it not do that, but that
->>> inherently involves negotiating a fixed region with the device backend.
->> This is what I do not get. What does the device care? Give it an
->> address, it will access. Where does the need for negotiation come from?
->>
->>> No
->>> one is forcing anything, I'm literally replying to a proposal that involves
->>> standardizing such a fixed region because I would like to reduce
->>> non-standard modifications and standardize/upstream what's possible.
->>>
->>> You have not offered any ideas on how that could somehow be done without
->>> modifying the spec, only short dismissive "just do X" replies without
->>> understanding the issue.
->>>
->>>
->>> ~val
->> Sorry if this sounds dismissive but yes, I absolutely don't understand
->> the issue.  I can just let it be, or you can try explaining and maybe I
->> will see a way to extend this to cover your usecase, or suggest a
->> simpler way for you.  That's up to you.
->> Or maybe Alex understands and will answer.
+> Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 >
-> Reading through the use case, it sounds like its semantics are very
-> specific to the virtio-gpu use case: A pre-allocated memory region that
-> both host and guest share for a specific subset of operations. It's
-> slightly different from what DMB targets (a pre-allocated memory region
-> that both host and guest share for *all* memory access).
 >
-> Since the semantic is tied to individual commands/buffers, maybe the
-> solution you're looking for could also be tied directly into virtio-gpu?
-> If you're interested in a pre-mapped shared memory region, would an SHM
-> region that is defined as "memory is always backed by the host" work?
-> Then the host could optionally provide one as part of its virtio-gpu
-> device and the driver could then choose to consume it for the buffers
-> you wish to put into this region instead of your general purpose address
-> space.
 
-Yeah, that makes sense!
+--000000000000d0101c06629fa297
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-It could be "just an SHM region", and if DMB support lands, the same 
-driver modifications could potentially handle both cases…
+<div dir=3D"ltr"><div><div class=3D"gmail_default" style=3D"font-family:ari=
+al,helvetica,sans-serif;font-size:small">Thanks!=C2=A0<span style=3D"font-f=
+amily:Arial,Helvetica,sans-serif;background-color:transparent">Could you pl=
+ease open a voting ballot for these changes?</span></div><br>Fixes:<span cl=
+ass=3D"gmail_default" style=3D"font-family:arial,helvetica,sans-serif;font-=
+size:small"></span> <span class=3D"gmail_default" style=3D"font-family:aria=
+l,helvetica,sans-serif;font-size:small"></span><span class=3D"gmail_default=
+" style=3D"font-family:arial,helvetica,sans-serif;font-size:small"></span><=
+span style=3D"font-family:arial,helvetica,sans-serif;background-color:trans=
+parent"><span class=3D"gmail_default" style=3D"font-family:arial,helvetica,=
+sans-serif;font-size:small"></span></span><span style=3D"background-color:t=
+ransparent"><a href=3D"https://github.com/oasis-tcs/virtio-spec/issues/254"=
+>https://github.com/oasis-tcs/virtio-spec/issues/254</a></span></div><br></=
+div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" c=
+lass=3D"gmail_attr">On Tue, Nov 24, 2026 at 2:35=E2=80=AFPM Stefan Hajnoczi=
+ &lt;<a href=3D"mailto:stefanha@redhat.com">stefanha@redhat.com</a>&gt; wro=
+te:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px =
+0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">On Fri, Nov =
+20, 2026 at 01:28:38PM -0600, Keiichi Watanabe wrote:<br>
+&gt; In the Receiving Used Buffers From The Device polling example, both<br=
+>
+&gt; comparisons check `vq-&gt;last_seen_used !=3D le16_to_cpu(virtq-&gt;us=
+ed.idx)`<br>
+&gt; instead of `=3D=3D`. When unconsumed used buffers are present<br>
+&gt; (`last_seen_used !=3D used-&gt;idx`), the loop immediately enables<br>
+&gt; notifications and breaks without processing any buffer; when the used<=
+br>
+&gt; ring is empty (`last_seen_used =3D=3D used-&gt;idx`), the loop skips t=
+he<br>
+&gt; re-enable/break block and reads past `used-&gt;idx`. The snippet also<=
+br>
+&gt; mixes `virtq-&gt;used.idx` with `virtq.used-&gt;ring[...]` and omits t=
+he `&amp;`<br>
+&gt; address-of operator when initializing `struct virtq_used_elem *e`.<br>
+&gt; <br>
+&gt; Replace both `!=3D` checks with `=3D=3D`, use consistent `virtq-&gt;us=
+ed-&gt;`<br>
+&gt; member access, and take the address `&amp;virtq-&gt;used-&gt;ring[...]=
+`.<br>
+&gt; <br>
+&gt; Signed-off-by: Keiichi Watanabe &lt;<a href=3D"mailto:keiichiw@google.=
+com" target=3D"_blank">keiichiw@google.com</a>&gt;<br>
+&gt; ---<br>
+&gt;=C2=A0 split-ring.tex | 6 +++---<br>
+&gt;=C2=A0 1 file changed, 3 insertions(+), 3 deletions(-)<br>
+<br>
+Reviewed-by: Stefan Hajnoczi &lt;<a href=3D"mailto:stefanha@redhat.com" tar=
+get=3D"_blank">stefanha@redhat.com</a>&gt;<br>
+<br>
+</blockquote></div>
 
-Thanks!
-~val
-
+--000000000000d0101c06629fa297--
