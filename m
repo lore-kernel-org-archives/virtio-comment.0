@@ -1,140 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.57
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797216768;
-	b=mzVjES70no7HuNJLEytQJif7bOV1CcB6npwctJwvwkRjSDfuvVLXZGYpWTk/POQ3bKe+
-	 9C15LW+UmydvLah3aw/jE1yCSNQccNyVLZ4VNwn4UuY2wdCAhvrYhSXy2Dvv+xgc89N/y
-	 dPnmJb+UhTVk8eUhigL0oMmAv+lVZWndZEQSGfBoQUzm5XfGgqskqt3DG4XkvlADH5K1o
-	 EvJkgIfpRqTovWzQaEju6uiBSq1F2tQ72HM3nNkgSZpaj7oxW+2vvcmLIw9aare4as3e5
-	 2jbkj+qNISrxJkuFlbiWX6tX2oKZDl4rDDPzspLo1cubporAB1BnOF5YJL6GQLSq/lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216768;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uqGcRJsDStKrCwAR/wN8sDbljVTyjTPl6eVSpKymFwQ=;
-	b=yYgC8hJPO7HwLKHzoqeMiaeR6rzGxkOO7wNlzmCzOsfRBOilrzABRugnHhjhKBwhALSI
-	 IP1xK/vpZuPTAb4/H9wnGMYQwEGjp24E8Anv7hsrmnnjsdedcdQ4bG4gsp8Qwvo3ofbQ0
-	 KE6Txm7oZdOTF9klx4F/tlmGG5sRCb6Mcj0xlPJ+lq7B8YS+ZOOS7cOycjZwI6eTTnMKe
-	 TuLijds9iRbtNSLqj0PiGTuLpsDjpHaLWbJ3UrNx67Etlb7CpRcA2T1fSVOOT19Nk5oRW
-	 zjFRZK1ASlhC8SnbZ5qz/JRBhWdXlZGc0AvcCOTsub9HQQeXSY6fXhnxn3fnvkaUkVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SIE5+6+6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.57
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011057.outbound.protection.outlook.com [52.101.57.57])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797247783;
+	b=134Hmq1Z1kIhTth/4jIM/yCRlbmQ1tj4eFdhuLcnNC5iaiMdLH+TmHY86sYZtcEjsBRd
+	 MC47Ql/jpnK/2tmEdwqQG7L4dB/zNLkEGFYnglJ+GsOEWaJQxvf/jhcPG/sXwt5hNVtFF
+	 xmhmwYb4/kpH0IoxpFDIgsJVbpz/C8OYxCY5OxvOa5hly4MyYCKDlgS6G2SVSCWFt5b5g
+	 XBdvBz+GhKf9EY03xW6nHeTNekeYtYFwsnpgFpvNCvav2h4KAi0XSzEdZ4SbYTSn8C4vv
+	 YpMJbInXtQUT7zUAr0/PK6UnuNxOoymqptFjUFkQdoZisZxnvGRVjzsyyH8iDprYFbA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247783;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BuPScB+AochmOq/feWL9NIHvMTRnr/pdaJ6XJ3SPOHI=;
+	b=rlcQUX0hQO1xDK52CWsPDcIzx7adC8EXs9A1uMHmy+Wb/2oHizoPw/dWBQ7SBYiq9nom
+	 xTtcv3Z/5j3TXjtKcy2AYIBdmD9LqXkIa7tsE3WWL9kLY6h7NVxHVq6gRB4DKqCOiCo9Y
+	 nCW/lLnHjDuiyBnQym7RL7rhHR/IH5HzPNhX7NNl31pE/NkM0w2n1OREuPLkzUyVSF0fY
+	 X+Ny/Ydp7Rh5smZblB79kpnIouUjvmLNaLwIaafFVg1zF2uTeOWh1OWtHd9W9oXoNX8qu
+	 JO91cZzI2y/ByCblo41rPnNyd5HLDpRSpNDPeyDMOg1++cphpBaq75QhYZNeuZ5gN7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=invisiblethingslab.com;
+	spf=pass smtp.mailfrom=invisiblethingslab.com;
+	dkim=pass header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=SLObLF1G;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="KUuc/Rrw";
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5486606A327
-	for <virtio-comment@lists.linux.dev>; Mon, 14 Dec 2026 02:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5486606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59666606A32C
+	for <virtio-comment@lists.linux.dev>; Mon, 14 Dec 2026 11:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59666606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=invisiblethingslab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=invisiblethingslab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SIE5+6+6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kUL59gjX12hLEaz/3XTXod/m1Cj87qKiisfOQVNrQhiq4wqFiE6Ic3a/1YX/yv5TyQnRS4cQ6XcN/Qg4hGsDDT9OD3brCYsJyzxk5y86fD2CYTp3jzAzPkVksHBdZV+MrkIVkpPwxfytQOImP7BqnerJawu4R3EpXE4on+JNFQtTwrdUE7585UeuMiAO7lUIbpx9RLZ5tpgNB+m3e+CkFwNcWgtboJ3rWW9QQQ+0vHSV+V1oOXiZum5X5LkC3fcWCsBMe9ykixLsfTyZQtQLN0UahwPYHKYwYGVlJE4q1MUw8OEUB9DaC9d73F2XqfsWjxSOWti+I/4BfC+LMbDAqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uqGcRJsDStKrCwAR/wN8sDbljVTyjTPl6eVSpKymFwQ=;
- b=YrpjzcFM0Eb/IzXr+Ng78ZxYkHE3qHqDdJGMb0fONVDAxp/TDxHX3cvgqok8MRzYu3fV+PUTWl0fg7k1oz0KkZXLy7tgmfN1Kcy4I98AJE938m/KuIsbApDyWR0cMMMn7rMKnIEqGXKwOBHv3VSf87ADCpoem5xnAj0HE/Sxp5/Fuyq/iD/e6BnZiIEkhlGRwzQqgDYRMhay7zk+tNRI7SRmdvoNxrg+HJciWDroSg6YOfsOCQyeK/100f1SE8HkmL7/tu4ipLAnl7rj1KPCjTiPF3UlHjCWCbAEekKP5jiG6W1txhn/i1k8NONACJp2OgxmXhwaZRsqcBe4iSu0NA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uqGcRJsDStKrCwAR/wN8sDbljVTyjTPl6eVSpKymFwQ=;
- b=SIE5+6+6KVpQZq20riDVKrFhFN9WLpTZkIhHDzYOEtCcse5ENuR5w+fp3ANCXqzMiJ0CyZ5xO80fRe5ldWT+BlN0hkHFuz29PTl9Lhmui2bcCw4twJ/o58SF1uR50LbvOPLhNErmh+kgrM7QH37cDZOCTY6hcMpHPx0yD3qrcQJDJjDqm1FgypqvtnDPRn8Zisk8MbKayl8qra6a3Wm+qN9sbAiPhr7yBt0rUfFkFZYa8PCJOQJqlCof56QSiYragGkIjQx7cDc9xnVvJMxgHgHlMHdG0oepKTTNfQTub+AGQ4XgEqxYd5fKrkq9wifAGhphE+I9eVu56Hp5kqJ9uQ==
-Received: from SJ0PR12MB6806.namprd12.prod.outlook.com (2603:10b6:a03:478::7)
- by DM6PR12MB4449.namprd12.prod.outlook.com (2603:10b6:5:2a5::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 02:52:43 +0000
-Received: from SJ0PR12MB6806.namprd12.prod.outlook.com
- ([fe80::3981:4d43:82f5:adf6]) by SJ0PR12MB6806.namprd12.prod.outlook.com
- ([fe80::3981:4d43:82f5:adf6%3]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 02:52:43 +0000
-From: Parav Pandit <parav@nvidia.com>
-To: Joe Hattori <hattorij@google.com>, "virtio-comment@lists.linux.dev"
-	<virtio-comment@lists.linux.dev>
-CC: "keiichiw@google.com" <keiichiw@google.com>
-Subject: RE: [PATCH v2] virtqueue: require a driver memory barrier before
- reading used buffers
-Thread-Topic: [PATCH v2] virtqueue: require a driver memory barrier before
- reading used buffers
-Thread-Index: AQHdiUNb3FVsOkv+mkOWP3K7Yyw/3rdb2bNw
-Date: Mon, 14 Dec 2026 02:52:43 +0000
-Message-ID:
- <SJ0PR12MB6806D6FD3A3B3CACB8000232DC502@SJ0PR12MB6806.namprd12.prod.outlook.com>
-References: <20261211074338.395732-1-hattorij@google.com>
-In-Reply-To: <20261211074338.395732-1-hattorij@google.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SJ0PR12MB6806:EE_|DM6PR12MB4449:EE_
-x-ms-office365-filtering-correlation-id: 3e74c321-fb17-4229-ac8a-08df598d538c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|38070700021|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261022105027099003|261026140227099003|6133799003|11063799006;
-x-microsoft-antispam-message-info:
- Bem8R8HktI00J2vMzHdjSKu/ZRTXF5J07sqP53ZN8A5QgKG7qNrQXiQtR8QOMVs9tsntESTjolLgnnZddasUP2JOjOlIicP/CX4TuZCdZ4nrAH//o3INFf8bmO/uMpQP5YZkaN1MNeecggbaXrDaVJmXLOmEd5GXGu63K7sVJZ9KDc6NMtsbRnSM1GqfEAEPJ46kzU5zi0N08MSV+W8M0FXA8HaoWG5zt0+JxcIMnHKWdLx7VHCMBpISb/m4eOj8h6i9MNzYt3mA2NN3jBrparnqoPOBPLoS/cpI4cGvGxUFgEf+31nLQi/hhGLYW/FCZ9zjIC6xgtoXUQmwqz9xpOFI2icWd7s1bTd2d35U/utRzi0LN+7lXEnMuwAv7aHl4TQKCwNzQkty41wtAbqoisKWg8hKtfThneQZWNanwvl/RDlnEnK1/k3X8ICzd4L+ip3uvmsQoQchbTZZEYLZX51SI9LAtrL6LX6anQI44swZf+BU1rpk1CQLlWamYpHVpEt44ZOelDrj+e/D/ETBokVMlJZBqkImJqAVUb0k8P0jwSgtCFeVGvZ906YaD8Ndp8fYVVyg0+PCVUj+xgo4tQ5qEdNbZuuqFek5FjE94+J1TYIejVsS5MS0iWE+jhl+7fb70R3EP/2oF+UAqhEJRrEVSj6a0UJp5P5CSlsF7D+vBxerOz5bdbuY6oi9OTSQ2lyKWDXV1TWdfG14SwHNK6szmhe/AgOFvfZnZhM/hhA=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR12MB6806.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261022105027099003)(261026140227099003)(6133799003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?GogDfWRbtzxq5q+kpU+ZuncZvGfB1JyKPjD+3ub3FZyzbD40rCQF8CRSbDxp?=
- =?us-ascii?Q?tIFRN6wyPy2aDCPqWa8vh1wXiTyntQi2HX/scQWlDj9+oBzDLG2Wra7+kojN?=
- =?us-ascii?Q?+oWYMsEQiSQBYBBJd/NXs3PmTb05joVqclfbftP5VPqNkzva6UFhSF4xsygZ?=
- =?us-ascii?Q?uy1xMZlWWZkN3UnOeLLuGODU9jShbNxwFoP/dCiw8VSiTx9fB5qmPS2B0bQy?=
- =?us-ascii?Q?Yl4FIz2Tn+mRU9hbRaEyXEGLbe/QINSYZSuQJF1osFCMSrnDQ2pp/lp7Wpqu?=
- =?us-ascii?Q?JGjtyzljFijBiC1Zk80RHNjNHZsmzsO+QRMyFjyXnX31pZehn5tL7gIsQMX/?=
- =?us-ascii?Q?GwME6PfhwSzi2iGHnXPVbJy+OXgzfD3PK+QiQUZpmJ5cxoZK68PF+F63iunl?=
- =?us-ascii?Q?yPecGlyXKTC0sl8fFiVsEFLFW33/W0rdxrVEfnKcJJz849bx3lw8kG5x0v4i?=
- =?us-ascii?Q?EFrUAY+Zu6TUDFsEJMPPSVXXN2KHAlxxJ/gAxMPgPfEv73REH2u3G9cH+gy+?=
- =?us-ascii?Q?yYXpiD4gmux4Vx1Yvhb4vs1rq2EbuB788zEsP/nZjsrjQPbOhNNojWNdYVUR?=
- =?us-ascii?Q?Be5tOo2Nkis3p3iy8dqBxhEVX5NvEzvIqdanx/0I+zu81QGIVa1hVFF9B/HQ?=
- =?us-ascii?Q?XKdP62uVQYhfN1zRpFikMhmZNAEZ9csg3y6WLXvOu2M/s6qNdesOwQnWq/+x?=
- =?us-ascii?Q?kDbfpVKBedupRGN1NwYnFYEThLnAn6w2tURK75vESS2oPixbcEEOVZysXlC8?=
- =?us-ascii?Q?0UbwWZepPnsP0TewQMH57pzdHAlCsH2BuTMD4i1fVMjZYXQFVjUI2X9Jroc7?=
- =?us-ascii?Q?mXxbGVfcbyb550dFUvd67mq7v3B0H92jHi/e1zsWccLqzAl7ggyn7J6Wdfvc?=
- =?us-ascii?Q?BTMwIpDkSKGUOgN/VcbQNoSec5Th1mF5eHWr6ng4oI2+bCq+8AaQqJmKY6AP?=
- =?us-ascii?Q?3ib2yUl2WaOmDUHpe+XiEmiUSAfOBVSXBNIn3YXSP7wbFdaSlaHs9fS4bYTV?=
- =?us-ascii?Q?Ct/sWE2eeV4mIlS7QuFMAfdMhkijZUEZxjtQ1xps1CdbXD4aeAAdW7gt0ucJ?=
- =?us-ascii?Q?ovsc3UX4ExoG+hU2GHP1Rj5OogDIfpV6v599q27ZzfEtcQ5SSkktzYHTsKwg?=
- =?us-ascii?Q?7Wy3dQvVeArnVxxVo1TUtblwBRsOWy84oSTDWyiqUlif7j/MVO+fLdi8Wuie?=
- =?us-ascii?Q?Mb55dQcWhb/nqz5hCAzUlCMpt62OnWkynGaWJLGZX2VcIcr8RUNKe6mNQksf?=
- =?us-ascii?Q?nJLRL7porL3PHQTHDJtxxsqV+Auv5LNJgsjO70A32ac0W4MMfg7hg+/UwGP6?=
- =?us-ascii?Q?9psoe3NOsff+lLRa5oHQk4MeFEF55WJNhqr0+xwemdVFV0V5V1TyZjVTb0NZ?=
- =?us-ascii?Q?UOkPrulTjLD1WU1J13s4luWwqTkRAE9xXcjWsL47GU0R0N/1Azpq270gBp0n?=
- =?us-ascii?Q?iTMOoWXYRCakF3yMCWzmBl/ktVvwFVIM418HuJFxS6lkA35DZe+P3KAwpnWo?=
- =?us-ascii?Q?xJb0kNGJH8aLE2sxNT3KbRg6SyJJAypKYnAWDHmKydCeW+JnYiDb3O0lyrZQ?=
- =?us-ascii?Q?JA98EO+aGG1obDGh4sdzr233UHo8MPrQjXsD8wJ+l4Cfj6nU3Xv9MzpY4DcA?=
- =?us-ascii?Q?e/UwU5HQTcGysrQe1/CdJQLyvcB/cIx5LHpOrL2dBrn2pHlsgp+nNYSgaS74?=
- =?us-ascii?Q?2xRmjLoNF25aKAtK2fLX6n+O792p2h3vSq00mrwfnGc8TQ3F?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=SLObLF1G;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KUuc/Rrw
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id A42BA1D007F7
+	for <virtio-comment@lists.linux.dev>; Mon, 14 Dec 2026 06:29:41 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Mon, 14 Dec 2026 06:29:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	invisiblethingslab.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797247781; x=1797334181; bh=BuPScB+Aoc
+	hmOq/feWL9NIHvMTRnr/pdaJ6XJ3SPOHI=; b=SLObLF1G9O6olsu8RGohT/PHVx
+	8cdyZJCAiQ9rJJ7kg+R/e8tVMr9Zng7/pIrT2y8KnIvMHt2/ue6kzy0wBhElVJyf
+	T5ccAc9+Y/w6GKZwj52wo0Mh83V+HBDdyX1J1RufsA29DUi5QzI5dsxUqVTGnO08
+	lgLJOVeukDFcRCw+7GyUsL41Wl8PeJS4pCobKoFc0ugPI6ijr1H51iXxoXwqy9ul
+	NNCXGU6nIwIz/jHb8jQzVnHR+1xUGJHQ0B69/ythoau42taLX4/v8F76wYQOS1yj
+	ZE+Cd4zpPheRl50zTn2c5P3oAkFmD0c6v/kUccxYWQFZukIVBTAizahiUAhg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797247781; x=
+	1797334181; bh=BuPScB+AochmOq/feWL9NIHvMTRnr/pdaJ6XJ3SPOHI=; b=K
+	Uuc/Rrw5FNXy79Rpu0uX0EoId4Wms+7UMXpE6pfNUGFbhvudBJFUPfswXiQ7PzKD
+	BwdNU5xvNNx+RRKY0QGXhRtXcMwdlLH0vnaSxNjOz/Tq7pGocEIPA4JJudV2255P
+	jZhzqJDez8WHWJWGmY66WQCtN/c5HH322CMCq/NY9NzDAnyUJfIl2hcTMBqKRPlA
+	byHNT7eu6d9gEwD5b441QbRZTDb0VzpG9B82676YqFmhEAU8EPnkjjuj8AokSp2b
+	Z/rhHOnmpCvKhO8Iu9FpEqgJyzj72vEJ8axjCsP1NRGwpfS2qObQhEownaVfeK92
+	iMhkgPg19TLEFQH8V6srg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=invisiblethingslab.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797247781; d=invisiblethingslab.com;
+	mf=PHZhbEBpbnZpc2libGV0aGluZ3NsYWIuY29tPg==;
+	rt=PHZpcnRpby1jb21tZW50QGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm1:rsa-sha256:iXW3qaIalLSZzb6lneB64MpCQ25gg9hX2bY6XJxxHitwJCL
+	sNzRwoeSWA7UDkjEPJdHGhVuQS/M4YRc/IF7sIIdtP/gCxwAkDDa3/TmoicOkKBN
+	IFp/MiVoXKoMHj9LYEhf0xBOmtWh3uUUa6bSi9UpJwSfTplcqMipt+6n4Nb4l3GX
+	FYsUAlbLhgSu1Q6bQal9/9XKfCZEwx4Iq9s/yICNZ8hYwX9KsHle46LYKxGwBCMX
+	9Zx0HVNthb1zqBoP+GU2v6EKi63jUkDDRox3r49vi7e/XWwZNYGohQ7YQKMWWO47
+	BU4F23PnQ8LcDP3/TlU7ZKW3FL9ma5BIyKFrlCA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=15;
+	hn=autocrypt,cc,content-language,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:mEVZtgN9xp9enj3ESzhGpn0wC46qRx5dU6OQ/PHkH4U=:F7FYR23WYtNfm/2x1SlQflSQvbWlzX1WIM1XhUz6FHU=;
+X-ME-Sender: <xms:JdMfa74NxX1fNBB3rTRF3c99gEHymIU0W1dDEcckhs7rYpZC_c6gtQ>
+    <xme:JdMfaz-P3Da--Q5EW5H4ZFUaeH2bCYY4CYtQL5NA-ko8JYGyaWux9dzAbOjPGjIRK
+    aQ2Ho2XXbEZeOpBcy-4W4igkX9gULZ1QKYr1yYl0JSQ8365J2u0>
+X-ME-Received: <xmr:JdMfa9FvzZCtLhrASGMHo2yxjvR4-d6wlYOfhtLVr7UwRPsSAN6_EuEs1KYlD1Ygsjef8aTDbuS9BOzks2k0SJiBqFG_Kj47XA>
+X-ME-Proxy-Cause: dmFkZTGldmdKLy86EezugTTAFYCJ3JWHqXCXmvJbY/ETAgC7aJscwn1vB8jbIiALZIZKmQ
+    Qa/tfTpicB1VnWU6tbu0hdNAtKGQSVK+aH+JbfUGfhrt3/dG/2YNqDFMrivYeCWjRX8jvx
+    E9J8ZXYtGstrikPz/jTt6Fhd42NCTdWjkN/TZeumyhagstwHkOkOPst8b6xqlqz3S1pefB
+    mtpSf/wY4MPJvnz9DI4cQeIb20giU/0Mh5uTJg1lh8i8CaRS6PeS3DcaJYmD+neUk2WrC1
+    OsBD+UoSWe9NnUs/m5dnNlV3TYFXfAIL7GrPq8MHiDIzvuNKZwwd8d5/N2kwGPNyHCJ/Qx
+    wFEVNuWc1t1otkPMTXcUG4aV3S0La/E1S6cGfo23/0DBshA+0FsuPYxLY+eYgaGBEWV5fc
+    Gq2CQwXuvK+glx6Z2CgWRgczaNFbRfm+XEm+elFgBbwD6X6v0OMRWdwl3D2RB2wdsNYsul
+    oh8Akwpvr6tPOHZfsR2Qg0yxcUZ2LnKgexdWglldNnFWx33ENJ1MjUXKWqsY33tvvb1ZnI
+    pXSw34y4nDTAbxiDZkv0tJzktIxIwLmIkuvPkaZqV26HwNEhsrO8VBAB3MQosrOzNfU+I3
+    NEgCTp9xks8rKlKc2mrGeizKvj10v0adVgrAMvYCl0Gcu2oFNKMPC3JH0ljg
+X-ME-Proxy: <xmx:JdMfa4XZnGUie87ehW5_ssnbJ9tAX7pzc_TWWTBW9oZmPSJ7klbddw>
+    <xmx:JdMfa5-Ekp810lACUiFMLOf523S1WaV_4DfhaSGOHGqCU9mca88K3A>
+    <xmx:JdMfa15ij3sIGr9c4h8j0kfWy9HXBtJmxEETHLres-uJM5qVXDWgBQ>
+    <xmx:JdMfaykYkCobNMEOPW-MnaAnd89CMr5tUfBfuElhbaUnjwn8KXwoAA>
+    <xmx:JdMfawnGQvedzEzIDSct1PKQTIZeEWLfytpE_2hczdsYFrlWZWZnYPzY>
+Feedback-ID: i001e48d0:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 06:29:38 -0500 (EST)
+Message-ID: <52fe27d3-e926-4282-b145-e0dae8b42310@invisiblethingslab.com>
+Date: Mon, 14 Dec 2026 08:29:35 -0300
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -144,107 +119,123 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR12MB6806.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3e74c321-fb17-4229-ac8a-08df598d538c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 02:52:43.6721
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: wG7loUTzpVDJpnwyBG+haZRlQqR/FmG9JC0NpxWoSMI0ervJu9vk4SnYZhnBFlCpGQMvDa2WdXVWpoFTobYcXA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4449
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6] Add VIRTIO_F_DMB (Device Memory Buffer)
+To: Jasper Wise <jaspwise@amazon.co.uk>, virtio-comment@lists.linux.dev
+Cc: Alexander Graf <graf@amazon.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+ Parav Pandit <parav@nvidia.com>, nh-open-source@amazon.com
+References: <20261109143451.60558-1-jaspwise@amazon.co.uk>
+Content-Language: en-US
+From: Val Packett <val@invisiblethingslab.com>
+Autocrypt: addr=val@invisiblethingslab.com; keydata=
+ xm8EaFTEiRMFK4EEACIDAwQ+qzawvLuE95iu+QkRqp8P9z6XvFopWtYOaEnYf/nE8KWCnsCD
+ jz82tdbKBpmVOdR6ViLD9tzHvaZ1NqZ9mbrszMXq09VfefoCfZp8jnA2yCT8Y4ykmv6902Ne
+ NnlkVwrNKFZhbCBQYWNrZXR0IDx2YWxAaW52aXNpYmxldGhpbmdzbGFiLmNvbT7CswQTEwkA
+ OxYhBAFMrro+oMGIFPc7Uc87uZxqzalRBQJoVMSJAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMB
+ Ah4HAheAAAoJEM87uZxqzalRlIIBf0cujzfSLhvib9iY8LBh8Tirgypm+hJHoY563xhP0YRS
+ pmqZ6goIuSGpEKcW5mV3egF/TLLAOjsfroWae4giImTVOJvLOsUycxAP4O5b1Qiy+cCGsHKA
+ nCRzrvqnPkyf4OeRznMEaFTEiRIFK4EEACIDAwSffe3tlMmmg3eKVp7SJ+CNZLN0M5qzHSCV
+ dBBkIVvEJo+8SDg4jrx/832rxpvMCz2+x7+OHaeBHKafhOWUccYBLKqV/3nBftxCkbzXDbfY
+ d02BY9H4wBIn0Y3GnwoIXRgDAQkJwpgEGBMJACAWIQQBTK66PqDBiBT3O1HPO7mcas2pUQUC
+ aFTEiQIbDAAKCRDPO7mcas2pUaptAX9f7yUJLGU4C6XjMJvXd8Sz6cGTyxkngPtUyFiNqtad
+ /GXBi3vHKYNfSrdqJ8wmZ8MBgOqWaaa1wE4/3qZU8d4RNR8mF7O40WYK/wdf1ycq1uGad8PN
+ UDOwAqdfvuF3w8QMPw==
+In-Reply-To: <20261109143451.60558-1-jaspwise@amazon.co.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+
+Hi,
+
+On 11/9/26 11:34 AM, Jasper Wise wrote:
+> From: Alexander Graf <graf@amazon.com>
+>
+> Virtio devices assume R/W access of guest RAM to perform DMA into it to
+> access its virt queues and data to operate on. This basic assumption
+> leads to multiple problems:
+>
+> Confidential Compute - In SEV-SNP or TDX, the host has no direct access
+>                         to all of guest RAM. We work around DMA access by
+>                         having the guest limit DMA access to a common
+>                         shared memory window between guest and host
+>                         (swiotlb).
+>
+> Vhost-user - vhost-user backends require access to all guest memory, not
+>               only the memory they are actually supposed to access. This
+>               is fine for trusted backends, but if you want to limit
+>               visibility into guest, you need to do weird stunts like
+>               bouncing memory in the vmm [1].
+
+ From the Qubes OS side, we've been working on virtio-gpu on Xen (with a 
+vhost-user backend + a frontend implementing virtio-mmio on Xen PVH), 
+and it turns out we also have a need for a fixed region… but *not* for 
+restriction, rather a pool/arena region for performance.
+
+Our use of Xen grants already restricts host visibility into guest RAM 
+to only the regions the guest specifically wants to share —dynamically— 
+and the Linux kernel already has DMA hooks for virtio devices that grant 
+the memory used for virtqueues, payloads and so on to the backend 
+("host") domain.
+
+However, we ended up hitting a performance wall using that model as-is: 
+the gpu backend was constantly mapping-unmapping the payloads (command 
+buffers and such) through very slow hypercalls. And to fix that, I've 
+implemented a custom pre-allocated arena region, which is… weaker but 
+vaguely *related* to this proposal overall I think?
+
+(In our case the pool is owned by the guest driver, which writes pool 
+base/len to MMIO config region on probe. The backend uses that to 
+eagerly map that ahead-of-time and share with the frontend, which reuses 
+the mapping whenever a payload address falls into the mapped region.)
+
+> To restrict DMA visibility, virtio-iommu allows the guest to open specific
+> windows into guest memory to the device, but it comes with its own bag
+> of problems, such as dynamic allocations and complicated device <->
+> iommu connections that need to be represented reliably.
+>
+> Instead, introduce a simple mechanism that lets a device communicate
+> through its own dedicated shared memory region: Device Memory Buffer.
+> A device that offers Device Memory Buffer exposes a shared memory
+> region, owned by the device, in which the driver places the virtqueues
+> and the buffers they reference.
+>
+> Once VIRTIO_F_DMB is negotiated, an imaginary per-device IOMMU
+> translates bus address N to position N in the region, for every N from
+> 16 up to the region's length, and translates no other address. That
+> covers the virtqueues, the buffers, and memory a request refers to, such
+> as the backing pages a GPU driver attaches to a resource. To process
+> virtqueues the device reads and writes no guest memory outside the
+> region. Addresses that are protocol messages about guest memory, such as
+> balloon page frame numbers, keep the meaning their device type gives
+> them.
+
+..but we don't want it to affect the backing pages of guest blobs 
+(virtio_gpu_mem_entry), those deliberately come from arbitrary guest 
+userspace applications (I have in fact proposed spec changes to upstream 
+what we're doing there[1]).
+
+We only want a fixed memory pool to avoid dynamic share-unshare 
+map-unmap churn right now. It would be nice if we could somehow fit our 
+use case into this proposal if it gets accepted and implemented, to not 
+have more than one fixed-pool-shaped thing in the API surface! but this 
+difference is making that seem a bit difficult.
+
+If you have any ideas on how that might fit into your design, please 
+tell me!
 
 
+[1]: 
+https://lore.kernel.org/virtio-comment/20261124211931.809982-1-val@invisiblethingslab.com/
 
-> From: Joe Hattori <hattorij@google.com>
-> Sent: 11 December 2026 01:14 PM
->=20
-> The spec requires driver memory barriers when making buffers available,
-> but not when receiving used buffers. Without a barrier after reading the
-> used idx (split) or the flags of a used descriptor (packed), the driver
-> can read a stale used entry or stale buffer contents.
->=20
-> Add this requirement for both ring layouts, and add the missing rmb() to
-> the split example, matching read_memory_barrier() in the packed example.
->=20
-> Signed-off-by: Joe Hattori <hattorij@google.com>
-> ---
-> v1 -> v2:
-> - Clarify in packed-ring.tex that the device updated flags, per Parav.
->=20
->  conformance.tex | 1 +
->  packed-ring.tex | 6 ++++++
->  split-ring.tex  | 6 ++++++
->  3 files changed, 13 insertions(+)
->=20
-> diff --git a/conformance.tex b/conformance.tex
-> index 9af31e2..d10d093 100644
-> --- a/conformance.tex
-> +++ b/conformance.tex
-> @@ -101,6 +101,7 @@ \section{Conformance Targets}\label{sec:Conformance /=
- Conformance Targets}
->  \item \ref{drivernormative:Basic Facilities of a Virtio Device / Packed =
-Virtqueues / The Virtqueue Descriptor Table / Indirect Descriptors}
->  \item \ref{drivernormative:Basic Facilities of a Virtio Device / Packed =
-Virtqueues / Supplying Buffers to The Device / Updating flags}
->  \item \ref{drivernormative:Basic Facilities of a Virtio Device / Packed =
-Virtqueues / Supplying Buffers to The Device / Sending Available
-> Buffer Notifications}
-> +\item \ref{drivernormative:Basic Facilities of a Virtio Device / Packed =
-Virtqueues / Receiving Used Buffers From The Device}
->  \item \ref{drivernormative:General Initialization And Device Operation /=
- Device Initialization}
->  \item \ref{drivernormative:General Initialization And Device Operation /=
- Device Cleanup}
->  \item \ref{drivernormative:Reserved Feature Bits}
-> diff --git a/packed-ring.tex b/packed-ring.tex
-> index 3ee55a1..0579724 100644
-> --- a/packed-ring.tex
-> +++ b/packed-ring.tex
-> @@ -729,3 +729,9 @@ \subsection{Receiving Used Buffers From The Device}\l=
-abel{sec:Basic Facilities o
->          process_buffer(d);
->  }
->  \end{lstlisting}
-> +
-> +\drivernormative{\subsubsection}{Receiving Used Buffers From The Device}=
-{Basic Facilities of a Virtio Device / Packed Virtqueues /
-> Receiving Used Buffers From The Device}
-> +The driver MUST perform a suitable memory barrier after reading
-> +\field{flags} of a used descriptor and before reading its \field{id}
-> +or \field{len} or the buffers it refers to, to ensure it sees the
-> +data the device wrote before the device wrote \field{flags}.
-> diff --git a/split-ring.tex b/split-ring.tex
-> index de94038..27a1c9b 100644
-> --- a/split-ring.tex
-> +++ b/split-ring.tex
-> @@ -473,6 +473,11 @@ \subsubsection{Legacy Interface: The Virtqueue Used
->  The driver MUST NOT make assumptions about data in device-writable buffe=
-rs
->  beyond the first \field{len} bytes, and SHOULD ignore this data.
->=20
-> +The driver MUST perform a suitable memory barrier after reading the used
-> +\field{idx} and before reading the used ring entries or the buffers they
-> +refer to, to ensure it sees the data the device wrote before updating
-> +the used \field{idx}.
-> +
->  \subsection{In-order use of descriptors}
->  \label{sec:Basic Facilities of a Virtio Device / Virtqueues / In-order u=
-se of descriptors}
->=20
-> @@ -728,6 +733,7 @@ \subsection{Receiving Used Buffers From The Device}\l=
-abel{sec:Basic Facilities o
->                  virtq_disable_used_buffer_notifications(vq);
->          }
->=20
-> +        rmb();
->          struct virtq_used_elem *e =3D virtq.used->ring[vq->last_seen_use=
-d%vsz];
->          process_buffer(e);
->          vq->last_seen_used++;
-> --
-> 2.56.1.987.g2ec0ab4260-goog
+> Without VIRTIO_F_DMB, a driver passes physical addresses, or addresses
+> that the platform IOMMU translates if it negotiated
+> VIRTIO_F_ACCESS_PLATFORM. VIRTIO_F_DMB is an exception to both for the
+> addresses it reinterprets.
+> [..]
 
-Reviewed-by: Parav Pandit <parav@nvidia.com>
+
+Thanks,
+~val
+
