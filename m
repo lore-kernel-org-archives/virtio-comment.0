@@ -1,84 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436597;
-	b=NHhfncVCJ3ka67AjFTSdKNa/QB/IL2s1rk253jtrPhmq8TVgsNPbKxq8dWkdlxtWSSbR
-	 SRdNg9v80R1qruIGxf2Q1eCnJKlCp1oFyJvdsGet/pjW37mWnNUJipUPyXuHIKk0OkO0m
-	 ZRZiBRZbfUBw+T5vSXt1O890v9ghjVFmeC6XGbpnkqHFVbbZe5wKfyVHizQFGLrM58pnV
-	 M+b2vKA+9IRIqU0fFsFrgr3hJMq7wlkgYaXTOoz3ZveIYkL4MIyWRalpmgRH4kv61Fv/n
-	 ZXZb5uIN+jP/35XPCwWPQPKge8elfGksK6RvsrTxyytPh1ObtwLA8ztkkuZrfP6N8pw==
+	t=1797437745;
+	b=laquxdTpgB6NjT/TMGr8Ei3unDvcPWjaSbVH8ClCWDoCR17/UiFX6E42NAmzQc5VTMqJ
+	 2//DnPgynOIv60O38rtEBBn9VMDO2U9zTFajvPG3Sk402E67sv8DhG3NeDSGPgzkep8PA
+	 /bfqNDEXmOoeFPtitTM1iyes0B3f68BiKYbVGJ/BdCEMmdOVTq+BBii37bPLmeNgc8VVJ
+	 sN7zGT6HdaWtiHbVoVSQ/mdnckxhtC6HZ2/Mwixrc3lJAkr6IMnsKPgfpzqQTmYFYJ723
+	 0JwgLoN8eh2uDzMbmXCnAv8tIcx4IqJsHWkhc5V8kEXP5n62q0Ksyrt30VhEbUjD1tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437745;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MZtH5JrKaTQKeMlL5zJqTKTCAtH8A6I5mp13eztp1IQ=;
-	b=5XIjdE3hcmDk1EviBFgziRRrK2fpnANtwnIvTPnthGlpHv6Bx1u08xxu6Ke3daagBclv
-	 rrfkOG1CJrZN+H05Q2FqabM5KbGohpvJ16t3fiASXTBNBB+6hMQvGgOZCvmvrxkTGH9hJ
-	 sXahpfjrNA9qgeJItscZOZuY1wMjeanxqrhSWvAaKL99Ba5dbRho4laFTItJ2vpzCsXtj
-	 o4tZM5ph5Kv9seyegPFTDYlzlzer/tAHfzfYpZfWF2ll8uaQvvtRDmxclOsdOU9DHt8xz
-	 FXq1KjWBclen20BY5TZ5MxFvqe9sH60lDzi1/KsqgUZeB4Wi8Z+L27asw24FjkWPEqA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=v/73FVi/4NTTDJemeiFxrqqnRiWJN3bpKIB7hEZKrD4=;
+	b=mX6BkqPjUeZ+R6A8Y0ZLswMz4YfQZvPEXaRivUhxwNQy5UP50auhPPFFwEdMYDYZ5ZPg
+	 ll3S+InL5IvHX2gw+UIalNY1fngR8Uk8uvXJi8oggnAXZj+XQ6w1Pc/ztgwQy/e2dR95B
+	 mgxAxThUaq0nFP0j4vUeKK5HKMTKoC0XwFUNos/oGBU+Ths6d0q6Mo2djQZ/GjWgsp94X
+	 2HYBAXugnr+bjvUaoevWcHVHl9a2n64JhP3xi6UBC+92mC95d3629aOfIZahP4EaFpQus
+	 XntmNd4w11aRoQ9F4rI0vA3yTecbuTkTRe01QTj7I6iUd8F8UwGaduIlrdN1iMIab0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QrL7jJTC;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N3Y6BbmQ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A73606A326
-	for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 15:56:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A73606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B749A606A331
+	for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 16:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B749A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QrL7jJTC
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N3Y6BbmQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797436593;
+	s=mimecast20190719; t=1797437743;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=MZtH5JrKaTQKeMlL5zJqTKTCAtH8A6I5mp13eztp1IQ=;
-	b=QrL7jJTCObj3dTlHNAjey9/MNK19As3xLc+uwjFOCubVl8I1uA8p3X17WRDtgH87S8spj8
-	Whs/t1juEmguK5GoW83/rQigYqstEsOhqT38WH3me97gfoGFaZePGlsDR9OC7huZeagAzB
-	mzj87ijw7YHD9Edm+T5oy9UWAMuhsdg=
-Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com
- [74.125.224.72]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=v/73FVi/4NTTDJemeiFxrqqnRiWJN3bpKIB7hEZKrD4=;
+	b=N3Y6BbmQAr7yKGo2wDdRBZSy0oZszYmMxsvvoPn0wOQJz29G8YPCTF1GSlDblLYmfAXbBM
+	xFKFsQrcvBRYilV6YadJEJ22ECVEPXyQrmRwaN4za+sqzr4TJBdh23V+uF/366LOI91AIR
+	SxZOUC54XddwH39TIiPw4SuaVVXaEwQ=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-168-yo3G75n-OmmosxmMdMpwNg-1; Wed, 16 Dec 2026 15:56:31 +0000
-X-MC-Unique: yo3G75n-OmmosxmMdMpwNg-1
-X-Mimecast-MFC-AGG-ID: yo3G75n-OmmosxmMdMpwNg_1797436591
-Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-67dcb5f084cso416367d50.1
-        for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 07:56:31 -0800 (PST)
+ us-mta-283-wLDZIHFcMB6muciMIo4S7A-1; Wed, 16 Dec 2026 16:15:41 +0000
+X-MC-Unique: wLDZIHFcMB6muciMIo4S7A-1
+X-Mimecast-MFC-AGG-ID: wLDZIHFcMB6muciMIo4S7A_1797437740
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a204f135ffso14453625e9.1
+        for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 08:15:40 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436591; x=1798041391;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797437740; x=1798042540;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MZtH5JrKaTQKeMlL5zJqTKTCAtH8A6I5mp13eztp1IQ=;
-        b=LNYvpVO5fcT4CDgygaruwIPdd6ZE6zQ+0xrF2xbdEQFSu2F2VpeKyHkNfPCfmCbyco
-         OT33R7traKcJk91z7GU5B1ejlhUU9G4S/sjo0a7luB8VFF8nIJaAskQO0S9IsglDK8DP
-         ELW99MNOMTz4Jz9pLobShk3ugP1FzSL5ZEk1pt81E+WoyNN9UfLkRBMpQv3GjP0vf4Wk
-         HnUiNHdqPDwWi/aJR28FshwTAMbNJZyUNV9BxOVGDn651wGur3upk5GbYJmRFaZ+SXqy
-         +6uTjIljhjuFIY5yhn57EL7jxCCfSHlNS9nJrz6Uu+jDyqepZ7ekBnu1ZfjdZoRlmXvM
-         GJkg==
-X-Gm-Message-State: AB4q+uECHMr+mc1ZgpFG7gDjmsCXnlPzzLwtLUMCVMKF0jhLa3vynXJ8
-	kCjj3OVB3TbtLfQh1eA6C3qTeRwfMQs4SRCFY768RW5L1CnPgrI2T1EvHHnXfJ84Lqbieu1GqKq
-	Vp54ksSqSM5Od5LrrJW67NMieLbJ3kBaEWyvLkAkEB8pq3QIiVlt9S2auxVHlDD9a3gW2/ZYuCi
-	ERnQ3l1UI26YkTJnSGdIH98x24hBMippntj0PLxdfsXzU=
-X-Gm-Gg: AZFdTZeIgD9yjq2gP2mDbkgKLRo7XOuIgZ4U0lv4uujvRQX681U6vXPVGEb5CapQoo/
-	31RGqwzjhUIxDhjYIj/OmurMGM8pU7dRtUnOqX35esO2WMO1g//kKdsoKwkgjypp8sQtshF2Dvs
-	RHMfw44xv2GtGixKLu74Z4wAo3kpxj+opQtC5yDXbRJVxHiR+E+qylgnnmTn8Y8Kgd8qQ=
-X-Received: by 2002:a05:690e:1209:b0:67d:e933:44b0 with SMTP id 956f58d0204a3-680a5a7f4ecmr779449d50.63.1797436590916;
-        Wed, 16 Dec 2026 07:56:30 -0800 (PST)
-X-Received: by 2002:a05:690e:1209:b0:67d:e933:44b0 with SMTP id
- 956f58d0204a3-680a5a7f4ecmr779443d50.63.1797436590534; Wed, 16 Dec 2026
- 07:56:30 -0800 (PST)
+        bh=v/73FVi/4NTTDJemeiFxrqqnRiWJN3bpKIB7hEZKrD4=;
+        b=n4DE+Z1nBAze42856zMmslpsvoItHK0yzcmidcanA1yR9GhiANcswA/oC+NmruNFdd
+         OEFitJgj8St8ESpLAMxOrcWKrCqe87d/tsbCt1cCDW+bZSu4aI16ykZq45CxHNfaSXsu
+         yMww4SgthfwT4DbnARjx+HVakdCi4Ue1SY4s9EIinbCKHoRJffMksIRRGUIKT4TzDJyG
+         okvwgWuFFk4qI4G9KVuo7e34QkMr7jLSVh80Cwxdimk9SElvG6HhF0fCP0BSrSGVJ0iK
+         fZU2BOB9D9XREu+5erSMMRnunDeBxWpFi4u3wgbw2F5Rh07MRYwJDrkKUsYG3c92fU9W
+         FyDQ==
+X-Forwarded-Encrypted: i=1; AL+hErHUS+zswQh3wfOl5otgbi7JQBIz89TI3NjP2zTkk/qNn/vpomF9dpfRAUzoHa6EAASaZ2tCpJbYZdodBaML3A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHPCWMl+FP2LFCtohBvivXC38AyJSZJbP5GSjYHxiyyBCVJ0q7Q
+	MrGswOlRjpQBmZnXvCQXrypxHZFl/94ESnpWh80xs+2smh+bdIXsR3lYkRlJNfTkcD6HZcRzRJG
+	SQi9ZtHw6ZpTNRekO0FlWDFKA05S8dAiBLK6OmZ+hpvzV49O1QvNGDxPSWpjXNbbINN3v
+X-Gm-Gg: AZFdTZcpI0hJBl+p48pGaGfGbRRp6bDX3bJc3fIjqaomyrenZRwi61CyVwZy7VPPAmI
+	RXAJzhcR3nMU2xE/SNhr6euxJBWDsiygvv0e50scwOd/wN3eTY+gh2aQqLwkZK1XQTn3dzq3KiL
+	1Vgc8ro+7rGsBwF0z+4FpEZ1fZbyh7RrNVFr7/qVLFjBQac0IDTUvoa3gjb3oUbclMIfNxRiWio
+	gOUA95hcXjdPtPw7J1uwL9Vd18mRW428KqQTquHaJsADGpMFmTbrFJjVEJDihS6YQnEksJqVnHP
+	+JEt2IciIrjYboL6dzMsad7qb7XhHCyCboHMQp+s3HrqtWopxJJoTkaPSZDp1g9N4avxHoi+PCA
+	rO2IksvX+IB77McLDMhZi54RCyPQipTeZDtmDos72TkM2dZOzJHBH
+X-Received: by 2002:a05:600c:4f45:b0:4bd:97e8:ff39 with SMTP id 5b1f17b1804b1-4bd97e90053mr20953675e9.27.1797437739189;
+        Wed, 16 Dec 2026 08:15:39 -0800 (PST)
+X-Received: by 2002:a05:600c:4f45:b0:4bd:97e8:ff39 with SMTP id 5b1f17b1804b1-4bd97e90053mr20952325e9.27.1797437738383;
+        Wed, 16 Dec 2026 08:15:38 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b546fsm176072185e9.12.2026.12.16.08.15.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:15:36 -0800 (PST)
+Date: Wed, 16 Dec 2026 11:15:33 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Peter Hilber <peter.hilber@oss.qualcomm.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, virtio-comment@lists.linux.dev,
+	Cornelia Huck <cohuck@redhat.com>,
+	Demi Marie Obenour <demiobenour@gmail.com>,
+	Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
+	Parav Pandit <parav@nvidia.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Matti Moell <matti.moell@oss.qualcomm.com>,
+	Jan Kiszka <jan.kiszka@siemens.com>,
+	Trilok Soni <trilok.soni@oss.qualcomm.com>,
+	Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Subject: Re: [PATCH 0/2] Add vendor-specific device
+Message-ID: <20261216111340-mutt-send-email-mst@kernel.org>
+References: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
+ <20261209211224.GB82825@shajnocz.csb>
+ <axp6HoPmvBaWgfHc@QCOM-LDTZRie9bq.na.qualcomm.com>
+ <20261211213841.GA813336@shajnocz.csb>
+ <ayJjOYF0QyWtAF4q@QCOM-LDTZRie9bq.na.qualcomm.com>
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -88,62 +113,46 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
- <20261209104707.5845-2-peter.hilber@oss.qualcomm.com> <CADSE00JCii2X4bwamtcN=0zPJKrMMeDJtQd281RxGU2MoXTQ2A@mail.gmail.com>
- <ayJrg_G_TRsI-N7P@QCOM-LDTZRie9bq.na.qualcomm.com>
-In-Reply-To: <ayJrg_G_TRsI-N7P@QCOM-LDTZRie9bq.na.qualcomm.com>
-From: Albert Esteve <aesteve@redhat.com>
-Date: Wed, 16 Dec 2026 16:56:19 +0100
-X-Gm-Features: Aa3M54re2626w0YplHQ89mzmfPMPG1XURhdLGTHfAvlrTzjspB-Gz5YydT4IQ20
-Message-ID: <CADSE00LH_0hF7RidGQOjsvxoPp9V2yMsper6c9SUiFSeDhEo1w@mail.gmail.com>
-Subject: Re: [PATCH 1/2] content: Reserve ID 52 for vendor-specific devices
-To: Peter Hilber <peter.hilber@oss.qualcomm.com>
-Cc: virtio-comment@lists.linux.dev, "Michael S . Tsirkin" <mst@redhat.com>, 
-	Cornelia Huck <cohuck@redhat.com>, Demi Marie Obenour <demiobenour@gmail.com>, 
-	Manos Pitsidianakis <manos.pitsidianakis@linaro.org>, Parav Pandit <parav@nvidia.com>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
-	Matti Moell <matti.moell@oss.qualcomm.com>, Jan Kiszka <jan.kiszka@siemens.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, Trilok Soni <trilok.soni@oss.qualcomm.com>, 
-	Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+In-Reply-To: <ayJjOYF0QyWtAF4q@QCOM-LDTZRie9bq.na.qualcomm.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 1HRnPxa26U1LZ1GaHGdV5NSDfgWGyZ1M-8P86Lr-Kig_1797436591
+X-Mimecast-MFC-PROC-ID: blQGi7RJ47OmWn8QpanI8PqS6KEWmxN_yx9PkWDrpmE_1797437740
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Wed, Dec 16, 2026 at 4:38=E2=80=AFPM Peter Hilber
-<peter.hilber@oss.qualcomm.com> wrote:
->
-> On Tue, Dec 15, 2026 at 05:06:51PM +0100, Albert Esteve wrote:
-> > On Wed, Dec 9, 2026 at 11:57=E2=80=AFAM Peter Hilber
-> > <peter.hilber@oss.qualcomm.com> wrote:
-> > >
-> > > Reserve a single device ID for devices which are not defined by the
-> > > Virtio specification, so that such devices do not use unassigned devi=
-ce
-> > > IDs and do not need a device ID reserved for each of them.
-> > >
-> > > The Linux DCP display driver series is planned as the first user of
-> > > this device ID:
-> > >
-> > > https://lore.kernel.org/all/20261126-jshekhar-v3-dcp-v3-0-f1e9d750503=
-9@oss.qualcomm.com/
-> > >
-> > > Suggested-by: Demi Marie Obenour <demiobenour@gmail.com>
-> > > Signed-off-by: Peter Hilber <peter.hilber@oss.qualcomm.com>
-> >
-> > Reviewed-by: Albert Esteve <aesteve@redhat.com>
-> >
-> > Thanks!
-> >
->
-> Thanks for the review! Unfortunately, I think I will change the device
-> name to "unspecified/experimental" in v2 as discussed in [1].
->
-> [1] https://lore.kernel.org/virtio-comment/axqv2KtvudbbC5q9@QCOM-LDTZRie9=
-bq.na.qualcomm.com/
+On Wed, Dec 16, 2026 at 04:40:36PM +0100, Peter Hilber wrote:
+> On Fri, Dec 11, 2026 at 04:38:41PM -0500, Stefan Hajnoczi wrote:
+> > On Fri, Dec 11, 2026 at 10:06:32PM +0100, Peter Hilber wrote:
+> > > On Wed, Dec 09, 2026 at 04:12:24PM -0500, Stefan Hajnoczi wrote:
+> > > > On Wed, Dec 09, 2026 at 11:47:05AM +0100, Peter Hilber wrote:
+> > > > I'm not against the approach in this patch, but it's a middle ground
+> > > > between the an in-band identification mechanism and a completely
+> > > > out-of-band approach, so it would be helpful if you could explain why
+> > > > the approach in this patch should be chosen.
+> > > > 
+> > > 
+> > > The original intent was to keep open the possibility of using a UUID in
+> > > the configuration space for identification. But as written above, I
+> > > think it might be more acceptable to use only existing in-band
+> > > information, the Subsystem Vendor ID.
+> > 
+> > I'm glad you're investigating in-band options. That is where I hope this
+> > will land. IMO the advantage of in-band identification is that it
+> > eliminates the risk of problems when multiple vendor-specific devices
+> > have their own probing mechanisms, which may not play well with each
+> > other. It would be nice to have a standardized way of doing that.
+> > 
+> > Stefan
+> > 
+> 
+> I can add requirements on exposing and matching the Subsystem Vendor ID
+> for the MMIO and PCI transports (where the ID exists), assuming that is
+> not considered too prescriptive on the "platform specific" behavior.
 
-Yeah, I saw the discussion after. Thanks for the heads up, I'll keep
-an eye for v2 :)
+We can ask them not to bind to the generic id, at least.
+And explain this is to help multiple experimental drivers
+to coexist.
 
->
+
+-- 
+MST
