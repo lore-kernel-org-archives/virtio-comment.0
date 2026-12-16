@@ -1,128 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441261;
-	b=w+i+utvvvnO6dhnPE7Rr8PKJsgCsmW748Vj7nCUVOPVfUrXEe59IIsSlFJ/10abuL264
-	 WGy8Q1GViXbb26//Jwo3kdCU7FDv5b2G+wjpb2D+z8JrMS+pjGwNncERnSzzOb2BcBXRw
-	 1Mkg95fJOiQ6d/W32oEJv6Q1j/xWYV/5m/csTHzmxZXqGl/bEMacA+H37j2XM6hhqz+rT
-	 R9NvZaHc9SloQnsDir6VgyAB/Ub1dpyDDGRSPjEP17/sP8/7OL5zwpT2ntNnhg5Ij4Rm+
-	 1ceBKhwr375yqN8J8kBZjoIis6cWtXYhfs2qdaOcYf+wgUi4eLYYWdiCYFJyyI//xWw==
+	t=1797441411;
+	b=Xkdy08anKtQhNw/pksLefKnePhpv728K7F/VJxHwANd8NQQ6UJbLcId2PDfIQsY2nIkb
+	 Y5Vnoa6il+OTpc3NjH6o+JJcqd+Kh5mvfPlOuVBEjqvemvzrvHUPXcjS5thw9aVa+Vq2R
+	 Sy3AF44b/qY92oAMhZgqIXs0VY2D/OP0DJMA2Wai7LwwaIsXLsbRCz7pHSasSW4B/rjmi
+	 e4RU6frcUHCA2OhgVT3EPiU0QrLuuyR986KMRQvl3QgjorMywmbSLqYEp2AFiY7BP+T+N
+	 3eU9wVC60+P9QdCjVIdWjPs6q3B0cmmbHxUIDwW/B9Hh8lFt1SKY9xHwk7Nd/HFaOzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441261;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Emnf26w9qyt60BcOuLJASEcRlvp/pXKrbPaLm7VnJiQ=;
-	b=bzhlUEzQ0C8p6G3WiGAQNa6uYQGqm3Yr7C07gwIOkX7evXjBbLY1pH07NVX2tlYr0Bh9
-	 7vOcxQhKn+7/fsR4/zAHRY5Q00l9xGrwyQEwlHGdyOyNbIdt4k3BC5w34aE1s2loo70dR
-	 HoeiuHAK7IXSsgCbfnaqJTzEZTi6udrPolsOg0GA+2QL93knAimPAUX8A+Iy+b4kv/4it
-	 gjlo6v5bdKhKHH57WvYTeZqEhctOZjVr1CPrkXoRiQkvra6JqJvLCggF80ZkhOg4HFOcv
-	 3F9pDBH+e9YoX7Not+qPg7t1B7QRQhci4VcSK5jDt0e+nD6GTUkZfboDza20uvgCJyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441411;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
+	bh=NYMmEofPxrvI6u7s541PGUmkcKHjPhdkIMqb9WQSooA=;
+	b=H298PAats+8tPggOuGPEaU2zijAxM+EXfTEXTf/sp1/5QJKRErxb5IvXVodVzeq/aZhp
+	 j1K56NEHJ30qJYlpe6kkveR2D4UmjIEj9UNdS5FNa1mKYGatHKjyluCzX92N/N/at3kKn
+	 2MGT3WVvzM+/Dw7Qx6ZIFTZghGyKCMsnoBt7IM3oNZqE1c1WVHdC9Sn+50tEY+0LaugeX
+	 oVZQ1tDrAHJV8mr1402VM+33JeBKEbFYBhpJFma6tT3z/iSlhhQsr3gP6lCSMd9WKlwtw
+	 Cf4RzCx2hPFJ6GxcMsGQNdLTihH6viM9EQwhKihzRsnk3COSt6F0zF0avvaq+G2lciA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RyhcQZ+G;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="L4OYYd/J";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ga+XlbJn;
+	arc=none smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D0A606A324
-	for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 17:14:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D0A606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 965AC606A326
+	for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 17:16:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 965AC606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RyhcQZ+G;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L4OYYd/J
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFpN1x3501567
-	for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 17:14:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=Emnf26w9qyt60BcOuLJASEcR
-	lvp/pXKrbPaLm7VnJiQ=; b=RyhcQZ+GFfn0x+yukYb2ZK//n9g61/BGlvQrTYAa
-	Q/hJ+8Ri+Ie/utF4Gq9z2eL5ngstXSkzMKOgDcZaKDEzVMaUFGztiMcm/oVDQdUI
-	s9+s9AXpT2BhlgXYjb2jJF3ai0kLIzjgBpkr2qDWluXbS88zUO1UHjeKIlONUm63
-	Y768nVgwBj2Jye2AVH+6eXQeb2Z0UAVkXNGgWEsk3CdTW3UyP/BN0u2/0ndsTdNb
-	4GuBc4+UVnz9rT5A8qz4/EEwuLMjme+QVoIEFCu8YBCy8ZPE4IVzsXeXfwXEj5t0
-	/3n97MSl7ApOioec5cyvUjgePADlJnUBdKV0qJdYnuhvrg==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46j27k-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 17:14:19 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5602c9d9e1aso32379121cf.2
-        for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 09:14:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ga+XlbJn
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-68025ff7ea2so2121184d50.2
+        for <virtio-comment@lists.linux.dev>; Wed, 16 Dec 2026 09:16:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797441259; x=1798046059; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Emnf26w9qyt60BcOuLJASEcRlvp/pXKrbPaLm7VnJiQ=;
-        b=L4OYYd/J/RT+BOnYWI24yqRrHpm8PaSTc3dr776/XvMckldOj9gStGmt0dMGOIdsEU
-         iY57HaM7dCjThT4N3xMCAcsdAhMi4RphkS9Jc8sAiyrMT4eT3iPz8Cywf1P8Tv6cVCim
-         p7hZP7xrIMVwTXxVM2V4jZRDlrT7lx6DEPogQICSoamN4Dp0qfIRxyi7db5PxDxPYh5p
-         f6nzFy1baHTi80GVU09K6jMX202KZzk2K8oE0Wh5WnSlih7L11DVbxcUYhLtHH/+EoNp
-         81Gh137hSU5XQnhBJkur5FDFPV+/qR9JrDHE909cVVwXZjD8IW/llXXwVRTvPx21gQSf
-         OFDA==
+        d=gmail.com; s=20260707; t=1797441409; x=1798046209; darn=lists.linux.dev;
+        h=content-type:in-reply-to:autocrypt:from:content-language:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NYMmEofPxrvI6u7s541PGUmkcKHjPhdkIMqb9WQSooA=;
+        b=ga+XlbJnFh5FrdbLwst+kXkhhIwnS75Wp8twaJA+PJ0QgTm560NHP0Kkb38MUMtV1Z
+         c5/oYb+gUdSy6yDYYE6erx8N9+6L4rhU+LdV2QFGyWnaWb0YsTZP8nUKjQs+ucH4sHVl
+         ep5zvbPCWRGPCOvLEEgZxNg1Qdp5YVYIejH3sIBGthTYVauzrV8IRwjsiTMuXgOZZBeF
+         B6RvrL5U15scY9EPrDv0b3Jw9CwmEH+im0Uem34lS+wDkUrVJBpyhy3vfOAFaxCMOoJ7
+         gXJNtXq76jt/vsbZSKSBbK+OC1hULobjnZeK/xdj1WJvoEfWOA48MrKxCgjVC+RBleKE
+         pGuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441259; x=1798046059;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797441409; x=1798046209;
+        h=content-type:in-reply-to:autocrypt:from:content-language:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Emnf26w9qyt60BcOuLJASEcRlvp/pXKrbPaLm7VnJiQ=;
-        b=D6SqtzlFHRBPV/WdHbrIQrJuOZ11I+YnMX3WWNPDHd4iZ2H5+6nyWZY00zu0wRz91+
-         rr9ny1yglKkHYFtlnSPy66lujRSL4qrDFDtbFXeK1DMq0DBclAqaq4dX7uvlY9TiYs6t
-         Fch2vJ/yQFuSurc5OQq/L3ScMeWfO8A60Vw9BIbgzDxBnXODp94ZH6rFS6rsLScbSfZn
-         bZtvJ3JMqo8E8thSK8TWFKBNxM1Pkt3yi7t3sa8jjM6k8Uzt0aDNONgxnpPwHbYJ8g4m
-         T3q+TlHlI35iljN7pufv7Ymwly3T0gSn40nF8bsRl672+4BBDKfFRQt7zvxy4dDZl4TN
-         yvqQ==
-X-Forwarded-Encrypted: i=1; AL+hErEcSe4wGTeZh98aEamewa8JaAmUWXckLfd/p3zxyNbEZNK3uJ5Ec5PssSTHic7kky83geQufwvmM0wNvsu/Fg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEIBRAQ4uMakGXQjvTOlQF8E88kGMjxdjLBoRxWb/TUfOVO5RET
-	J5/6XPzNtQFx0TDr35xajUwpGL3ILbPZZkhU5VfI62J0Iq3d11Qabc0gsUGoS5vHXCaBER+NvjQ
-	eExh62eivr9oRQMxWTrnxMkJ2qPGp4aAccLWDilnDGRH6JY8/bu4WxZBZa990roDaf6Tn5A==
-X-Gm-Gg: AZFdTZdJiLZxYViqXKUkg2zU78uWlxFFti/xwcJ8Pe+wHi856jDuPxsk5Iz0akIGa9S
-	wjSXMNh/XZYFj1SD7GGq4y1wtFYfhdWTJ4H5TrUx9DWQjhLIw5Y/k5YFA62E+5u2aQ9qIPnhhJX
-	Yo56um8talT0hDfvTbiHbpLvz157j1XVOPfm/xdjYDnnofmj3j0SVDatIpaFJIISjv3YCYtXiUm
-	1x+kb1DV7mCh0R0CB5gBNPIfOycH6KwLuLd5r6pGumyVaLCOjI3EOpeM3rMuGqaFd9PANxAJRFM
-	Q7XIRqJ9J3PboVpR/Eg9jSuNFI8Qh/Sy5/bxrH5dWhnQ5LtSukd8/AIsO4C2FpIkDpScVAWALKo
-	iNx0XhQrl6YGypX+P1rxS8bar+VvTm2B8ARV3A2yoL74/MKLR5ryUXuH6mFjorA3492BGKbWvWq
-	cgYvJDfC6Xf10+qcN0LTs=
-X-Received: by 2002:a05:622a:393:b0:536:55c7:a1d7 with SMTP id d75a77b69052e-5604000897fmr53325601cf.54.1797441259161;
-        Wed, 16 Dec 2026 09:14:19 -0800 (PST)
-X-Received: by 2002:a05:622a:393:b0:536:55c7:a1d7 with SMTP id d75a77b69052e-5604000897fmr53324961cf.54.1797441258710;
-        Wed, 16 Dec 2026 09:14:18 -0800 (PST)
-Received: from QCOM-LDTZRie9bq.na.qualcomm.com ([212.136.9.4])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805f0f3desm2071414a12.26.2026.12.16.09.14.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:14:17 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:14:16 +0100
-From: Peter Hilber <peter.hilber@oss.qualcomm.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, virtio-comment@lists.linux.dev,
-        "Michael S . Tsirkin" <mst@redhat.com>,
-        Cornelia Huck <cohuck@redhat.com>,
-        Demi Marie Obenour <demiobenour@gmail.com>,
-        Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
-        Parav Pandit <parav@nvidia.com>,
-        Matti Moell <matti.moell@oss.qualcomm.com>,
-        Jan Kiszka <jan.kiszka@siemens.com>,
-        Trilok Soni <trilok.soni@oss.qualcomm.com>,
-        Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Subject: Re: [PATCH 0/2] Add vendor-specific device
-Message-ID: <ayK-9VFJJnvEhxoF@QCOM-LDTZRie9bq.na.qualcomm.com>
-References: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
- <20261209211224.GB82825@shajnocz.csb>
- <axp6HoPmvBaWgfHc@QCOM-LDTZRie9bq.na.qualcomm.com>
- <20261211213841.GA813336@shajnocz.csb>
- <ayJjOYF0QyWtAF4q@QCOM-LDTZRie9bq.na.qualcomm.com>
- <CAO9ioeXyvMjK76PUx1pUs99AXYANFD9nxKy4oVVM5js6a5ym4g@mail.gmail.com>
+        bh=NYMmEofPxrvI6u7s541PGUmkcKHjPhdkIMqb9WQSooA=;
+        b=1ExK3t55HwkWfOqqg89IJMlZNe0hUrYJcV89yEZQ6wfLXHwpcJmk4YpieaUjraNb+b
+         f+9n+nVr/+TxwFwHIHyjFfS/PUwMt3x91fdPfLPa/Nzn1obV0i/2hihOS3u1mjYA4m1C
+         PwPoB0tojXzga3HYfS4B8PVkLIqtOwKpDqa2wRsOtczt8oEy2Y2P0ERTsKd2GVih7OWw
+         +wEGzGVRpgqxSwrEJOb+79h20LAjFBA/zyXlMZGM+wwdioU1dRF3PnbZ6dwkI7ypXiL1
+         5i6e7h0lnowvl/TyiGe6ZPCxnhughT08samNvEKMteOgNxRz1th5GKz9BjkyGTTZFGai
+         QK5A==
+X-Forwarded-Encrypted: i=1; AL+hErGwFHWqTDbZushDXlhgRJZ+O++otJm+okfp0sPvLg94CZlLGzbtNaMfdkagQTdjOmrJSP8oe+H8b1sFwMQyBg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGNbO7Fk3K16F784B6jvOqsf3nKHwSed7lkYJIMj/GHLdk+C1/l
+	jEW/waxnCxIN1UKxCHxVvNLuCekK/ClUWTIIIa7/lDzfbZk8ZUhgLT3o
+X-Gm-Gg: AZFdTZemqFa2ULPyaaIxPhvUtCf9wDyMlg7tT5FrbSNh5z5qVruyiC3l1MAPKizok5k
+	oPPodEO1nIWnJSWFXBY82jFM4TeSz4UASVblLYrAUdUjMRCZvH7AgYX4xqTF8madnthECm//4t7
+	VOt7aOSkU3lfBcQOpwDEIYP14sByRC1Wvf5WrxuDXNReIVIm9G5UoINdxUf9aOXChXAitobb7ma
+	C9DDReeB9RjiZk/bP2JXHt4EXAeOrTcvwiB7LwlYmV71YC1RASsDS7QYUL2YWtKXa2kCoPpbVkn
+	llkkghYkrRAnFpKFA8GepduRSsM6HCMlxZCPhXJGtROCytCsDShJs+NNVDYJ2ArXHK3jcnVB/4F
+	Q0GIBHB39bWHiKwTfD4+6FdrQjoQ5FHriUCDX0k1mAn/OVIO3wp62VfK9t6IpuhNQAEFMFK969d
+	pFE819d3OrJ4sAUp0YXmypzo1lBdXNvvGUhdGfHqHDT9BO+mB2oCkGBbQfMnRUcUKtU1xP8efUS
+	w2WS8S3Kjx0I8SshBtjA5i0tWCBwet6wpOyRulCbalvS5hiBlxTHPjao60ZXCJIG1QsX9z/3f4b
+	xjEZ2ZajoxiRB0D4s9k4nA89b3B3wE3d2MZ5Eg2Vo7HrXIpkmclupqA=
+X-Received: by 2002:a53:9012:0:b0:67f:fe59:b4f with SMTP id 956f58d0204a3-680a4510395mr940877d50.142.1797441409294;
+        Wed, 16 Dec 2026 09:16:49 -0800 (PST)
+Received: from [10.138.10.6] ([149.102.242.31])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680953823bfsm2184923d50.13.2026.12.16.09.16.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 09:16:47 -0800 (PST)
+Message-ID: <d7e88089-ff45-4ffa-8bea-c4b3ffd5c91c@gmail.com>
+Date: Wed, 16 Dec 2026 12:16:43 -0500
 X-Mailing-List: virtio-comment@lists.linux.dev
 List-Id: <virtio-comment.lists.linux.dev>
 List-Post: <mailto:virtio-comment@lists.linux.dev>
@@ -132,86 +90,232 @@ List-Unsubscribe: <mailto:virtio-comment+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtio-comment+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] Add vendor-specific device
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Peter Hilber <peter.hilber@oss.qualcomm.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, virtio-comment@lists.linux.dev,
+ "Michael S . Tsirkin" <mst@redhat.com>, Cornelia Huck <cohuck@redhat.com>,
+ Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
+ Parav Pandit <parav@nvidia.com>, Matti Moell <matti.moell@oss.qualcomm.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Trilok Soni <trilok.soni@oss.qualcomm.com>,
+ Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+References: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
+ <20261209211224.GB82825@shajnocz.csb>
+ <axp6HoPmvBaWgfHc@QCOM-LDTZRie9bq.na.qualcomm.com>
+ <20261211213841.GA813336@shajnocz.csb>
+ <ayJjOYF0QyWtAF4q@QCOM-LDTZRie9bq.na.qualcomm.com>
+ <CAO9ioeXyvMjK76PUx1pUs99AXYANFD9nxKy4oVVM5js6a5ym4g@mail.gmail.com>
+Content-Language: en-US
+From: Demi Marie Obenour <demiobenour@gmail.com>
+Autocrypt: addr=demiobenour@gmail.com; keydata=
+ xsFNBFp+A0oBEADffj6anl9/BHhUSxGTICeVl2tob7hPDdhHNgPR4C8xlYt5q49yB+l2nipd
+ aq+4Gk6FZfqC825TKl7eRpUjMriwle4r3R0ydSIGcy4M6eb0IcxmuPYfbWpr/si88QKgyGSV
+ Z7GeNW1UnzTdhYHuFlk8dBSmB1fzhEYEk0RcJqg4AKoq6/3/UorR+FaSuVwT7rqzGrTlscnT
+ DlPWgRzrQ3jssesI7sZLm82E3pJSgaUoCdCOlL7MMPCJwI8JpPlBedRpe9tfVyfu3euTPLPx
+ wcV3L/cfWPGSL4PofBtB8NUU6QwYiQ9Hzx4xOyn67zW73/G0Q2vPPRst8LBDqlxLjbtx/WLR
+ 6h3nBc3eyuZ+q62HS1pJ5EvUT1vjyJ1ySrqtUXWQ4XlZyoEFUfpJxJoN0A9HCxmHGVckzTRl
+ 5FMWo8TCniHynNXsBtDQbabt7aNEOaAJdE7to0AH3T/Bvwzcp0ZJtBk0EM6YeMLtotUut7h2
+ Bkg1b//r6bTBswMBXVJ5H44Qf0+eKeUg7whSC9qpYOzzrm7+0r9F5u3qF8ZTx55TJc2g656C
+ 9a1P1MYVysLvkLvS4H+crmxA/i08Tc1h+x9RRvqba4lSzZ6/Tmt60DPM5Sc4R0nSm9BBff0N
+ m0bSNRS8InXdO1Aq3362QKX2NOwcL5YaStwODNyZUqF7izjK4QARAQABzTxEZW1pIE1hcmll
+ IE9iZW5vdXIgKGxvdmVyIG9mIGNvZGluZykgPGRlbWlvYmVub3VyQGdtYWlsLmNvbT7CwXgE
+ EwECACIFAlp+A0oCGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJELKItV//nCLBhr8Q
+ AK/xrb4wyi71xII2hkFBpT59ObLN+32FQT7R3lbZRjVFjc6yMUjOb1H/hJVxx+yo5gsSj5LS
+ 9AwggioUSrcUKldfA/PKKai2mzTlUDxTcF3vKx6iMXKA6AqwAw4B57ZEJoMM6egm57TV19kz
+ PMc879NV2nc6+elaKl+/kbVeD3qvBuEwsTe2Do3HAAdrfUG/j9erwIk6gha/Hp9yZlCnPTX+
+ VK+xifQqt8RtMqS5R/S8z0msJMI/ajNU03kFjOpqrYziv6OZLJ5cuKb3bZU5aoaRQRDzkFIR
+ 6aqtFLTohTo20QywXwRa39uFaOT/0YMpNyel0kdOszFOykTEGI2u+kja35g9TkH90kkBTG+a
+ EWttIht0Hy6YFmwjcAxisSakBuHnHuMSOiyRQLu43ej2+mDWgItLZ48Mu0C3IG1seeQDjEYP
+ tqvyZ6bGkf2Vj+L6wLoLLIhRZxQOedqArIk/Sb2SzQYuxN44IDRt+3ZcDqsPppoKcxSyd1Ny
+ 2tpvjYJXlfKmOYLhTWs8nwlAlSHX/c/jz/ywwf7eSvGknToo1Y0VpRtoxMaKW1nvH0OeCSVJ
+ itfRP7YbiRVc2aNqWPCSgtqHAuVraBRbAFLKh9d2rKFB3BmynTUpc1BQLJP8+D5oNyb8Ts4x
+ Xd3iV/uD8JLGJfYZIR7oGWFLP4uZ3tkneDfYzsFNBFp+A0oBEAC9ynZI9LU+uJkMeEJeJyQ/
+ 8VFkCJQPQZEsIGzOTlPnwvVna0AS86n2Z+rK7R/usYs5iJCZ55/JISWd8xD57ue0eB47bcJv
+ VqGlObI2DEG8TwaW0O0duRhDgzMEL4t1KdRAepIESBEA/iPpI4gfUbVEIEQuqdqQyO4GAe+M
+ kD0Hy5JH/0qgFmbaSegNTdQg5iqYjRZ3ttiswalql1/iSyv1WYeC1OAs+2BLOAT2NEggSiVO
+ txEfgewsQtCWi8H1SoirakIfo45Hz0tk/Ad9ZWh2PvOGt97Ka85o4TLJxgJJqGEnqcFUZnJJ
+ riwoaRIS8N2C8/nEM53jb1sH0gYddMU3QxY7dYNLIUrRKQeNkF30dK7V6JRH7pleRlf+wQcN
+ fRAIUrNlatj9TxwivQrKnC9aIFFHEy/0mAgtrQShcMRmMgVlRoOA5B8RTulRLCmkafvwuhs6
+ dCxN0GNAORIVVFxjx9Vn7OqYPgwiofZ6SbEl0hgPyWBQvE85klFLZLoj7p+joDY1XNQztmfA
+ rnJ9x+YV4igjWImINAZSlmEcYtd+xy3Li/8oeYDAqrsnrOjb+WvGhCykJk4urBog2LNtcyCj
+ kTs7F+WeXGUo0NDhbd3Z6AyFfqeF7uJ3D5hlpX2nI9no/ugPrrTVoVZAgrrnNz0iZG2DVx46
+ x913pVKHl5mlYQARAQABwsFfBBgBAgAJBQJafgNKAhsMAAoJELKItV//nCLBwNIP/AiIHE8b
+ oIqReFQyaMzxq6lE4YZCZNj65B/nkDOvodSiwfwjjVVE2V3iEzxMHbgyTCGA67+Bo/d5aQGj
+ gn0TPtsGzelyQHipaUzEyrsceUGWYoKXYyVWKEfyh0cDfnd9diAm3VeNqchtcMpoehETH8fr
+ RHnJdBcjf112PzQSdKC6kqU0Q196c4Vp5HDOQfNiDnTf7gZSj0BraHOByy9LEDCLhQiCmr+2
+ E0rW4tBtDAn2HkT9uf32ZGqJCn1O+2uVfFhGu6vPE5qkqrbSE8TG+03H8ecU2q50zgHWPdHM
+ OBvy3EhzfAh2VmOSTcRK+tSUe/u3wdLRDPwv/DTzGI36Kgky9MsDC5gpIwNbOJP2G/q1wT1o
+ Gkw4IXfWv2ufWiXqJ+k7HEi2N1sree7Dy9KBCqb+ca1vFhYPDJfhP75I/VnzHVssZ/rYZ9+5
+ 1yDoUABoNdJNSGUYl+Yh9Pw9pE3Kt4EFzUlFZWbE4xKL/NPno+z4J9aWemLLszcYz/u3XnbO
+ vUSQHSrmfOzX3cV4yfmjM5lewgSstoxGyTx2M8enslgdXhPthZlDnTnOT+C+OTsh8+m5tos8
+ HQjaPM01MKBiAqdPgksm1wu2DrrwUi6ChRVTUBcj6+/9IJ81H2P2gJk3Ls3AVIxIffLoY34E
+ +MYSfkEjBz0E8CLOcAw7JIwAaeBT
 In-Reply-To: <CAO9ioeXyvMjK76PUx1pUs99AXYANFD9nxKy4oVVM5js6a5ym4g@mail.gmail.com>
-X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b22c6ec cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=4xd2rCBbX8Q-bRswiW4A:9 a=CjuIK1q_8ugA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-GUID: mTrEvIdkSJD0LU0t6opgEDYBULdzJdAC
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2OCBTYWx0ZWRfX42DR1++FKMOy
- r+BETzzQbImleJihXlA2sM4YgSvrzy2JqlZUHD3O987bzE20pfPkTVVxQuDDm1Klb+fBuLRef/M
- eZ0SyXmcI+yybsWjPi3Pn62lnITnV5o=
-X-Proofpoint-ORIG-GUID: mTrEvIdkSJD0LU0t6opgEDYBULdzJdAC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2OCBTYWx0ZWRfX9vqOicyZJh3w
- cE9cMnZTiJ3RynHAmDTlyyUTQtl/NiU0ZfKQ4m1TReKQVIDI4YIc0V1vEgZZe0x3mjbelRtTe9+
- N5JKiEzV5SKh/FjV4Q3Su8CJlbxO/3lkaqEdWRL+5tZX5WYrOjO7WQKfFNyY+/4Jc3ADgWxiyHj
- IDY00agxAKIUB6kyG+kV3jDC4vBYqSDoBjvW6vd7Q3njWtKPxZ+9LCNQZJp6PR6aiti5frG97ej
- xWh9I3rslbUoMUM8Zz0SRjR5BTdjOIWLXaEnrr0Iv4zwU3D9zcoJWd8dC4vf0SdU0kv5ekaPRSR
- bNpKfJ64mFUiTXpYgWIPCl9EXb6rbwTXqZRcrGF0403XK+xN5CpqSxt6M/+BY01vpxim5E2KxP5
- T02Bcfowkv8+37itQLc6WNg8YD8tbnu/uqgRybqXqdbFPrgpmf0Vuk5PdNHDYjC5BQfd9/35/GW
- JpswKL78eSNteyJVBMg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160068
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------oNTkSqOMuG9UFDDefPUUFJ8g"
 
-On Wed, Dec 16, 2026 at 05:44:27PM +0200, Dmitry Baryshkov wrote:
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------oNTkSqOMuG9UFDDefPUUFJ8g
+Content-Type: multipart/mixed; boundary="------------89vu0OrjXBpkqIEa90uus0Wv";
+ protected-headers="v1"; hp="clear"
+Message-ID: <d7e88089-ff45-4ffa-8bea-c4b3ffd5c91c@gmail.com>
+Date: Wed, 16 Dec 2026 12:16:43 -0500
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] Add vendor-specific device
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Peter Hilber <peter.hilber@oss.qualcomm.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, virtio-comment@lists.linux.dev,
+ "Michael S . Tsirkin" <mst@redhat.com>, Cornelia Huck <cohuck@redhat.com>,
+ Manos Pitsidianakis <manos.pitsidianakis@linaro.org>,
+ Parav Pandit <parav@nvidia.com>, Matti Moell <matti.moell@oss.qualcomm.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Trilok Soni <trilok.soni@oss.qualcomm.com>,
+ Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+References: <20261209104707.5845-1-peter.hilber@oss.qualcomm.com>
+ <20261209211224.GB82825@shajnocz.csb>
+ <axp6HoPmvBaWgfHc@QCOM-LDTZRie9bq.na.qualcomm.com>
+ <20261211213841.GA813336@shajnocz.csb>
+ <ayJjOYF0QyWtAF4q@QCOM-LDTZRie9bq.na.qualcomm.com>
+ <CAO9ioeXyvMjK76PUx1pUs99AXYANFD9nxKy4oVVM5js6a5ym4g@mail.gmail.com>
+Content-Language: en-US
+From: Demi Marie Obenour <demiobenour@gmail.com>
+Autocrypt: addr=demiobenour@gmail.com; keydata=
+ xsFNBFp+A0oBEADffj6anl9/BHhUSxGTICeVl2tob7hPDdhHNgPR4C8xlYt5q49yB+l2nipd
+ aq+4Gk6FZfqC825TKl7eRpUjMriwle4r3R0ydSIGcy4M6eb0IcxmuPYfbWpr/si88QKgyGSV
+ Z7GeNW1UnzTdhYHuFlk8dBSmB1fzhEYEk0RcJqg4AKoq6/3/UorR+FaSuVwT7rqzGrTlscnT
+ DlPWgRzrQ3jssesI7sZLm82E3pJSgaUoCdCOlL7MMPCJwI8JpPlBedRpe9tfVyfu3euTPLPx
+ wcV3L/cfWPGSL4PofBtB8NUU6QwYiQ9Hzx4xOyn67zW73/G0Q2vPPRst8LBDqlxLjbtx/WLR
+ 6h3nBc3eyuZ+q62HS1pJ5EvUT1vjyJ1ySrqtUXWQ4XlZyoEFUfpJxJoN0A9HCxmHGVckzTRl
+ 5FMWo8TCniHynNXsBtDQbabt7aNEOaAJdE7to0AH3T/Bvwzcp0ZJtBk0EM6YeMLtotUut7h2
+ Bkg1b//r6bTBswMBXVJ5H44Qf0+eKeUg7whSC9qpYOzzrm7+0r9F5u3qF8ZTx55TJc2g656C
+ 9a1P1MYVysLvkLvS4H+crmxA/i08Tc1h+x9RRvqba4lSzZ6/Tmt60DPM5Sc4R0nSm9BBff0N
+ m0bSNRS8InXdO1Aq3362QKX2NOwcL5YaStwODNyZUqF7izjK4QARAQABzTxEZW1pIE1hcmll
+ IE9iZW5vdXIgKGxvdmVyIG9mIGNvZGluZykgPGRlbWlvYmVub3VyQGdtYWlsLmNvbT7CwXgE
+ EwECACIFAlp+A0oCGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJELKItV//nCLBhr8Q
+ AK/xrb4wyi71xII2hkFBpT59ObLN+32FQT7R3lbZRjVFjc6yMUjOb1H/hJVxx+yo5gsSj5LS
+ 9AwggioUSrcUKldfA/PKKai2mzTlUDxTcF3vKx6iMXKA6AqwAw4B57ZEJoMM6egm57TV19kz
+ PMc879NV2nc6+elaKl+/kbVeD3qvBuEwsTe2Do3HAAdrfUG/j9erwIk6gha/Hp9yZlCnPTX+
+ VK+xifQqt8RtMqS5R/S8z0msJMI/ajNU03kFjOpqrYziv6OZLJ5cuKb3bZU5aoaRQRDzkFIR
+ 6aqtFLTohTo20QywXwRa39uFaOT/0YMpNyel0kdOszFOykTEGI2u+kja35g9TkH90kkBTG+a
+ EWttIht0Hy6YFmwjcAxisSakBuHnHuMSOiyRQLu43ej2+mDWgItLZ48Mu0C3IG1seeQDjEYP
+ tqvyZ6bGkf2Vj+L6wLoLLIhRZxQOedqArIk/Sb2SzQYuxN44IDRt+3ZcDqsPppoKcxSyd1Ny
+ 2tpvjYJXlfKmOYLhTWs8nwlAlSHX/c/jz/ywwf7eSvGknToo1Y0VpRtoxMaKW1nvH0OeCSVJ
+ itfRP7YbiRVc2aNqWPCSgtqHAuVraBRbAFLKh9d2rKFB3BmynTUpc1BQLJP8+D5oNyb8Ts4x
+ Xd3iV/uD8JLGJfYZIR7oGWFLP4uZ3tkneDfYzsFNBFp+A0oBEAC9ynZI9LU+uJkMeEJeJyQ/
+ 8VFkCJQPQZEsIGzOTlPnwvVna0AS86n2Z+rK7R/usYs5iJCZ55/JISWd8xD57ue0eB47bcJv
+ VqGlObI2DEG8TwaW0O0duRhDgzMEL4t1KdRAepIESBEA/iPpI4gfUbVEIEQuqdqQyO4GAe+M
+ kD0Hy5JH/0qgFmbaSegNTdQg5iqYjRZ3ttiswalql1/iSyv1WYeC1OAs+2BLOAT2NEggSiVO
+ txEfgewsQtCWi8H1SoirakIfo45Hz0tk/Ad9ZWh2PvOGt97Ka85o4TLJxgJJqGEnqcFUZnJJ
+ riwoaRIS8N2C8/nEM53jb1sH0gYddMU3QxY7dYNLIUrRKQeNkF30dK7V6JRH7pleRlf+wQcN
+ fRAIUrNlatj9TxwivQrKnC9aIFFHEy/0mAgtrQShcMRmMgVlRoOA5B8RTulRLCmkafvwuhs6
+ dCxN0GNAORIVVFxjx9Vn7OqYPgwiofZ6SbEl0hgPyWBQvE85klFLZLoj7p+joDY1XNQztmfA
+ rnJ9x+YV4igjWImINAZSlmEcYtd+xy3Li/8oeYDAqrsnrOjb+WvGhCykJk4urBog2LNtcyCj
+ kTs7F+WeXGUo0NDhbd3Z6AyFfqeF7uJ3D5hlpX2nI9no/ugPrrTVoVZAgrrnNz0iZG2DVx46
+ x913pVKHl5mlYQARAQABwsFfBBgBAgAJBQJafgNKAhsMAAoJELKItV//nCLBwNIP/AiIHE8b
+ oIqReFQyaMzxq6lE4YZCZNj65B/nkDOvodSiwfwjjVVE2V3iEzxMHbgyTCGA67+Bo/d5aQGj
+ gn0TPtsGzelyQHipaUzEyrsceUGWYoKXYyVWKEfyh0cDfnd9diAm3VeNqchtcMpoehETH8fr
+ RHnJdBcjf112PzQSdKC6kqU0Q196c4Vp5HDOQfNiDnTf7gZSj0BraHOByy9LEDCLhQiCmr+2
+ E0rW4tBtDAn2HkT9uf32ZGqJCn1O+2uVfFhGu6vPE5qkqrbSE8TG+03H8ecU2q50zgHWPdHM
+ OBvy3EhzfAh2VmOSTcRK+tSUe/u3wdLRDPwv/DTzGI36Kgky9MsDC5gpIwNbOJP2G/q1wT1o
+ Gkw4IXfWv2ufWiXqJ+k7HEi2N1sree7Dy9KBCqb+ca1vFhYPDJfhP75I/VnzHVssZ/rYZ9+5
+ 1yDoUABoNdJNSGUYl+Yh9Pw9pE3Kt4EFzUlFZWbE4xKL/NPno+z4J9aWemLLszcYz/u3XnbO
+ vUSQHSrmfOzX3cV4yfmjM5lewgSstoxGyTx2M8enslgdXhPthZlDnTnOT+C+OTsh8+m5tos8
+ HQjaPM01MKBiAqdPgksm1wu2DrrwUi6ChRVTUBcj6+/9IJ81H2P2gJk3Ls3AVIxIffLoY34E
+ +MYSfkEjBz0E8CLOcAw7JIwAaeBT
+In-Reply-To: <CAO9ioeXyvMjK76PUx1pUs99AXYANFD9nxKy4oVVM5js6a5ym4g@mail.gmail.com>
+
+--------------89vu0OrjXBpkqIEa90uus0Wv
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+On 12/16/26 10:44 AM, Dmitry Baryshkov wrote:
 > On Wed, 16 Dec 2026 at 17:40, Peter Hilber
 > <peter.hilber@oss.qualcomm.com> wrote:
-> >
-> > On Fri, Dec 11, 2026 at 04:38:41PM -0500, Stefan Hajnoczi wrote:
-> > > On Fri, Dec 11, 2026 at 10:06:32PM +0100, Peter Hilber wrote:
-> > > > On Wed, Dec 09, 2026 at 04:12:24PM -0500, Stefan Hajnoczi wrote:
-> > > > > On Wed, Dec 09, 2026 at 11:47:05AM +0100, Peter Hilber wrote:
-> > > > > I'm not against the approach in this patch, but it's a middle ground
-> > > > > between the an in-band identification mechanism and a completely
-> > > > > out-of-band approach, so it would be helpful if you could explain why
-> > > > > the approach in this patch should be chosen.
-> > > > >
-> > > >
-> > > > The original intent was to keep open the possibility of using a UUID in
-> > > > the configuration space for identification. But as written above, I
-> > > > think it might be more acceptable to use only existing in-band
-> > > > information, the Subsystem Vendor ID.
-> > >
-> > > I'm glad you're investigating in-band options. That is where I hope this
-> > > will land. IMO the advantage of in-band identification is that it
-> > > eliminates the risk of problems when multiple vendor-specific devices
-> > > have their own probing mechanisms, which may not play well with each
-> > > other. It would be nice to have a standardized way of doing that.
-> > >
-> > > Stefan
-> > >
-> >
-> > I can add requirements on exposing and matching the Subsystem Vendor ID
-> > for the MMIO and PCI transports (where the ID exists), assuming that is
-> > not considered too prescriptive on the "platform specific" behavior.
-> 
+>>
+>> On Fri, Dec 11, 2026 at 04:38:41PM -0500, Stefan Hajnoczi wrote:
+>>> On Fri, Dec 11, 2026 at 10:06:32PM +0100, Peter Hilber wrote:
+>>>> On Wed, Dec 09, 2026 at 04:12:24PM -0500, Stefan Hajnoczi wrote:
+>>>>> On Wed, Dec 09, 2026 at 11:47:05AM +0100, Peter Hilber wrote:
+>>>>> I'm not against the approach in this patch, but it's a middle groun=
+d
+>>>>> between the an in-band identification mechanism and a completely
+>>>>> out-of-band approach, so it would be helpful if you could explain w=
+hy
+>>>>> the approach in this patch should be chosen.
+>>>>>
+>>>>
+>>>> The original intent was to keep open the possibility of using a UUID=
+ in
+>>>> the configuration space for identification. But as written above, I
+>>>> think it might be more acceptable to use only existing in-band
+>>>> information, the Subsystem Vendor ID.
+>>>
+>>> I'm glad you're investigating in-band options. That is where I hope t=
+his
+>>> will land. IMO the advantage of in-band identification is that it
+>>> eliminates the risk of problems when multiple vendor-specific devices=
+
+>>> have their own probing mechanisms, which may not play well with each
+>>> other. It would be nice to have a standardized way of doing that.
+>>>
+>>> Stefan
+>>>
+>>
+>> I can add requirements on exposing and matching the Subsystem Vendor I=
+D
+>> for the MMIO and PCI transports (where the ID exists), assuming that i=
+s
+>> not considered too prescriptive on the "platform specific" behavior.
+>=20
 > This would mean that here can be only one "custom" device per each
 > PCI-ID Vendor. I think that might be too tight.
-> 
+>=20
 > If we are going to define a "vendor" / "underspecified" /
 > "experimental' / etc. device, please, let's define a useful extension
 > mechanism straight from the beginning. The UUIDs sounds like like a
 > "least evil" compromise.
+I=E2=80=99m not a fan of in-band signalling.  I come from a background (Q=
+ubes
+OS) where untrusted devices are par for the course.  In-band signalling
+is spoofable, so it makes dealing with bad devices much harder.
+Out-of-band signalling is not spoofable.
 
-In my understanding, Michael doesn't want this in the spec [1]:
+This isn=E2=80=99t much of an issue for virtual devices, where either the=
+y
+are all trusted or none are, but it is a potential issue for physical
+hardware due to issues like =E2=80=9Cboomerang=E2=80=9D attacks (VM compr=
+omises
+device assigned to it, which then compromises the host after reboot).
+--=20
+Sincerely,
+Demi Marie Obenour (she/her/hers)
 
-> All we care about if a vendor specific driver was found or not.
-> If the vendor wants to go wild and try a complex driver
-> that pokes at config space then loads pieces, its not our business.
+--------------89vu0OrjXBpkqIEa90uus0Wv--
 
-So the UUID mechanism might still be used in the vendor driver, but not
-in the spec. Or a platform specific mechanism such as device tree or PCI
-Subsystem Device ID matching (?) may be used.
+--------------oNTkSqOMuG9UFDDefPUUFJ8g
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-[1] https://lore.kernel.org/virtio-comment/20261213042750-mutt-send-email-mst@kernel.org/
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEopQtqVJW1aeuo9/sszaHOrMp8lMFAmsix3wACgkQszaHOrMp
+8lMaGxAApmfjaU0ALrZNACHlniIwPEllw1R9xqjRFdriR1eJMqjqKPkUWlBUkpL9
+YgbMivL47CMITJrqdXdWWIAuMHBQ4ODUm7t9tYMmm9Le1ZeRLp3wrH7Cst9DoU4d
+XSLcxz147qgNv2wBJzFoaMYlMSqrcbskocnO07mrtsebGbEr4U2ZNse7VKFdq3kv
+3V0B2k6SaCVmrHUmpVufUyK/tjzYpYfrP8JsSqbAJlqdZpYVjOvnnRhjJ3v/cdg/
+nIs46BKgfQv69TMSJ3XKtggNUoLHcR/7J2VRMoVX+D2j0ftKrK226e+2B5bdT9KG
+YR8lNRybIld682k8Pus74MnQPQFIv5KXhrUfR4taniw6O+l9ziN1n6F8/igLDj+/
+FJq11I7LSjpEC1LMTegHB39geEJAewjArBaDGPw2fMcfHQzG4R+y4Rx64NmVWBls
+GM9PE5va0F23d7l+bcyd+qrRMwkNSrvFtN4IYQtUamM/8C2rTrznqejZc4Hbmsjv
+HrcF5HCPHgaP3IChYJrwJYUXflPFtiqjouruAMqM6Gbm2kWzJynJ8V5SDaM6S3J3
+slU7M5yrZx54eZqnlPf92z3NuoHxYFuAVyMWoVM1YTfLWxqUtJLnPCWepOnQxYk+
++6j+MYDph6ujVC359l/1l1k8pyFC1qzPgcd7MHzFoLYeeBgFk3w=
+=DYzK
+-----END PGP SIGNATURE-----
+
+--------------oNTkSqOMuG9UFDDefPUUFJ8g--
